@@ -46,7 +46,7 @@ export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onS
       </MapContainer>
 
       {/* Floating Info Overlay */}
-      <div className="absolute top-4 right-4 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 px-3 py-2 rounded-lg shadow-sm text-xs text-slate-700">
+      <div className="absolute top-4 right-4 z-[400] hidden md:block bg-white/95 backdrop-blur-sm border border-slate-200 px-3 py-2 rounded-lg shadow-sm text-xs text-slate-700">
         <span className="font-semibold text-slate-900">Plataforma Inmobiliaria 3F</span>
         <div className="text-xs text-slate-600">Zonificación & Radicación Productiva</div>
       </div>

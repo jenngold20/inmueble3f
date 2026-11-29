@@ -131,7 +131,7 @@ export const App: React.FC = () => {
           onCerrar={() => setSidebarAbierto(false)}
         />
         <MapView inmuebles={inmueblesFiltrados} seleccionadoId={seleccionadoId} onSeleccionar={seleccionar} />
-        {seleccionado && <InmuebleDrawer key={seleccionado.id} inmueble={seleccionado} onCerrar={cerrarFicha} />}
+        {seleccionado && <InmuebleDrawer inmueble={seleccionado} onCerrar={cerrarFicha} />}
       </main>
       <Footer />
     </div>

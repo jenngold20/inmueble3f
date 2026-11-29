@@ -22,15 +22,25 @@ const SELECTOR_FOCUSABLE =
  * - Móvil: hoja inferior con scroll propio.
  * Diálogo accesible: Escape cierra, Tab no sale del panel mientras está abierto, y al cerrar
  * el foco vuelve al elemento que lo tenía antes de abrirse (tarjeta o pin).
- * Se monta con key={inmueble.id}: cambiar de inmueble reinicia la galería.
+ * No se remonta al cambiar de inmueble (la galería se reinicia con su propia key).
  */
 export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerrar }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const botonCerrarRef = useRef<HTMLButtonElement>(null);
+  // Elemento al que devolver el foco al cerrar: la tarjeta o pin que abrió la ficha (o el último que cambió el inmueble).
+  const origenFocoRef = useRef<HTMLElement | null>(null);
+  const idActualRef = useRef<string>(inmueble.id);
 
   useEffect(() => {
-    const elementoPrevio = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (idActualRef.current === inmueble.id) return;
+    // Cambio de inmueble sin cerrar: el foco ya está en la tarjeta/pin nuevo, lo tomamos como origen.
+    idActualRef.current = inmueble.id;
+    origenFocoRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }, [inmueble.id]);
+
+  useEffect(() => {
+    origenFocoRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     botonCerrarRef.current?.focus();
 
     const manejarTeclado = (evento: KeyboardEvent) => {
@@ -64,7 +74,7 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
 
     return () => {
       document.removeEventListener('keydown', manejarTeclado);
-      elementoPrevio?.focus();
+      origenFocoRef.current?.focus();
     };
   }, [onCerrar]);
 
