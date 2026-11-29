@@ -11,6 +11,7 @@ import { FILTROS_INICIALES, type FiltrosInmuebles } from './schemas/filtros.sche
 
 export const App: React.FC = () => {
   const { inmuebles, loading: cargandoInmuebles, error: errorInmuebles, reintentar } = useInmuebles();
+  const [sidebarAbierto, setSidebarAbierto] = useState(false);
   const [filtros, setFiltros] = useState<FiltrosInmuebles>(FILTROS_INICIALES);
   const [resetVersion, setResetVersion] = useState<number>(0);
   const {
@@ -99,8 +100,17 @@ export const App: React.FC = () => {
         loading={loading}
         error={error}
         onRefresh={checkStatus}
+        sidebarAbierto={sidebarAbierto}
+        onToggleSidebar={() => setSidebarAbierto(!sidebarAbierto)}
       />
       <main className="flex flex-1 overflow-hidden relative">
+        {sidebarAbierto && (
+          <div
+            className="fixed inset-0 z-[5] bg-black/40 md:hidden"
+            onClick={() => setSidebarAbierto(false)}
+            aria-hidden="true"
+          />
+        )}
         <Sidebar
           inmuebles={inmueblesFiltrados}
           totalInmuebles={inmuebles.length}
@@ -117,6 +127,8 @@ export const App: React.FC = () => {
           erroresRango={erroresRango}
           onActualizarFiltros={actualizarFiltros}
           onLimpiarFiltros={limpiarFiltros}
+          abierto={sidebarAbierto}
+          onCerrar={() => setSidebarAbierto(false)}
         />
         <MapView inmuebles={inmueblesFiltrados} seleccionadoId={seleccionadoId} onSeleccionar={seleccionar} />
         {seleccionado && <InmuebleDrawer key={seleccionado.id} inmueble={seleccionado} onCerrar={cerrarFicha} />}

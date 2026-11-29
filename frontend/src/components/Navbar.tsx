@@ -8,9 +8,11 @@ interface NavbarProps {
   loading: boolean;
   error: string | null;
   onRefresh: () => void;
+  sidebarAbierto?: boolean;
+  onToggleSidebar?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefresh }) => {
+export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefresh, sidebarAbierto = false, onToggleSidebar }) => {
   const isConnected = !loading && !error && health?.status === 'ok' && health.db === 'connected';
   const {
     data: scraperData,
@@ -41,6 +43,24 @@ export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefres
       </div>
 
       <div className="flex items-center space-x-4">
+        {/* Toggle Sidebar Móvil */}
+        <button
+          onClick={onToggleSidebar}
+          className="md:hidden p-1.5 rounded-md hover:bg-municipal-700 text-municipal-100 hover:text-white transition-colors cursor-pointer"
+          title={sidebarAbierto ? 'Cerrar filtros' : 'Abrir filtros'}
+          aria-label={sidebarAbierto ? 'Cerrar filtros' : 'Abrir filtros'}
+        >
+          {sidebarAbierto ? (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+        </button>
+
         {/* Semáforo de Salud de Scrapers (CARD-MTR-16) */}
         <ScraperHealthBadge
           statusData={scraperData}

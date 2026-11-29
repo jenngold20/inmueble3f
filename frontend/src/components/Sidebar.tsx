@@ -20,6 +20,8 @@ interface SidebarProps {
   erroresRango: ErroresRangoFiltros;
   onActualizarFiltros: (parcial: Partial<FiltrosInmuebles>) => void;
   onLimpiarFiltros: () => void;
+  abierto?: boolean;
+  onCerrar?: () => void;
 }
 
 const CANTIDAD_SKELETONS = 4;
@@ -47,6 +49,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   erroresRango,
   onActualizarFiltros,
   onLimpiarFiltros,
+  abierto = true,
+  onCerrar,
 }) => {
   const hayResultados = !loading && !error && inmuebles.length > 0;
   const sinResultados = !loading && !error && inmuebles.length === 0;
@@ -62,7 +66,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         : `${inmuebles.length} ${inmuebles.length === 1 ? 'inmueble' : 'inmuebles'}`;
 
   return (
-    <aside className="z-10 flex h-full w-80 flex-shrink-0 flex-col border-r border-slate-200 bg-white shadow-sm md:w-96">
+    <aside className={`fixed left-0 top-16 bottom-0 z-[100] w-80 flex flex-shrink-0 flex-col border-r border-slate-200 bg-white shadow-lg transition-transform duration-200 md:static md:top-auto md:bottom-auto md:z-10 md:w-96 md:shadow-sm ${
+      !abierto ? '-translate-x-full md:translate-x-0' : ''
+    }`}>
       <details className="group shrink-0 border-b border-slate-200 bg-slate-50">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 py-2 font-display text-sm font-black uppercase tracking-wider text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-municipal-500 [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2">
@@ -205,11 +211,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <ul className="space-y-3">
               {inmuebles.map((inmueble) => (
                 <li key={inmueble.id}>
-                  <InmuebleCard
-                    inmueble={inmueble}
-                    seleccionado={inmueble.id === seleccionadoId}
-                    onSeleccionar={onSeleccionar}
-                  />
+                  <button
+                    type="button"
+                    className="w-full"
+                    onClick={() => {
+                      onSeleccionar(inmueble.id);
+                      onCerrar?.();
+                    }}
+                  >
+                    <InmuebleCard
+                      inmueble={inmueble}
+                      seleccionado={inmueble.id === seleccionadoId}
+                      onSeleccionar={() => {}}
+                    />
+                  </button>
                 </li>
               ))}
             </ul>
