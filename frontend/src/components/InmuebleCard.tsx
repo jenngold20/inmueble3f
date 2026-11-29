@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { OPERACION_LABEL, TIPO_LABEL } from '../constants/inmuebles';
 import type { Inmueble } from '../schemas/inmueble.schema';
 import { formatearM2, formatearPrecio } from '../utils/format';
@@ -7,6 +7,7 @@ import {
   obtenerAvisoPrincipal,
   obtenerSuperficieDestacada,
 } from '../utils/inmueble';
+import { ImageWithFallback } from './ImageWithFallback';
 import { InmuebleIcono } from './InmuebleIcono';
 import { ZonaBadge } from './ZonaBadge';
 
@@ -24,6 +25,7 @@ const TAMANO_MINIATURA = 88;
  * Como el contenido de un botón solo admite frases (no bloques), usa <span> con la clase `block`.
  */
 export const InmuebleCard: React.FC<InmuebleCardProps> = React.memo(({ inmueble, seleccionado, onSeleccionar }) => {
+  const [imagenRota, setImagenRota] = useState(false);
   const aviso = obtenerAvisoPrincipal(inmueble);
   const adicionales = contarAvisosActivosAdicionales(inmueble);
   const superficie = obtenerSuperficieDestacada(inmueble);
@@ -43,14 +45,15 @@ export const InmuebleCard: React.FC<InmuebleCardProps> = React.memo(({ inmueble,
         className="flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-slate-100 text-slate-500"
         style={{ width: TAMANO_MINIATURA, height: TAMANO_MINIATURA }}
       >
-        {foto ? (
-          <img
+        {foto && !imagenRota ? (
+          <ImageWithFallback
             src={foto.url}
             alt=""
             width={TAMANO_MINIATURA}
             height={TAMANO_MINIATURA}
             loading="lazy"
             className="h-full w-full object-cover"
+            onErrorCustom={() => setImagenRota(true)}
           />
         ) : (
           <InmuebleIcono tipo={inmueble.tipo} className="h-9 w-9" />

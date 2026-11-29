@@ -8,9 +8,11 @@ interface NavbarProps {
   loading: boolean;
   error: string | null;
   onRefresh: () => void;
+  sidebarAbierto?: boolean;
+  onToggleSidebar?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefresh }) => {
+export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefresh, sidebarAbierto = false, onToggleSidebar }) => {
   const isConnected = !loading && !error && health?.status === 'ok' && health.db === 'connected';
   const {
     data: scraperData,
@@ -25,22 +27,40 @@ export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefres
   };
 
   return (
-    <header className="h-16 bg-municipal-800 border-b-2 border-marca-naranja text-white flex items-center justify-between px-6 z-20 shadow-md">
-      <div className="flex items-center space-x-3">
-        <div className="w-8 h-8 rounded-lg bg-municipal-500 flex items-center justify-center font-bold text-white shadow-inner">
+    <header className="h-16 bg-municipal-800 border-b-2 border-marca-naranja text-white flex items-center justify-between gap-2 px-3 md:px-6 z-20 shadow-md">
+      <div className="flex min-w-0 items-center space-x-3">
+        <div className="w-8 h-8 shrink-0 rounded-lg bg-municipal-500 flex items-center justify-center font-bold text-white shadow-inner">
           3F
         </div>
-        <div>
-          <h1 className="text-base font-semibold leading-tight tracking-tight">
+        <div className="min-w-0">
+          <h1 className="truncate text-base font-semibold leading-tight tracking-tight">
             Plataforma Inmobiliaria 3F
           </h1>
-          <p className="text-xs text-municipal-100 font-medium">
+          <p className="hidden truncate text-xs text-municipal-100 font-medium sm:block">
             Dirección de Inversiones • Municipalidad de Tres de Febrero
           </p>
         </div>
       </div>
 
-      <div className="flex items-center space-x-4">
+      <div className="flex shrink-0 items-center space-x-2 md:space-x-4">
+        {/* Toggle Sidebar Móvil */}
+        <button
+          onClick={onToggleSidebar}
+          className="md:hidden p-1.5 rounded-md hover:bg-municipal-700 text-municipal-100 hover:text-white transition-colors cursor-pointer"
+          title={sidebarAbierto ? 'Cerrar filtros' : 'Abrir filtros'}
+          aria-label={sidebarAbierto ? 'Cerrar filtros' : 'Abrir filtros'}
+        >
+          {sidebarAbierto ? (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+        </button>
+
         {/* Semáforo de Salud de Scrapers (CARD-MTR-16) */}
         <ScraperHealthBadge
           statusData={scraperData}
@@ -54,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefres
           {loading ? (
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-amber-950/70 text-amber-300 border border-amber-800">
               <span className="w-2 h-2 mr-2 rounded-full bg-amber-400 animate-pulse"></span>
-              Verificando Backend & DB...
+              <span className="sr-only md:not-sr-only">Verificando Backend & DB...</span>
             </div>
           ) : isConnected ? (
             <div
@@ -62,12 +82,12 @@ export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefres
               title={`Último chequeo: ${new Date(health.timestamp).toLocaleTimeString()}`}
             >
               <span className="w-2 h-2 mr-2 rounded-full bg-emerald-400"></span>
-              <span className="font-medium">Backend & DB: Conectados</span>
+              <span className="sr-only font-medium md:not-sr-only">Backend & DB: Conectados</span>
             </div>
           ) : (
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-rose-950/70 text-rose-300 border border-rose-800">
               <span className="w-2 h-2 mr-2 rounded-full bg-rose-400 animate-ping"></span>
-              <span className="font-medium">Backend / DB Desconectados</span>
+              <span className="sr-only font-medium md:not-sr-only">Backend / DB Desconectados</span>
             </div>
           )}
 
