@@ -37,7 +37,7 @@ export const ContactoAviso: React.FC<ContactoAvisoProps> = ({ aviso, esPrincipal
       <p className="text-sm text-slate-800">{aviso.comercializadora ?? 'Comercializadora no informada'}</p>
 
       {aviso.contactoTelefono && telefonoMarcable.length > 0 ? (
-        <a href={`tel:${telefonoMarcable}`} className={ENLACE}>
+        <a href={`tel:${telefonoMarcable}`} className={ENLACE} aria-label={`Llamar a ${aviso.contactoTelefono}`}>
           {aviso.contactoTelefono}
         </a>
       ) : (

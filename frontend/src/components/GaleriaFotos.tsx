@@ -37,7 +37,11 @@ export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descrip
 
   return (
     <section aria-label="Galería de fotos" className="bg-slate-900">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+      <div
+        className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200"
+        aria-live="polite"
+        aria-label={`Foto activa: ${actual + 1} de ${total}`}
+      >
         <img
           src={foto.url}
           alt={`Foto ${actual + 1} de ${total}: ${TIPO_LABEL[tipo]} en ${descripcion}`}
@@ -66,10 +70,10 @@ export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descrip
               <button
                 type="button"
                 onClick={() => setIndice(i)}
-                aria-label={`Ver foto ${i + 1}`}
-                aria-current={i === actual ? 'true' : undefined}
+                aria-label={`Ver foto ${i + 1} ${i === actual ? '(actual)' : ''}`}
+                aria-current={i === actual ? 'page' : undefined}
                 className={`flex h-11 w-11 overflow-hidden rounded border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500 ${
-                  i === actual ? 'border-municipal-600' : 'border-transparent opacity-70 hover:opacity-100'
+                  i === actual ? 'border-municipal-600' : 'border-slate-300 opacity-60 hover:opacity-85'
                 }`}
               >
                 <img src={f.url} alt="" className="h-full w-full object-cover" loading="lazy" />

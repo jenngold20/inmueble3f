@@ -26,6 +26,7 @@ const SELECTOR_FOCUSABLE =
  */
 export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerrar }) => {
   const panelRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
   const botonCerrarRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -48,10 +49,12 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
       const ultimo = focusables[focusables.length - 1];
       const activo = document.activeElement;
 
-      if (evento.shiftKey && (activo === primero || !panelRef.current.contains(activo))) {
+      const estaEnPanel = panelRef.current.contains(activo instanceof HTMLElement ? activo : null);
+
+      if (evento.shiftKey && (activo === primero || !estaEnPanel)) {
         evento.preventDefault();
         ultimo.focus();
-      } else if (!evento.shiftKey && (activo === ultimo || !panelRef.current.contains(activo))) {
+      } else if (!evento.shiftKey && (activo === ultimo || !estaEnPanel)) {
         evento.preventDefault();
         primero.focus();
       }
@@ -70,14 +73,21 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
   const avisosMostrados = avisosActivos.length > 0 ? avisosActivos : [aviso];
 
   return (
-    <div
-      ref={panelRef}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="ficha-titulo"
-      className="absolute inset-x-0 bottom-0 z-[1000] flex max-h-[85%] flex-col overflow-hidden rounded-t-xl border-t border-slate-200 bg-white shadow-2xl md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-t-0"
-    >
-      <header className="flex items-start justify-between gap-3 border-b border-slate-200 p-4">
+    <>
+      <div
+        ref={backdropRef}
+        onClick={onCerrar}
+        className="fixed inset-0 z-[999] bg-black/40 md:hidden"
+        aria-hidden="true"
+      />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ficha-titulo"
+        className="absolute inset-x-0 bottom-0 z-[1000] flex max-h-[85%] flex-col overflow-hidden rounded-t-xl border-t border-slate-200 bg-white shadow-2xl md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-t-0"
+      >
+        <header className="flex items-start justify-between gap-3 border-b border-slate-200 p-4">
         <div className="min-w-0 space-y-1">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
             {TIPO_LABEL[inmueble.tipo]} · {OPERACION_LABEL[aviso.operacion]}
@@ -161,6 +171,7 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
           </section>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
