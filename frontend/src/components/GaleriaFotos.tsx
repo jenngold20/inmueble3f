@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TIPO_LABEL } from '../constants/inmuebles';
 import type { Foto, TipoInmueble } from '../schemas/inmueble.schema';
+import { ImageWithFallback } from './ImageWithFallback';
 import { InmuebleIcono } from './InmuebleIcono';
 
 interface GaleriaFotosProps {
@@ -20,6 +21,11 @@ const BOTON_NAV =
  */
 export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descripcion }) => {
   const [indice, setIndice] = useState<number>(0);
+  const [fotosRotas, setFotosRotas] = useState<Set<string>>(new Set());
+
+  const marcarFotoRota = (fotoId: string) => {
+    setFotosRotas((prev) => new Set([...prev, fotoId]));
+  };
 
   if (fotos.length === 0) {
     return (
@@ -34,6 +40,7 @@ export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descrip
   const total = fotos.length;
   const actual = Math.min(indice, total - 1);
   const foto = fotos[actual];
+  const fotoRota = fotosRotas.has(foto.id);
 
   return (
     <section aria-label="Galería de fotos" className="bg-slate-900">
@@ -42,12 +49,22 @@ export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descrip
         aria-live="polite"
         aria-label={`Foto activa: ${actual + 1} de ${total}`}
       >
-        <img
-          src={foto.url}
-          alt={`Foto ${actual + 1} de ${total}: ${TIPO_LABEL[tipo]} en ${descripcion}`}
-          className="h-full w-full object-cover"
-          loading="eager"
-        />
+        {fotoRota ? (
+          <div className="flex h-full items-center justify-center">
+            <div className="flex flex-col items-center gap-2 text-slate-500">
+              <InmuebleIcono tipo={tipo} className="h-12 w-12" />
+              <p className="text-sm font-medium">Foto no disponible</p>
+            </div>
+          </div>
+        ) : (
+          <ImageWithFallback
+            src={foto.url}
+            alt={`Foto ${actual + 1} de ${total}: ${TIPO_LABEL[tipo]} en ${descripcion}`}
+            className="h-full w-full object-cover"
+            loading="eager"
+            onErrorCustom={() => marcarFotoRota(foto.id)}
+          />
+        )}
         <p className="absolute right-2 top-2 rounded bg-slate-900/70 px-2 py-0.5 text-xs font-semibold text-white" aria-hidden="true">
           {actual + 1} / {total}
         </p>
@@ -75,8 +92,23 @@ export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descrip
                 className={`flex h-11 w-11 overflow-hidden rounded border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500 ${
                   i === actual ? 'border-municipal-600' : 'border-slate-300 opacity-60 hover:opacity-85'
                 }`}
+                disabled={fotosRotas.has(f.id)}
               >
-                <img src={f.url} alt="" className="h-full w-full object-cover" loading="lazy" />
+                {fotosRotas.has(f.id) ? (
+                  <div className="flex h-full w-full items-center justify-center bg-slate-100">
+                    <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </div>
+                ) : (
+                  <ImageWithFallback
+                    src={f.url}
+                    alt=""
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    onErrorCustom={() => marcarFotoRota(f.id)}
+                  />
+                )}
               </button>
             </li>
           ))}
