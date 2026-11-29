@@ -211,20 +211,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <ul className="space-y-3">
               {inmuebles.map((inmueble) => (
                 <li key={inmueble.id}>
-                  <button
-                    type="button"
-                    className="w-full"
-                    onClick={() => {
-                      onSeleccionar(inmueble.id);
+                  <InmuebleCard
+                    inmueble={inmueble}
+                    seleccionado={inmueble.id === seleccionadoId}
+                    onSeleccionar={(id) => {
+                      onSeleccionar(id);
                       onCerrar?.();
                     }}
-                  >
-                    <InmuebleCard
-                      inmueble={inmueble}
-                      seleccionado={inmueble.id === seleccionadoId}
-                      onSeleccionar={() => {}}
-                    />
-                  </button>
+                  />
                 </li>
               ))}
             </ul>
