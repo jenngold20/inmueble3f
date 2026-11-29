@@ -8,11 +8,15 @@ import { fetchHealthCheck, HealthResponse } from './services/health.service';
 import { useInmuebles } from './hooks/useInmuebles';
 import { useInmueblesFiltrados } from './hooks/useInmueblesFiltrados';
 import { FILTROS_INICIALES, type FiltrosInmuebles } from './schemas/filtros.schema';
+import { useFiltrosUrl } from './hooks/useFiltrosUrl';
+import { leerEstadoURL } from './utils/filtros-url';
 
 export const App: React.FC = () => {
   const { inmuebles, loading: cargandoInmuebles, error: errorInmuebles, reintentar } = useInmuebles();
   const [sidebarAbierto, setSidebarAbierto] = useState(false);
-  const [filtros, setFiltros] = useState<FiltrosInmuebles>(FILTROS_INICIALES);
+  // Estado inicial leído una sola vez desde la URL (CARD-MAP-13).
+  const [estadoInicial] = useState(() => leerEstadoURL(window.location.search));
+  const [filtros, setFiltros] = useState<FiltrosInmuebles>(() => estadoInicial.filtros);
   const [resetVersion, setResetVersion] = useState<number>(0);
   const {
     inmueblesFiltrados,
@@ -31,18 +35,21 @@ export const App: React.FC = () => {
     setResetVersion((v) => v + 1);
   }, []);
 
-  const [seleccionadoId, setSeleccionadoId] = useState<string | null>(null);
+  const [seleccionadoId, setSeleccionadoId] = useState<string | null>(() => estadoInicial.inmuebleId);
   const seleccionado = useMemo(
     () => inmueblesFiltrados.find((inmueble) => inmueble.id === seleccionadoId) ?? null,
     [inmueblesFiltrados, seleccionadoId],
   );
 
-  // Si un filtro oculta el inmueble abierto, limpiamos la selección para no reabrirlo luego al limpiar filtros.
+  // Si un filtro oculta el inmueble abierto (o el id de la URL no existe), limpiamos la selección
+  // para no reabrirlo luego al limpiar filtros. Con esto también se descarta `inmueble` de la URL.
   useEffect(() => {
     if (!cargandoInmuebles && seleccionadoId !== null && seleccionado === null) {
       setSeleccionadoId(null);
     }
   }, [cargandoInmuebles, seleccionadoId, seleccionado]);
+
+  useFiltrosUrl(filtros, seleccionadoId);
 
   const seleccionar = useCallback((id: string) => setSeleccionadoId(id), []);
   const cerrarFicha = useCallback(() => setSeleccionadoId(null), []);

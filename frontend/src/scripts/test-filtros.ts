@@ -10,6 +10,7 @@ import {
 } from '../schemas/filtros.schema.js';
 import { InmueblesSchema, type Inmueble } from '../schemas/inmueble.schema.js';
 import { filtrarInmuebles } from '../hooks/useInmueblesFiltrados.js';
+import { escribirEstadoURL, leerEstadoURL } from '../utils/filtros-url.js';
 import { obtenerSuperficieDestacada } from '../utils/inmueble.js';
 
 /* ==========================================================================
@@ -245,6 +246,61 @@ assert(
   res14.length === 0,
   'Caso 14: Búsqueda sin coincidencias retorna array vacío limpiamente sin lanzar error',
   `Resultados: ${res14.length}`
+);
+
+console.log('\n--- TEST 15: Roundtrip URL de filtros y selección (CARD-MAP-13) ---');
+const estadoOriginal: FiltrosInmuebles = {
+  ...FILTROS_INICIALES,
+  tipos: ['galpon', 'local'],
+  operacion: 'venta',
+  localidad: 'Caseros',
+  minM2: 1000,
+  maxM2: 2000,
+  minPrecio: 0,
+  maxPrecio: 150000,
+  moneda: 'USD',
+  zonaGrupos: ['RMI'],
+};
+const query15 = escribirEstadoURL(estadoOriginal, 'a3f0c1d2-7b1e-4c55-9a7e-2d3f4b5c6d7e');
+const leido15 = leerEstadoURL(query15);
+assert(
+  JSON.stringify(leido15.filtros) === JSON.stringify(estadoOriginal) &&
+    leido15.inmuebleId === 'a3f0c1d2-7b1e-4c55-9a7e-2d3f4b5c6d7e',
+  'Caso 15: Escribir y volver a leer la URL reproduce filtros e inmueble',
+  query15
+);
+
+console.log('\n--- TEST 16: URL con parámetros inválidos no rompe la carga ---');
+const leido16 = leerEstadoURL('?tipo=casa&operacion=compra&m2min=-5&precioMin=abc&zona=XX&moneda=EUR&inmueble=');
+assert(
+  JSON.stringify(leido16.filtros) === JSON.stringify(FILTROS_INICIALES) && leido16.inmuebleId === null,
+  'Caso 16: Valores fuera de enum, negativos o vacíos se descartan y dejan los valores por defecto',
+  JSON.stringify(leido16)
+);
+
+console.log('\n--- TEST 17: Claves repetidas usan el último valor ---');
+const leido17 = leerEstadoURL('?tipo=local&tipo=galpon&operacion=venta&operacion=alquiler');
+assert(
+  leido17.filtros.tipos.join(',') === 'galpon' && leido17.filtros.operacion === 'alquiler',
+  'Caso 17: Con claves repetidas gana la última',
+  JSON.stringify(leido17.filtros)
+);
+
+console.log('\n--- TEST 18: El cero se escribe y se lee como valor, no como ausencia ---');
+const query18 = escribirEstadoURL({ ...FILTROS_INICIALES, minM2: 0 }, null);
+const leido18 = leerEstadoURL(query18);
+assert(
+  query18 === '?m2min=0' && leido18.filtros.minM2 === 0,
+  'Caso 18: minM2=0 se escribe como m2min=0 y se recupera como 0',
+  query18
+);
+
+console.log('\n--- TEST 19: Sin filtros ni selección la URL queda limpia ---');
+const query19 = escribirEstadoURL(FILTROS_INICIALES, null);
+assert(
+  query19 === '',
+  'Caso 19: Estado inicial no agrega parámetros a la URL',
+  `Query: "${query19}"`
 );
 
 console.log('\n========================================================');
