@@ -70,6 +70,7 @@ export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descrip
         </p>
       </div>
 
+      {total > 1 && (
       <div className="flex items-center justify-between gap-2 bg-white p-2">
         <button
           type="button"
@@ -124,6 +125,7 @@ export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descrip
           Siguiente ›
         </button>
       </div>
+      )}
     </section>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { OPERACION_LABEL, TIPO_LABEL } from '../constants/inmuebles';
 import { ZONA_INFO } from '../constants/zonas';
 import type { Inmueble } from '../schemas/inmueble.schema';
@@ -16,6 +16,28 @@ interface InmuebleDrawerProps {
 const SELECTOR_FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const MEDIA_MOVIL = '(max-width: 767px)';
+
+const ESTADO_AVISO_LABEL: Record<'activo' | 'baja' | 'pausado', string> = {
+  activo: 'activo',
+  baja: 'dado de baja',
+  pausado: 'pausado',
+};
+
+/** Móvil (< md): la ficha es un diálogo modal con backdrop y scroll lock. En escritorio es un panel no modal. */
+function useEsMovil(): boolean {
+  const [esMovil, setEsMovil] = useState<boolean>(() => window.matchMedia(MEDIA_MOVIL).matches);
+
+  useEffect(() => {
+    const mq = window.matchMedia(MEDIA_MOVIL);
+    const cambiar = (evento: MediaQueryListEvent) => setEsMovil(evento.matches);
+    mq.addEventListener('change', cambiar);
+    return () => mq.removeEventListener('change', cambiar);
+  }, []);
+
+  return esMovil;
+}
+
 /**
  * Ficha detallada del inmueble.
  * - Escritorio (md+): panel lateral derecho sobre el mapa.
@@ -31,6 +53,19 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
   // Elemento al que devolver el foco al cerrar: la tarjeta o pin que abrió la ficha (o el último que cambió el inmueble).
   const origenFocoRef = useRef<HTMLElement | null>(null);
   const idActualRef = useRef<string>(inmueble.id);
+  const esMovil = useEsMovil();
+  const esMovilRef = useRef<boolean>(esMovil);
+  esMovilRef.current = esMovil;
+
+  // Scroll lock de fondo mientras la ficha es modal (móvil).
+  useEffect(() => {
+    if (!esMovil) return;
+    const overflowPrevio = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = overflowPrevio;
+    };
+  }, [esMovil]);
 
   useEffect(() => {
     if (idActualRef.current === inmueble.id) return;
@@ -50,7 +85,8 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
         return;
       }
 
-      if (evento.key !== 'Tab' || !panelRef.current) return;
+      // Trampa de Tab solo en móvil (diálogo modal); en escritorio el usuario puede seguir usando mapa y listado.
+      if (evento.key !== 'Tab' || !panelRef.current || !esMovilRef.current) return;
 
       const focusables = Array.from(panelRef.current.querySelectorAll<HTMLElement>(SELECTOR_FOCUSABLE));
       if (focusables.length === 0) return;
@@ -80,20 +116,21 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
 
   const aviso = obtenerAvisoPrincipal(inmueble);
   const avisosActivos = inmueble.avisos.filter((a) => a.estado === 'activo');
-  const avisosMostrados = avisosActivos.length > 0 ? avisosActivos : [aviso];
+  const sinAvisosActivos = avisosActivos.length === 0;
+  const avisosMostrados = sinAvisosActivos ? [aviso] : avisosActivos;
 
   return (
     <>
       <div
         ref={backdropRef}
         onClick={onCerrar}
-        className="fixed inset-0 z-[999] bg-black/40 md:hidden"
+        className="fixed inset-0 z-[999] bg-slate-900/50 backdrop-blur-sm md:hidden"
         aria-hidden="true"
       />
       <div
         ref={panelRef}
         role="dialog"
-        aria-modal="true"
+        aria-modal={esMovil}
         aria-labelledby="ficha-titulo"
         className="absolute inset-x-0 bottom-0 z-[1000] flex max-h-[85%] flex-col overflow-hidden rounded-t-xl border-t border-slate-200 bg-white shadow-2xl md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-t-0"
       >
@@ -169,8 +206,13 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
 
           <section aria-labelledby="ficha-avisos" className="space-y-2">
             <h3 id="ficha-avisos" className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-              Avisos activos ({avisosActivos.length})
+              {sinAvisosActivos ? 'Avisos' : `Avisos activos (${avisosActivos.length})`}
             </h3>
+            {sinAvisosActivos && (
+              <p className="text-sm text-slate-700">
+                No hay avisos activos para este inmueble. El último aviso está {ESTADO_AVISO_LABEL[aviso.estado]}.
+              </p>
+            )}
             <ul className="space-y-2">
               {avisosMostrados.map((a) => (
                 <li key={a.id}>

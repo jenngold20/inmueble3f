@@ -16,6 +16,7 @@
   outline: none;
 }
 .custom-leaflet-pin:focus-visible .pin-inner {
-  outline: 3px solid #0284c7;
+  /* Azul de marca municipal-500 (#175588), ver IDENTIDAD_VISUAL.md */
+  outline: 3px solid #175588;
   outline-offset: 3px;
 }
