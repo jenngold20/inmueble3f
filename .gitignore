@@ -45,6 +45,3 @@ Thumbs.db
 
 # Assets auxiliares de fixtures HTML descargados por navegador
 data/html-fixtures/*_files/
-
-# Agente local
-.agents/

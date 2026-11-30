@@ -5,6 +5,7 @@ import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 import turfDistance from '@turf/distance';
 import { point } from '@turf/helpers';
 import type { ZonaCodigo, Macrozona } from '../types/dominio.types.js';
+import { resolverDirectorio } from '../utils/paths.js';
 
 /* ==========================================================================
    TIPOS Y CONTRATOS DEL SERVICIO GEOESPACIAL
@@ -104,14 +105,9 @@ function resolverDirectorioGeoJSON(): string {
     path.resolve(process.cwd(), '../data/geojson'),
   ];
 
-  for (const ruta of posiblesRutas) {
-    if (fs.existsSync(path.join(ruta, 'limite-partido-3f.geojson'))) {
-      return ruta;
-    }
-  }
-
-  throw new Error(
-    `No se encontró el directorio de capas GeoJSON. Rutas verificadas: ${posiblesRutas.join(', ')}`
+  return resolverDirectorio(
+    posiblesRutas.filter((r) => fs.existsSync(path.join(r, 'limite-partido-3f.geojson'))),
+    'el directorio de capas GeoJSON'
   );
 }
 

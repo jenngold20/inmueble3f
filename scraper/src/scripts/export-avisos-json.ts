@@ -3,17 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parsearArgenprop } from '../parsers/argenprop.parser.js';
 import { AvisoCrudoSchema, type AvisoCrudo } from '../schemas/aviso-crudo.schema.js';
+import { resolverDirectorio } from '../../../backend/src/utils/paths.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-const resolverDirectorio = (candidatos: string[], descripcion: string): string => {
-  for (const candidato of candidatos) {
-    if (fs.existsSync(candidato)) return candidato;
-  }
-
-  throw new Error(`No se pudo localizar ${descripcion} en: ${candidatos.join(', ')}`);
-};
 
 const fixturesDir = resolverDirectorio(
   [

@@ -17,6 +17,7 @@ import {
   type AvisoParaDeduplicar,
 } from '../services/deduplicacion.service.js';
 import type { TipoInmueble } from '../types/dominio.types.js';
+import { LOCALIDADES_TRES_DE_FEBRERO as LOCALIDADES } from '../constants/localidades.js';
 
 /* ==========================================================================
    BENCHMARK DE DEDUPLICACIÓN (CARD-PERF-01)
@@ -30,24 +31,6 @@ const DISPERSION_GRADOS = 0.15;
 const DOD_REDUCCION_MINIMA = 0.9;
 
 const TIPOS: TipoInmueble[] = ['local', 'galpon', 'oficina', 'terreno'];
-
-const LOCALIDADES = [
-  'Caseros',
-  'Ciudadela',
-  'Villa Bosch',
-  'Martín Coronado',
-  'Santos Lugares',
-  'Loma Hermosa',
-  'El Palomar',
-  'Villa Lynch',
-  'Sáenz Peña',
-  'Ciudad Jardín',
-  'Pablo Podestá',
-  'José Ingenieros',
-  'Remedios de Escalada',
-  'Villa Raffo',
-  'Barrio Norte',
-];
 
 const AVISO: AvisoParaDeduplicar = {
   tipo: 'galpon',
