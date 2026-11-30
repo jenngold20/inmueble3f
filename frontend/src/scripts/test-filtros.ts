@@ -54,9 +54,9 @@ console.log(`📦 Padrón cargado: ${inmuebles.length} inmuebles del mock.\n`);
 console.log('--- TEST 1: Sin filtros aplicados ---');
 const res1 = filtrarInmuebles(inmuebles, FILTROS_INICIALES);
 assert(
-  res1.length === 25,
-  'Caso 1: Retorna la totalidad del catálogo (25 inmuebles)',
-  `Inmuebles devueltos: ${res1.length}/25`
+  res1.length === inmuebles.length && inmuebles.length > 0,
+  `Caso 1: Retorna la totalidad del catálogo (${inmuebles.length} inmuebles)`,
+  `Inmuebles devueltos: ${res1.length}/${inmuebles.length}`
 );
 
 console.log('\n--- TEST 2: Filtrado por Tipo (Galpón) ---');
