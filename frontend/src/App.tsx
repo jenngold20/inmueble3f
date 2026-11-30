@@ -42,12 +42,26 @@ export const App: React.FC = () => {
   );
 
   // Si un filtro oculta el inmueble abierto (o el id de la URL no existe), limpiamos la selección
-  // para no reabrirlo luego al limpiar filtros. Con esto también se descarta `inmueble` de la URL.
+  // para no reabrirlo luego al limpiar filtros. Se protege ante errores transitorios de red para no perder el ID.
   useEffect(() => {
-    if (!cargandoInmuebles && seleccionadoId !== null && seleccionado === null) {
+    if (!cargandoInmuebles && !errorInmuebles && seleccionadoId !== null && seleccionado === null) {
       setSeleccionadoId(null);
     }
-  }, [cargandoInmuebles, seleccionadoId, seleccionado]);
+  }, [cargandoInmuebles, errorInmuebles, seleccionadoId, seleccionado]);
+
+  // Soporte de navegación histórica del navegador (atrás / adelante) mediante popstate (CARD-MAP-13)
+  useEffect(() => {
+    const sincronizarDesdeHistorial = () => {
+      const estado = leerEstadoURL(window.location.search);
+      setFiltros(estado.filtros);
+      setSeleccionadoId(estado.inmuebleId);
+    };
+
+    window.addEventListener('popstate', sincronizarDesdeHistorial);
+    return () => {
+      window.removeEventListener('popstate', sincronizarDesdeHistorial);
+    };
+  }, []);
 
   useFiltrosUrl(filtros, seleccionadoId);
 

@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { OPERACION_LABEL, TIPO_LABEL } from '../constants/inmuebles';
+import { obtenerEtiquetaLocalidad } from '../constants/localidades';
 import { Select } from './Select';
 import {
   parsearNumeroFiltro,
@@ -131,9 +132,25 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
   const [erroresFormato, setErroresFormato] =
     useState<ErroresFormatoNumerico>(ERRORES_FORMATO_VACIOS);
 
+  // Temporizadores de debounce para escritura numérica
+  const timersRef = useRef<Record<CampoNumerico, ReturnType<typeof setTimeout> | null>>({
+    minM2: null,
+    maxM2: null,
+    minPrecio: null,
+    maxPrecio: null,
+  });
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      Object.values(timers).forEach((t) => t && clearTimeout(t));
+    };
+  }, []);
+
   // Limpia incluso borradores incompletos o inválidos cuando el reset viene desde Sidebar.
   useEffect(() => {
     if (resetVersion === 0) return;
+    Object.values(timersRef.current).forEach((t) => t && clearTimeout(t));
     setBorradores(BORRADORES_VACIOS);
     setErroresFormato(ERRORES_FORMATO_VACIOS);
   }, [resetVersion]);
@@ -170,6 +187,13 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
 
   const manejarCambioNumerico = (campo: CampoNumerico, raw: string) => {
     setBorradores((prev) => ({ ...prev, [campo]: raw }));
+
+    // Si había un temporizador pendiente para este campo, lo cancelamos al seguir tipeando
+    if (timersRef.current[campo]) {
+      clearTimeout(timersRef.current[campo]!);
+      timersRef.current[campo] = null;
+    }
+
     const res = parsearNumeroFiltro(raw);
 
     if (res.estado === 'vacio') {
@@ -189,7 +213,12 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
     }
 
     setErroresFormato((prev) => ({ ...prev, [campo]: null }));
-    onActualizarFiltros({ [campo]: res.valor });
+
+    // Esperar a que el usuario termine de tipear (450ms de pausa) antes de aplicar el filtro y reescribir la URL
+    timersRef.current[campo] = setTimeout(() => {
+      onActualizarFiltros({ [campo]: res.valor });
+      timersRef.current[campo] = null;
+    }, 450);
   };
 
   const alternarTipo = (tipo: TipoInmueble) => {
@@ -213,6 +242,7 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
   };
 
   const manejarLimpiar = () => {
+    Object.values(timersRef.current).forEach((t) => t && clearTimeout(t));
     setBorradores(BORRADORES_VACIOS);
     setErroresFormato(ERRORES_FORMATO_VACIOS);
     onLimpiarFiltros();
@@ -288,7 +318,10 @@ export const FiltersPanel: React.FC<FiltersPanelProps> = ({
           }
           options={[
             { value: null, label: 'Todas las localidades' },
-            ...localidadesDisponibles.map((loc) => ({ value: loc, label: loc })),
+            ...localidadesDisponibles.map((loc) => ({
+              value: loc,
+              label: obtenerEtiquetaLocalidad(loc),
+            })),
           ]}
           searchable
           searchPlaceholder="Buscar localidad..."

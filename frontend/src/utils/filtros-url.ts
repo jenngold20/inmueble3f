@@ -91,10 +91,35 @@ export const FiltrosUrlSchema = z.object({
 
 /**
  * Lee el estado de filtros y de selección desde el query string.
- * Si una clave aparece repetida, `Object.fromEntries` conserva la última.
+ * - Para campos de lista múltiple (tipo, zona): combina tanto valores separados por comas
+ *   (?tipo=galpon,local) como claves repetidas en query string (?tipo=galpon&tipo=local).
+ * - Para campos escalares (operacion, moneda, precios, etc.): conserva el último valor especificado.
  */
 export function leerEstadoURL(search: string): EstadoURL {
-  const crudo = Object.fromEntries(new URLSearchParams(search).entries());
+  const params = new URLSearchParams(search);
+
+  const obtenerUltimo = (clave: string): string | null => {
+    const todos = params.getAll(clave);
+    return todos.length > 0 ? todos[todos.length - 1] : null;
+  };
+
+  const obtenerLista = (clave: string): string => {
+    return params.getAll(clave).join(',');
+  };
+
+  const crudo = {
+    [CLAVES_URL.tipo]: obtenerLista(CLAVES_URL.tipo),
+    [CLAVES_URL.operacion]: obtenerUltimo(CLAVES_URL.operacion),
+    [CLAVES_URL.localidad]: obtenerUltimo(CLAVES_URL.localidad),
+    [CLAVES_URL.m2min]: obtenerUltimo(CLAVES_URL.m2min),
+    [CLAVES_URL.m2max]: obtenerUltimo(CLAVES_URL.m2max),
+    [CLAVES_URL.precioMin]: obtenerUltimo(CLAVES_URL.precioMin),
+    [CLAVES_URL.precioMax]: obtenerUltimo(CLAVES_URL.precioMax),
+    [CLAVES_URL.moneda]: obtenerUltimo(CLAVES_URL.moneda),
+    [CLAVES_URL.zona]: obtenerLista(CLAVES_URL.zona),
+    [CLAVES_URL.inmueble]: obtenerUltimo(CLAVES_URL.inmueble),
+  };
+
   const resultado = FiltrosUrlSchema.safeParse(crudo);
 
   if (!resultado.success) {
