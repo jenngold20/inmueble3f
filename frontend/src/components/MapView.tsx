@@ -1,5 +1,5 @@
-import React from 'react';
-import { MapContainer, TileLayer } from 'react-leaflet';
+import React, { useCallback, useMemo, useState } from 'react';
+import { MapContainer, Pane, TileLayer } from 'react-leaflet';
 import {
   BOUNDS_TRES_DE_FEBRERO,
   INITIAL_ZOOM,
@@ -9,7 +9,13 @@ import {
   TILE_LAYER_URL,
   TRES_DE_FEBRERO_CENTER,
 } from '../constants/mapa';
+import { VISIBILIDAD_INICIAL, type GrupoCapaId } from '../constants/capas';
 import type { Inmueble } from '../schemas/inmueble.schema';
+import { obtenerCapas } from '../services/geojson.service';
+import { CapaLimite } from './CapaLimite';
+import { CapaLocalidades } from './CapaLocalidades';
+import { CapasZonificacion } from './CapasZonificacion';
+import { ControlCapas } from './ControlCapas';
 import { PinInmueble } from './PinInmueble';
 
 interface MapViewProps {
@@ -18,7 +24,19 @@ interface MapViewProps {
   onSeleccionar: (id: string) => void;
 }
 
+/**
+ * Orquesta el mapa: capas base, capas GeoJSON de referencia y pines.
+ * Las capas se validan y memorizan una sola vez en geojson.service.
+ * Panes: límite (410) < localidades (415) < zonificación (420) < pines (600).
+ */
 export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onSeleccionar }) => {
+  const capas = useMemo(() => obtenerCapas(), []);
+  const [visibles, setVisibles] = useState<Record<GrupoCapaId, boolean>>(VISIBILIDAD_INICIAL);
+
+  const alternarCapa = useCallback((id: GrupoCapaId) => {
+    setVisibles((previas) => ({ ...previas, [id]: !previas[id] }));
+  }, []);
+
   return (
     <div className="relative w-full h-full flex-1 bg-slate-100">
       <MapContainer
@@ -35,6 +53,21 @@ export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onS
           attribution={TILE_LAYER_ATTRIBUTION}
           url={TILE_LAYER_URL}
         />
+
+        {capas.ok && (
+          <>
+            <Pane name="limite" style={{ zIndex: 410 }}>
+              {visibles.limite && <CapaLimite limite={capas.limite} />}
+            </Pane>
+            <Pane name="localidades" style={{ zIndex: 415 }}>
+              {visibles.localidades && <CapaLocalidades localidades={capas.localidades} />}
+            </Pane>
+            <Pane name="zonificacion" style={{ zIndex: 420 }}>
+              <CapasZonificacion zonas={capas.zonas} visibles={visibles} />
+            </Pane>
+          </>
+        )}
+
         {inmuebles.map((inmueble) => (
           <PinInmueble
             key={inmueble.id}
@@ -45,8 +78,15 @@ export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onS
         ))}
       </MapContainer>
 
+      <ControlCapas
+        visibles={visibles}
+        onToggle={alternarCapa}
+        disponible={capas.ok}
+        zonas={capas.ok ? capas.zonas : []}
+      />
+
       {/* Floating Info Overlay */}
-      <div className="absolute top-4 right-4 z-[400] hidden md:block bg-white/95 backdrop-blur-sm border border-slate-200 px-3 py-2 rounded-lg shadow-sm text-xs text-slate-700">
+      <div className="absolute bottom-4 left-4 z-[400] hidden md:block bg-white/95 backdrop-blur-sm border border-slate-200 px-3 py-2 rounded-lg shadow-sm text-xs text-slate-700">
         <span className="font-semibold text-slate-900">Plataforma Inmobiliaria 3F</span>
         <div className="text-xs text-slate-600">Zonificación & Radicación Productiva</div>
       </div>

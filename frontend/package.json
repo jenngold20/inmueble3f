@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test:filtros": "npx tsx src/scripts/test-filtros.ts",
-    "test": "npm run test:filtros"
+    "test:capas": "npx tsx src/scripts/test-capas-geojson.ts",
+    "test": "npm run test:filtros && npm run test:capas"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
