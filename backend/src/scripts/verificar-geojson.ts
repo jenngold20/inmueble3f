@@ -84,7 +84,7 @@ async function main() {
     },
     {
       nombre: 'Loma Hermosa (Zona Industrial Intensiva)',
-      coord: [-58.5980, -34.5620],
+      coord: [-58.5950, -34.5680],
       esperaEnPartido: true,
       zonaEsperada: 'RMI3',
     },

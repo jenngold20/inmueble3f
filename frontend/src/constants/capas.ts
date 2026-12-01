@@ -80,17 +80,57 @@ export const CATEGORIA_LABEL: Record<CategoriaZona, string> = {
 
 export const ESTILO_LIMITE: PathOptions = {
   color: COLOR_LIMITE_PARTIDO,
-  weight: 2,
-  opacity: 0.7,
-  dashArray: '6 4',
+  weight: 3,
+  opacity: 0.9,
+  dashArray: '8 5',
   fill: false,
 };
 
-/** Límites de localidades: trazo discontinuo fino y sin relleno. */
+/**
+ * Paleta cartográfica por código de entidad (`cod_ent`) de `localidades.geojson`.
+ * Seleccionada para que dos localidades lindantes nunca compartan el mismo tono
+ * y mantengan legibles las calles, nombres y capas de zonificación.
+ */
+export const COLORES_LOCALIDAD: Readonly<Record<string, string>> = {
+  '01': '#0284C7', // Caseros
+  '02': '#7C3AED', // Churruca
+  '03': '#16A34A', // Ciudad Jardín Lomas del Palomar
+  '04': '#EA580C', // Ciudadela
+  '05': '#0D9488', // El Libertador
+  '06': '#4F46E5', // José Ingenieros
+  '07': '#2563EB', // Loma Hermosa
+  '08': '#9333EA', // Martín Coronado
+  '09': '#EA580C', // Once de Septiembre
+  '10': '#E11D48', // Pablo Podestá
+  '11': '#65A30D', // Remedios de Escalada de San Martín
+  '12': '#DC2626', // Sáenz Peña
+  '13': '#0D9488', // Santos Lugares
+  '14': '#DB2777', // Villa Bosch
+  '15': '#D97706', // Villa Raffo
+};
+
+/** Límites de localidades: estilo base con relleno suave translúcido. */
 export const ESTILO_LOCALIDAD: PathOptions = {
   color: COLOR_LOCALIDADES,
-  weight: 1.5,
-  opacity: 0.8,
-  dashArray: '2 4',
-  fill: false,
+  weight: 2,
+  opacity: 0.85,
+  fill: true,
+  fillColor: COLOR_LOCALIDADES,
+  fillOpacity: 0.16,
 };
+
+export function obtenerColorLocalidad(codEnt: string): string {
+  return COLORES_LOCALIDAD[codEnt] ?? COLOR_LOCALIDADES;
+}
+
+export function obtenerEstiloLocalidad(codEnt: string, resaltado = false): PathOptions {
+  const color = obtenerColorLocalidad(codEnt);
+  return {
+    color,
+    weight: resaltado ? 3.5 : 2,
+    opacity: resaltado ? 1 : 0.85,
+    fill: true,
+    fillColor: color,
+    fillOpacity: resaltado ? 0.3 : 0.16,
+  };
+}
