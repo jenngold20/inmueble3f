@@ -6,6 +6,7 @@ import {
   type TipoOperacion,
   type Moneda,
 } from '../schemas/aviso-crudo.schema.js';
+import { resolverLocalidadOficial } from '../../../backend/src/constants/localidades.js';
 
 /* ==========================================================================
    HELPERS DE NORMALIZACIÓN Y LIMPIEZA DE DATOS
@@ -160,32 +161,7 @@ export function normalizarOperacion(raw: string | null | undefined): TipoOperaci
  */
 export function normalizarLocalidad(raw: string | null | undefined): string {
   if (!raw) return 'Caseros';
-  const t = raw.toLowerCase();
-
-  const localidadesOficiales = [
-    'Caseros',
-    'Villa Bosch',
-    'Ciudadela',
-    'Loma Hermosa',
-    'Santos Lugares',
-    'Ciudad Jardín',
-    'El Palomar',
-    'Pablo Podestá',
-    'Churruca',
-    'Remedios de Escalada',
-    'Martín Coronado',
-    'Sáenz Peña',
-    'José Ingenieros',
-    '11 de Septiembre',
-  ];
-
-  for (const loc of localidadesOficiales) {
-    if (t.includes(loc.toLowerCase())) {
-      return loc;
-    }
-  }
-
-  return 'Caseros';
+  return resolverLocalidadOficial(raw).nombreOficial;
 }
 
 /* ==========================================================================
@@ -352,9 +328,16 @@ function extraerFichaDesdeCSS($: cheerio.CheerioAPI, url: string): AvisoCrudo | 
 
   const fotos: string[] = [];
   $('img.gallery-image, .card__photos img, .gallery img').each((_, el) => {
-    const src = $(el).attr('src') || $(el).attr('data-src');
-    if (src && src.startsWith('http')) {
-      fotos.push(src);
+    const raw = $(el).attr('data-src') || $(el).attr('src');
+    if (
+      raw &&
+      raw.startsWith('http') &&
+      !raw.includes('_files/') &&
+      !raw.includes('placeholder') &&
+      !raw.includes('logo') &&
+      !raw.startsWith('data:')
+    ) {
+      fotos.push(raw);
     }
   });
 
@@ -461,12 +444,27 @@ function extraerDesdeListado($: cheerio.CheerioAPI, urlBase: string): AvisoCrudo
       }
     });
 
-    // Fotos
+    // Fotos (Prioriza data-src real del CDN y descarta directorios locales *_files del guardado HTML)
     const fotos: string[] = [];
     item.find('img').each((_, img) => {
-      const src = $(img).attr('src') || $(img).attr('data-src');
-      if (src && (src.startsWith('http') || src.startsWith('./') || src.startsWith('/'))) {
-        fotos.push(src.startsWith('http') ? src : `https://www.argenprop.com${src.replace(/^\./, '')}`);
+      const dataSrc = $(img).attr('data-src');
+      const src = $(img).attr('src');
+      const raw = dataSrc || src;
+
+      if (
+        !raw ||
+        raw.includes('_files/') ||
+        raw.includes('placeholder') ||
+        raw.includes('logo') ||
+        raw.startsWith('data:')
+      ) {
+        return;
+      }
+
+      if (raw.startsWith('http')) {
+        fotos.push(raw);
+      } else if (raw.startsWith('/') || raw.startsWith('./')) {
+        fotos.push(`https://www.argenprop.com${raw.replace(/^\./, '')}`);
       }
     });
 

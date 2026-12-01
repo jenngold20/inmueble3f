@@ -6,6 +6,7 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
+    "pipeline:fixtures": "npm --prefix ../scraper run pipeline:fixtures",
     "geo:verify": "tsx src/scripts/verificar-geojson.ts",
     "geo:service-test": "tsx src/scripts/test-geo-service.ts",
     "dedup:test": "tsx src/scripts/test-deduplicacion.ts",
