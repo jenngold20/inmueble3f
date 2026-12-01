@@ -59,7 +59,7 @@ Quedan por debajo de `markerPane` (600) para que los pines de inmuebles estén s
 
 **3.D Carga sin fetch.** Se mantiene el patrón `?raw` del service: import estático, validación Zod y memoización al importar el módulo. Si una capa no valida, `obtenerCapas()` devuelve `ok: false`, no se dibuja ningún GeoJSON y `ControlCapas` muestra "no disponibles" (degradación elegante).
 
-**3.E Localidades.** El archivo tiene 15 features `MultiPolygon` con `fid`, `cod_ent`, `cod_loc` y `nombre`. Requiere un esquema propio porque no tiene categoría, color ni opacidad. El tooltip muestra el nombre y el popup agrega el código INDEC.
+**3.E Localidades.** El archivo tiene 15 features `MultiPolygon` con `fid`, `cod_ent`, `cod_loc` y `nombre`. Requiere un esquema propio porque no tiene categoría, color ni opacidad. El tooltip muestra el nombre oficial y el popup agrega el código INDEC. El nombre visible se resuelve contra el catálogo oficial de `dev` (`constants/localidades.ts`, CARD-UI-09): el alias `11 de Septiembre` del GeoJSON se muestra como `Once de Septiembre` para que coincida con el selector de filtros.
 
 **3.F Overlays.** El "Floating Info Overlay" se mueve a `bottom-4 left-4` para no pisarse con `ControlCapas`, que conserva `top-4 right-4`.
 
@@ -81,8 +81,8 @@ Quedan por debajo de `markerPane` (600) para que los pines de inmuebles estén s
 ### 5. Pruebas
 
 **Automatizadas** (`npm run test`):
-- 19 casos de filtros existentes.
-- 18 validaciones de capas: esquemas Zod de las cuatro fuentes, cantidades, códigos únicos, anillos cerrados, bbox, colores alineados, localidades `MultiPolygon`, identificación y nombres únicos.
+- 25 casos de filtros (incluye catálogo oficial de localidades y alias del GeoJSON).
+- 19 validaciones de capas: esquemas Zod de las cuatro fuentes, cantidades, códigos únicos, anillos cerrados, bbox, colores alineados, localidades `MultiPolygon`, identificación, nombres únicos y pertenencia al catálogo oficial.
 
 **Manuales** (escritorio y móvil):
 - La zonificación se ve con los colores del `.geojson` y transparencia.
