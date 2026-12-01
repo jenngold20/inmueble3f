@@ -25,6 +25,14 @@ export const TILE_LAYER_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 /**
+ * Trazos de las capas de límites (no son colores de zona, ver IDENTIDAD_VISUAL §1).
+ * - Límite del partido: azul oscuro de marca (municipal-800, #00365B).
+ * - Localidades: gris neutro (slate-500, #64748B) para no competir con la zonificación.
+ */
+export const COLOR_LIMITE_PARTIDO = '#00365B';
+export const COLOR_LOCALIDADES = '#64748B';
+
+/**
  * Generador de pin SVG/CSS personalizado para Leaflet.
  * Se crea una sola vez por tipo y estado para evitar recreaciones en render.
  * La clase `pin-inner` permite marcar el foco por teclado desde index.css.
