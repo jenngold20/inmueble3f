@@ -10,6 +10,7 @@ import {
   type FeatureZona,
 } from '../schemas/geojson.schema.js';
 import { ZONA_INFO } from '../constants/zonas.js';
+import { buscarLocalidadOficial } from '../constants/localidades.js';
 
 /* ==========================================================================
    VALIDACIÓN OFFLINE DE CAPAS GEOJSON (CARD-GEO-08)
@@ -217,6 +218,15 @@ assert(
   nombresLocalidades.size === localidades.length,
   'Los nombres de las localidades son únicos',
   `Nombres: ${[...nombresLocalidades].join(', ')}`
+);
+
+const localidadesEnCatalogo = localidades.every(
+  (localidad) => buscarLocalidadOficial(localidad.properties.nombre) !== undefined
+);
+assert(
+  localidadesEnCatalogo,
+  'Todas las localidades del GeoJSON pertenecen al catálogo oficial 3F (incluye alias)',
+  'Integración con frontend/src/constants/localidades.ts (CARD-UI-09)'
 );
 
 assert(

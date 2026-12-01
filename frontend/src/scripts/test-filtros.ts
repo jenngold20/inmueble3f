@@ -383,6 +383,15 @@ assert(
   query24
 );
 
+console.log('\n--- TEST 25: Alias del GeoJSON ("11 de Septiembre") resuelve a la localidad oficial ---');
+const aliasGeoJson = buscarLocalidadOficial('11 de Septiembre');
+const etiquetaAlias = obtenerEtiquetaLocalidad('11 de Septiembre');
+assert(
+  aliasGeoJson?.nombre === 'Once de Septiembre' && etiquetaAlias === 'Once de Septiembre',
+  'Caso 25: El nombre usado por data/geojson/localidades.geojson se integra al catálogo oficial (CARD-GEO-08)',
+  `Alias: "11 de Septiembre" -> "${aliasGeoJson?.nombre}"`
+);
+
 console.log('\n========================================================');
 console.log(`🎉 RESUMEN DE PRUEBAS DE FILTROS: ${testsPasados}/${totalTests} EXITOSAS`);
 console.log('========================================================\n');

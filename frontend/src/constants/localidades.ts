@@ -48,16 +48,30 @@ export function normalizarLocalidad(texto: string): string {
     .trim();
 }
 
-/** Mapa para búsqueda O(1) insensible a tildes y mayúsculas */
+/**
+ * Alias usados por fuentes externas (p. ej. `data/geojson/localidades.geojson`)
+ * para referirse a una misma localidad del catálogo oficial.
+ */
+const ALIAS_LOCALIDADES_3F: Readonly<Record<string, string>> = {
+  '11 de septiembre': 'Once de Septiembre',
+};
+
+function normalizarClaveLocalidad(nombre: string): string {
+  const normalizado = normalizarLocalidad(nombre);
+  const destino = ALIAS_LOCALIDADES_3F[normalizado];
+  return destino ? normalizarLocalidad(destino) : normalizado;
+}
+
+/** Mapa para búsqueda O(1) insensible a tildes, mayúsculas y alias de fuentes externas */
 const MAPA_LOCALIDADES_3F = new Map<string, LocalidadInfo>(
-  LOCALIDADES_3F.map((loc) => [normalizarLocalidad(loc.nombre), loc]),
+  LOCALIDADES_3F.map((loc) => [normalizarClaveLocalidad(loc.nombre), loc]),
 );
 
 /**
  * Busca si una localidad pertenece al catálogo oficial de Tres de Febrero.
  */
 export function buscarLocalidadOficial(nombre: string): LocalidadInfo | undefined {
-  return MAPA_LOCALIDADES_3F.get(normalizarLocalidad(nombre));
+  return MAPA_LOCALIDADES_3F.get(normalizarClaveLocalidad(nombre));
 }
 
 /**
