@@ -12,16 +12,21 @@ import {
 } from '../models/index.js';
 import { AvisoCrudoIngestaSchema } from '../schemas/ingesta.schema.js';
 import { procesarLoteAvisos } from '../services/ingesta.service.js';
+import { guardarAvisoDeduplicado } from '../services/persistencia-aviso.service.js';
 import { AppError } from '../types/errors.js';
+import type { FuenteDatos } from '../types/dominio.types.js';
 import type {
   AvisoCrudoIngesta,
+  AvisoValidado,
   IngestaLote,
+  ResultadoAviso,
   ResultadoIngesta,
 } from '../types/ingesta.types.js';
+import { esResultadoFallido } from '../types/ingesta.types.js';
 import { verificar } from './test-helpers.js';
 
 /* ==========================================================================
-   SUITE DE INTEGRACIÓN DE INGESTA (CARD-ING-01B)
+   SUITE DE INTEGRACIÓN DE INGESTA (CARD-ING-01B + CARD-ING-03B)
    ========================================================================== */
 
 const __filename = fileURLToPath(import.meta.url);
@@ -79,6 +84,13 @@ const baseFixture = fixture.find((aviso) => aviso.tipo === 'galpon') ?? fixture[
  */
 const PERF_COORD = { lat: -34.5802, lng: -58.5401 };
 
+/**
+ * Coordenada propia de CARD-ING-03B, separada de COORD y PERF_COORD para que
+ * los escenarios cross-source, reactivación, rollback y concurrencia no
+ * interfieran con las suites anteriores.
+ */
+const ING03B_COORD = { lat: -34.5900, lng: -58.5700 };
+
 function crearAviso(
   sufijo: string,
   overrides: Partial<AvisoCrudoIngesta> = {}
@@ -116,6 +128,39 @@ function crearAvisoPerf(
     superficieCubiertaM2: 500,
     ...overrides,
   });
+}
+
+/**
+ * Aviso ya normalizado (`AvisoValidado`) para llamar directamente a
+ * `guardarAvisoDeduplicado()` en los escenarios de rollback y concurrencia,
+ * sin pasar por el orquestador de lote.
+ */
+function crearAvisoValidado(
+  sufijo: string,
+  overrides: Partial<AvisoValidado> = {}
+): AvisoValidado {
+  return {
+    idExterno: `${PREFIJO}${sufijo}`,
+    fuente: 'argenprop',
+    url: `https://www.argenprop.com/test-ingesta/${sufijo}`,
+    titulo: `Aviso de prueba ${sufijo}`,
+    descripcion: 'Aviso sintético para el escenario de persistencia relacional',
+    tipo: 'galpon',
+    operacion: 'alquiler',
+    precio: 1_000,
+    moneda: 'USD',
+    direccion: 'Av. San Martín 2450',
+    localidad: 'Caseros',
+    lat: ING03B_COORD.lat,
+    lng: ING03B_COORD.lng,
+    superficieTotalM2: 600,
+    superficieCubiertaM2: 500,
+    anunciante: null,
+    comercializadora: null,
+    contactoTelefono: null,
+    fotos: [],
+    ...overrides,
+  };
 }
 
 async function obtenerAviso(idExterno: string): Promise<AvisoModel> {
@@ -206,8 +251,11 @@ function datosDeRespuesta(body: Record<string, unknown>): ResultadoIngesta {
   return data as ResultadoIngesta;
 }
 
-async function ejecutarLote(avisos: unknown[]): Promise<ResultadoIngesta> {
-  const lote: IngestaLote = { fuente: 'argenprop', avisos };
+async function ejecutarLote(
+  avisos: unknown[],
+  fuente: FuenteDatos = 'argenprop'
+): Promise<ResultadoIngesta> {
+  const lote: IngestaLote = { fuente, avisos };
   const resultado = await procesarLoteAvisos(lote);
   corridaIds.add(resultado.corridaId);
   resultados.push(resultado);
@@ -606,6 +654,156 @@ const escenarios: Array<{ nombre: string; ejecutar: () => Promise<void> }> = [
     },
   },
   {
+    nombre: '03B: cross-source Argenprop + Zonaprop comparten Inmueble',
+    ejecutar: async () => {
+      const coord = { lat: ING03B_COORD.lat, lng: ING03B_COORD.lng };
+
+      const arg = await ejecutarLote([crearAviso('cross-arg', coord)], 'argenprop');
+      verificar(arg.nuevos === 1, `Se esperaba 1 nuevo en Argenprop y llegaron ${arg.nuevos}`);
+
+      const zona = await ejecutarLote([crearAviso('cross-zona', coord)], 'zonaprop');
+      verificar(zona.nuevos === 1, `Se esperaba 1 nuevo en Zonaprop y llegaron ${zona.nuevos}`);
+
+      const avisoArg = await obtenerAviso(`${PREFIJO}cross-arg`);
+      const avisoZona = await obtenerAviso(`${PREFIJO}cross-zona`);
+
+      verificar(
+        avisoArg.inmuebleId === avisoZona.inmuebleId,
+        'Ambos avisos debían compartir el mismo Inmueble físico'
+      );
+
+      const inmuebles = await InmuebleModel.count({ where: { id: avisoArg.inmuebleId } });
+      verificar(inmuebles === 1, 'Debía existir exactamente 1 Inmueble para esa parcela');
+
+      const avisos = await AvisoModel.count({ where: { inmuebleId: avisoArg.inmuebleId } });
+      verificar(avisos === 2, `Se esperaban 2 avisos vinculados y hay ${avisos}`);
+
+      for (const aviso of [avisoArg, avisoZona]) {
+        verificar(aviso.estado === 'activo', `El aviso ${aviso.idExterno} debía estar activo`);
+        verificar(
+          aviso.fechaVistoPrimeraVez !== null && aviso.fechaVistoUltimaVez !== null,
+          `El aviso ${aviso.idExterno} debía tener fechas no nulas`
+        );
+      }
+    },
+  },
+  {
+    nombre: '03B: reactivación de un aviso en baja',
+    ejecutar: async () => {
+      const coord = { lat: ING03B_COORD.lat, lng: ING03B_COORD.lng };
+
+      const primera = await ejecutarLote([crearAviso('reactivar', coord)], 'argenprop');
+      verificar(primera.nuevos === 1, `Se esperaba 1 nuevo y llegaron ${primera.nuevos}`);
+
+      const aviso = await obtenerAviso(`${PREFIJO}reactivar`);
+      const fechaPrimeraOriginal = aviso.fechaVistoPrimeraVez.getTime();
+      const fechaUltimaOriginal = aviso.fechaVistoUltimaVez.getTime();
+      const inmueblesAntes = await contarInmueblesDeLaCorrida();
+
+      await aviso.update({ estado: 'baja' });
+
+      await new Promise((resolve) => setTimeout(resolve, 20));
+
+      const segunda = await ejecutarLote([crearAviso('reactivar', coord)], 'argenprop');
+      verificar(
+        segunda.actualizados === 1,
+        `Se esperaba 1 actualizado y llegaron ${segunda.actualizados}`
+      );
+
+      const reactivado = await obtenerAviso(`${PREFIJO}reactivar`);
+      verificar(reactivado.estado === 'activo', 'El aviso debía reactivarse a "activo"');
+      verificar(
+        reactivado.fechaVistoUltimaVez.getTime() > fechaUltimaOriginal,
+        'fechaVistoUltimaVez debía refrescarse al reingestar'
+      );
+      verificar(
+        reactivado.fechaVistoPrimeraVez.getTime() === fechaPrimeraOriginal,
+        'fechaVistoPrimeraVez debía preservarse'
+      );
+
+      const inmueblesDespues = await contarInmueblesDeLaCorrida();
+      verificar(
+        inmueblesDespues === inmueblesAntes,
+        'No debía crearse un Inmueble nuevo al reactivar'
+      );
+    },
+  },
+  {
+    nombre: '03B: rollback cuando falla la creación del Aviso',
+    ejecutar: async () => {
+      const coord = { lat: ING03B_COORD.lat + 0.03, lng: ING03B_COORD.lng + 0.03 };
+      const aviso = crearAvisoValidado('rollback', coord);
+
+      const createOriginal = AvisoModel.create;
+      AvisoModel.create = ((..._args: unknown[]) =>
+        Promise.reject(
+          new Error('Fallo simulado al crear el Aviso')
+        )) as unknown as typeof AvisoModel.create;
+
+      let resultado: ResultadoAviso | null = null;
+
+      try {
+        resultado = await guardarAvisoDeduplicado(aviso, { indice: 0, fechaCorrida: new Date() });
+      } finally {
+        AvisoModel.create = createOriginal;
+      }
+
+      verificar(resultado !== null, 'La operación de rollback debía devolver un resultado');
+
+      if (resultado !== null) {
+        verificar(
+          resultado.estado === 'fallido',
+          `Se esperaba 'fallido' y llegó ${resultado.estado}`
+        );
+        verificar(
+          esResultadoFallido(resultado) && resultado.motivo === 'ERROR_DESCONOCIDO',
+          'El fallo genérico debía clasificarse como ERROR_DESCONOCIDO'
+        );
+      }
+
+      const inmuebles = await InmuebleModel.count({
+        where: { lat: coord.lat, lng: coord.lng },
+      });
+      verificar(inmuebles === 0, 'No debía quedar un Inmueble tras el rollback');
+
+      const avisos = await AvisoModel.count({ where: { idExterno: `${PREFIJO}rollback` } });
+      verificar(avisos === 0, 'No debía quedar un Aviso con ese idExterno');
+    },
+  },
+  {
+    nombre: '03B: concurrencia de 5 avisos sobre la misma parcela',
+    ejecutar: async () => {
+      const coord = { lat: ING03B_COORD.lat + 0.01, lng: ING03B_COORD.lng + 0.01 };
+      const ids = ['conc-1', 'conc-2', 'conc-3', 'conc-4', 'conc-5'];
+      const fechaCorrida = new Date();
+
+      const resultados = await Promise.all(
+        ids.map((id, indice) =>
+          guardarAvisoDeduplicado(crearAvisoValidado(id, coord), { indice, fechaCorrida })
+        )
+      );
+
+      for (const resultado of resultados) {
+        verificar(
+          resultado.estado === 'nuevo',
+          `Se esperaba 'nuevo' y llegó ${resultado.estado} para ${resultado.idExterno}`
+        );
+      }
+
+      const avisos = await AvisoModel.findAll({
+        where: { idExterno: { [Op.in]: ids.map((id) => `${PREFIJO}${id}`) } },
+      });
+      verificar(avisos.length === 5, `Se esperaban 5 avisos persistidos y hay ${avisos.length}`);
+
+      const inmuebleIds = new Set(avisos.map((aviso) => aviso.inmuebleId));
+      verificar(inmuebleIds.size === 1, 'Los 5 avisos debían compartir un único inmuebleId');
+
+      const [inmuebleId] = [...inmuebleIds];
+      const inmuebles = await InmuebleModel.count({ where: { id: inmuebleId } });
+      verificar(inmuebles === 1, 'Debía existir exactamente 1 Inmueble tras la carrera');
+    },
+  },
+  {
     nombre: 'Invariante totalLeidos === nuevos + actualizados + fallidos',
     ejecutar: async () => {
       verificar(resultados.length >= 6, `Se esperaban al menos 6 corridas OK y hay ${resultados.length}`);
@@ -680,7 +878,7 @@ const escenarios: Array<{ nombre: string; ejecutar: () => Promise<void> }> = [
 
 async function main(): Promise<void> {
   console.log('🧪 ========================================================');
-  console.log('   SUITE DE INTEGRACIÓN DE INGESTA (CARD-ING-01B)');
+  console.log('   SUITE DE INTEGRACIÓN DE INGESTA (CARD-ING-01B + CARD-ING-03B)');
   console.log('   Plataforma Inmobiliaria Tres de Febrero');
   console.log('========================================================\n');
 
