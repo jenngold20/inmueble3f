@@ -27,14 +27,19 @@ Este documento formaliza el conjunto integral de **Historias de Usuario (HU)** p
      ├─► ÉPICA 2: Cruce Espacial y Zonificación Municipal (GIS & Turf.js)
      │    ├─ HU-GEO-06: Determinación Automatizada de Zona por Coordenadas [3 SP]
      │    ├─ HU-GEO-07: Delimitación de Sectores Camino del Buen Ayre (RC1, RC2, RC3) [3 SP]
-     │    └─ HU-GEO-08: Visualización de Capas de Zonificación en Mapa Leaflet [3 SP]
+     │    ├─ HU-GEO-08: Visualización de Capas de Zonificación en Mapa Leaflet [3 SP]
+     │    ├─ HU-GEO-09: Integración y Pulido del Parcelario Oficial (Sistemas 3F) [3 SP]
+     │    └─ HU-GEO-10: Desglose Individual de Capas por Subzona en Mapa [2 SP]
      │
      ├─► ÉPICA 3: Búsqueda, Filtrado y Visualización en Mapa (Frontend / UX)
      │    ├─ HU-MAP-09: Navegación Geoespacial y Clúster de Inmuebles [3 SP]
      │    ├─ HU-MAP-10: Filtrado Dinámico Multicriterio de la Oferta [3 SP]
-     │    ├─ HU-MAP-11: Filtro Inteligente de Aptitud por Rubro Empresarial [5 SP]
+     │    ├─ HU-MAP-11: Nomenclador de Actividades y Asistente Guiado (Futuro Público) [5 SP]
      │    ├─ HU-MAP-12: Ficha Técnica Detallada y Datos de Comercialización [2 SP]
-     │    └─ HU-MAP-13: Persistencia de Filtros y Búsquedas en URL (Deep Linking) [2 SP]
+     │    ├─ HU-MAP-13: Persistencia de Filtros y Búsquedas en URL (Deep Linking) [2 SP]
+     │    ├─ HU-MAP-14: Buscador por Dirección y Filtro por Zonificación Puntual [2 SP]
+     │    ├─ HU-FAV-01: Cartera de Inmuebles Favoritos (Preselección Interna) [2 SP]
+     │    └─ HU-PDF-01: Exportación de Ficha Individual a PDF (Plantilla 1 Página) [3 SP]
      │
      └─► ÉPICA 4: Inteligencia de Demanda, Métricas y Monitoreo
           ├─ HU-MTR-14: Registro de Consultas y Búsquedas de Empresas [3 SP]
@@ -167,8 +172,8 @@ Escenario: Creación de nuevo inmueble por superar tolerancia de superficie
 ### 📋 HU-ING-04: Carga Manual y Carga Masiva por Planillas (Brokers)
 * **Código:** `HU-ING-04`
 * **Épica:** Ingesta Multicanal
-* **Prioridad:** Media (Sprint 2)
-* **Estimación:** **3 SP**
+* **Prioridad:** Baja (Post-Sprint 2 — Relegada en reunión del 1 de Diciembre)
+* **Estimación:** **3 SP** *(Desglosada en `CARD-ING-07` formulario manual y `CARD-ING-08` importación CSV)*
 
 #### Narrativa:
 > **Como** Operador de Datos Municipal,  
@@ -361,16 +366,16 @@ Escenario: Búsqueda sin resultados compatibles
 
 ---
 
-### 📋 HU-MAP-11: Filtro Inteligente de Aptitud por Rubro Empresarial
+### 📋 HU-MAP-11: Nomenclador de Actividades y Asistente Guiado para Usuario Final
 * **Código:** `HU-MAP-11`
 * **Épica:** Búsqueda y Visualización
-* **Prioridad:** Alta (Sprint 2)
-* **Estimación:** **5 SP** *(Requiere slicing a nivel de tareas técnicas $\le 3\text{ SP}$)*
+* **Prioridad:** Largo Plazo / Futuro Público (Revisión Reunión 1 de Diciembre)
+* **Estimación:** **5 SP** *(Dividida en `CARD-RUB-01` Nomenclador/Matriz [3 SP] y `CARD-UX-FUT-01` Asistente Guiado [3 SP])*
 
 #### Narrativa:
-> **Como** Asesor de Inversiones,  
-> **Quiero** seleccionar el rubro productivo de la empresa interesada (ej. metalúrgica, logística, taller, alimentos, comercio minorista) para que el sistema resalte únicamente las propiedades en zonas habilitables,  
-> **Para** garantizar que nunca se recomiende un inmueble en una zona con prohibición de radicación según la normativa municipal.
+> **Como** Usuario Externo / Empresa (en futura etapa abierta al público),  
+> **Quiero** responder un formulario simple indicando si soy industria o comercio y mi tipo de actividad (según el nomenclador municipal) sin tener que saber qué es `C1` o `RMI1`,  
+> **Para** ver de inmediato la cantidad de inmuebles disponibles compatibles con mi actividad en Tres de Febrero.
 
 #### Contexto y Reglas de Dominio:
 - La matriz de rubros vincula cada actividad económica con los códigos permitidos (`Permitido`, `Condicionado`, `Prohibido`).
@@ -533,11 +538,25 @@ Siguiendo la directiva de no superar **3 SP por tarea técnica atómica**, las h
 | **HU-MAP-13** | Sincronización en URL (Deep Linking) | Frontend | **2 SP** | `[CARD-MAP-13]` Sincronización Filtros en URL [2 SP] | **Jenni** | Sprint 1 (1 Dic) |
 | **HU-MTR-16** | Semáforo de Salud y Monitoreo | Monitoreo | **3 SP** | `[CARD-MTR-16]` Semáforo Salud Scrapers [2 SP] | **Leonardo** | Sprint 1 (1 Dic) |
 | **DOC-01/02** | Documentación y Presentación Demo | Gestión | **2 SP** | `[CARD-DOC-01]` Arquitectura, DER y APIs [1 SP]<br>`[CARD-DOC-02]` Guía y Demo para Dirección [1 SP] | **Leonardo**<br>**Luis** | Sprint 1 (1 Dic) |
-| **HU-ING-04** | Carga Manual y Carga Masiva por Planillas | Ingesta | **3 SP** | Post 1 de Diciembre | A definir | Sprint 2 |
-| **HU-ING-05** | Ingesta de Bajas de Habilitaciones | Ingesta | **3 SP** | Post 1 de Diciembre | A definir | Sprint 2 |
-| **HU-MAP-11** | Filtro Inteligente de Aptitud por Rubro | Frontend | **5 SP** | Post 1 de Diciembre (Requiere Matriz) | A definir | Sprint 2 |
-| **HU-MTR-14** | Registro de Consultas y Búsquedas | Métricas | **3 SP** | Post 1 de Diciembre | A definir | Sprint 2 |
-| **HU-MTR-15** | Tablero de Demanda Insatisfecha | Métricas | **5 SP** | Post 1 de Diciembre | A definir | Sprint 3 / V2.0 |
+| **HU-ING-04** | Carga Manual y Carga Masiva por Planillas (CSV) | Ingesta | **3 SP** | `[CARD-ING-07]` / `[CARD-ING-08]` (Baja prioridad) | A definir | Post-Sprint 2 |
+| **HU-ING-05** | Ingesta de Bajas de Habilitaciones | Ingesta | **3 SP** | Post-Sprint 2 | A definir | Post-Sprint 2 |
+| **HU-MAP-11** | Nomenclador de Actividades y Asistente Guiado (Público) | Frontend | **5 SP** | `[CARD-RUB-01]` + `[CARD-UX-FUT-01]` (Largo plazo) | A definir | Futuro / V2.0 |
+| **HU-MTR-14** | Registro de Consultas y Búsquedas | Métricas | **3 SP** | Post-Sprint 2 | A definir | Post-Sprint 2 |
+| **HU-MTR-15** | Tablero de Demanda Insatisfecha | Métricas | **5 SP** | Post-Sprint 2 | A definir | Sprint 3 / V2.0 |
+
+### 🚀 Sprint 2 (1 al 15 de Diciembre de 2026 — Uso Interno y Feedback Demo)
+Tras la reunión de presentación del 1 de diciembre de 2026, se confirmó que **por el momento la plataforma será de uso interno** de la Dirección de Inversiones y se definieron las prioridades concretas del **Sprint 2** (~17 SP totales, distribución **5 : 3 : 2**):
+
+| Tarjeta Trello | Descripción Funcional / Técnica | SP | Responsable | Estado / Dependencia |
+| :--- | :--- | :---: | :--- | :--- |
+| `[CARD-GEO-09]` | Integración y pulido del Parcelario Oficial de Sistemas 3F | **3 SP** | **Leonardo** | To Do *(Depende de entrega de Sistemas)* |
+| `[CARD-ING-05]` | Filtro territorial estricto 3F + proxy/caché de imágenes anti-ORB | **2 SP** | **Leonardo** | To Do *(Carry-over QA)* |
+| `[CARD-MAP-14]` | Buscador por dirección y filtro por zonificación específica | **2 SP** | **Leonardo** | To Do |
+| `[CARD-DOC-01]` | Cierre de documentación técnica (Arquitectura, DER y APIs) | **1 SP** | **Leonardo** | To Do *(Carry-over Sprint 1)* |
+| `[CARD-GEO-10]` | Desglose individual de capas en mapa (`RMI1/2/3`, `C1/2/3`, `RC1/2/3`, `R*`) | **2 SP** | **Luis** | To Do |
+| `[CARD-PDF-01]` | Exportación de ficha individual a PDF (plantilla fija de 1 página) | **3 SP** | **Luis** *(apoyo Jenni)* | To Do *(Depende de formato de Inversiones)* |
+| `[CARD-FAV-01]` | Cartera de inmuebles favoritos en frontend (`localStorage` + Mi Cartera) | **2 SP** | **Jenni** | To Do |
+| `[CARD-UI-07]` / `[CARD-UI-14]` | Pulido tokens Footer, `motion-reduce`, A11y y ergonomía táctil móvil | **2 SP** | **Jenni** | To Do *(Carry-over QA)* |
 
 ### 👥 Resumen de Capacidad del Equipo (Sprint 1)
 - **Leonardo Murano (50% - 5 de 10):** 7 tarjetas, 17 SP. Asume las 5 tareas iniciales bloqueantes (`CARD-BD-01`, `CARD-GEO-07`, `CARD-ING-01A`, `CARD-GEO-06`, `CARD-ING-03A`), más monitoreo (`CARD-MTR-16`) y documentación DER (`CARD-DOC-01`).

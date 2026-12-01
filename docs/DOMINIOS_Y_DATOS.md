@@ -47,3 +47,10 @@ El cruce espacial con Turf.js asigna a cada `Inmueble` su código de zona oficia
 
 ## 5. Geocodificación Fallback
 Si el aviso scrapeado no incluye coordenadas `(lat, lng)` en su código fuente, el sistema consulta la API pública de Datos Argentina (`https://apis.datos.gob.ar/georef/api/direcciones`) filtrando por `provincia=Buenos Aires` y `departamento=Tres de Febrero`.
+
+## 6. Lineamientos de Producto Vigentes (Reunión 01/12/2026)
+- **Alcance de uso:** Uso interno inicial para el equipo de la Dirección de Inversiones.
+- **Visualización y filtrado granular:** Las subzonas (`RMI1/2/3`, `C1/2/3`, `RC1/2/3`, `R1a/R1b/R2a/R2b`) deben poder encenderse, apagarse y filtrarse de manera individual, además de la búsqueda por dirección.
+- **Parcelario oficial:** En gestión con Sistemas 3F para su posterior integración y pulido sobre `/data/geojson/`.
+- **Ficha exportable (1 página):** Formato institucional fijo con variables dinámicas por inmueble desde su tarjeta de detalle.
+- **Nomenclador de actividades (futuro):** Insumo planificado a largo plazo para alimentar un asistente guiado de consulta pública que traduzca tipo de industria/actividad a zonas habilitadas sin exponer códigos urbanísticos.

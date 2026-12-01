@@ -120,3 +120,22 @@ Este documento recopila las decisiones técnicas y arquitectónicas clave adopta
     - Rendimiento extremo: ~0.0015 ms por evaluación en memoria.
   - **Trade-off:** 
     - En caso de avisos atípicos que no informen superficie en m², la coincidencia queda supeditada a la proximidad espacial estricta bajo registro de auditoría.
+
+---
+
+### [ADR-008] Definiciones de Producto y Priorización Post-Demo (Reunión 01/12/2026)
+- **Fecha:** 2026-12-01
+- **Estado:** Aceptado (Sprint 2)
+- **Contexto:** Tras la demostración del Sprint 1 ante la Dirección de Inversiones, se relevaron definiciones de alcance operativo y prioridades funcionales concretas.
+- **Decisión:**
+  1. **Operación de Uso Interno:** Por el momento la plataforma operará exclusivamente para uso interno de la Dirección de Inversiones (postergando la apertura pública general).
+  2. **Desglose Individual de Capas y Filtros (`CARD-GEO-10`, `CARD-MAP-14`):** Dividir el control de capas del mapa y filtros por subzona individual (`RMI1`, `RMI2`, `RMI3`, `C1`, `C2`, `C3`, `RC1`, `RC2`, `RC3` y subzonas residenciales), sumando búsqueda por calle/dirección.
+  3. **Exportación PDF de 1 Página por Ficha (`CARD-PDF-01`):** Priorizar la exportación individual directamente desde la ficha del inmueble (`InmuebleDrawer`) sobre una plantilla fija de 1 página provista por la Dirección (elementos fijos + variables dinámicas de la propiedad).
+  4. **Parcelario Oficial (`CARD-GEO-09`):** Se solicitó el archivo parcelario a Sistemas 3F; su integración y pulido queda en Sprint 2 sujeta a la entrega del insumo.
+  5. **Sistema de Favoritos (`CARD-FAV-01`):** Incorporado a Sprint 2 para preseleccionar propiedades durante la atención.
+  6. **Relegado a Post-Sprint 2 / Largo Plazo:**
+     - **Baja prioridad:** Carga manual mediante formulario (`CARD-ING-07`) e importación masiva por CSV (`CARD-ING-08`).
+     - **Largo plazo (futuro uso público):** Nomenclador de actividades (`CARD-RUB-01`) y asistente guiado tipo cuestionario (`CARD-UX-FUT-01`) para usuarios que no conocen códigos de zonificación (`C1`, `RMI1`), mostrando cantidad de inmuebles disponibles compatibles.
+- **Consecuencias:**
+  - **Positivas:** Foco total del Sprint 2 en usabilidad interna diaria del equipo de Inversiones y entregas verificables sin bloquearse por definiciones de nomenclador público.
+  - **Trade-off:** El parcelario y el diseño definitivo de la plantilla PDF dependen de entregas externas (Sistemas 3F y Dirección de Inversiones).
