@@ -26,8 +26,8 @@ const BBOX_TRES_DE_FEBRERO = {
   maxLat: -34.52,
 } as const;
 
-const CANTIDAD_ZONAS_2020 = 8;
-const CANTIDAD_SECTORES_RC = 3;
+const CANTIDAD_ZONAS_2020 = 10;
+const CANTIDAD_SECTORES_RC = 2;
 const CANTIDAD_LIMITES = 1;
 const CANTIDAD_LOCALIDADES = 15;
 
@@ -80,7 +80,12 @@ function posicionesDe(feature: FeatureZona | FeatureLimite | FeatureLocalidad): 
 }
 
 function anilloCerrado(feature: FeatureZona | FeatureLimite): boolean {
-  return feature.geometry.coordinates.every((anillo) => {
+  const anillos =
+    feature.geometry.type === 'MultiPolygon'
+      ? feature.geometry.coordinates.flat()
+      : feature.geometry.coordinates;
+
+  return anillos.every((anillo) => {
     const primero = anillo[0];
     const ultimo = anillo[anillo.length - 1];
     return primero[0] === ultimo[0] && primero[1] === ultimo[1];

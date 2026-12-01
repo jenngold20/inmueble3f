@@ -27,16 +27,17 @@ export const GeometriaPoligonoSchema = z.object({
 });
 
 /**
- * Las localidades del partido vienen como MultiPolygon. Cada polígono debe
- * declarar al menos un anillo no vacío; el cierre de anillos se valida en el
- * esquema de Polygon (la fuente de localidades ya los entrega cerrados).
+ * Los anillos de MultiPolygon en localidades y zonificación deben estar cerrados.
  */
-const AnilloSimpleSchema = z.array(PosicionSchema).min(4);
-
 export const GeometriaMultiPoligonoSchema = z.object({
   type: z.literal('MultiPolygon'),
-  coordinates: z.array(z.array(AnilloSimpleSchema).min(1)).min(1),
+  coordinates: z.array(z.array(AnilloSchema).min(1)).min(1),
 });
+
+export const GeometriaZonaSchema = z.union([
+  GeometriaPoligonoSchema,
+  GeometriaMultiPoligonoSchema,
+]);
 
 export const CategoriaZonaEnum = z.enum([
   'comercial',
@@ -86,7 +87,7 @@ const crearFeatureSchema = <T extends z.ZodTypeAny, G extends z.ZodTypeAny>(
     geometry: geometria,
   });
 
-export const ZonaFeatureSchema = crearFeatureSchema(PropiedadesZonaSchema, GeometriaPoligonoSchema);
+export const ZonaFeatureSchema = crearFeatureSchema(PropiedadesZonaSchema, GeometriaZonaSchema);
 export const LimiteFeatureSchema = crearFeatureSchema(PropiedadesLimiteSchema, GeometriaPoligonoSchema);
 export const LocalidadFeatureSchema = crearFeatureSchema(
   PropiedadesLocalidadSchema,

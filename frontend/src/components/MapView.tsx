@@ -27,7 +27,7 @@ interface MapViewProps {
 /**
  * Orquesta el mapa: capas base, capas GeoJSON de referencia y pines.
  * Las capas se validan y memorizan una sola vez en geojson.service.
- * Panes: límite (410) < localidades (415) < zonificación (420) < pines (600).
+ * Panes: límite (410) < localidades (415) < zonificación (420) < etiquetas localidades (430) < pines (600).
  */
 export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onSeleccionar }) => {
   const capas = useMemo(() => obtenerCapas(), []);
@@ -65,6 +65,7 @@ export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onS
             <Pane name="zonificacion" style={{ zIndex: 420 }}>
               <CapasZonificacion zonas={capas.zonas} visibles={visibles} />
             </Pane>
+            <Pane name="localidades-etiquetas" style={{ zIndex: 430, pointerEvents: 'none' }} />
           </>
         )}
 

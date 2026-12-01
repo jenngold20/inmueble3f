@@ -37,13 +37,19 @@ function cargarYValidarGeoJSON(nombreArchivo: string): GeoJSONFeatureCollection 
     throw new Error(`El archivo ${nombreArchivo} no es un FeatureCollection válido.`);
   }
 
-  // Validar cierre de polígonos
+  // Validar cierre de polígonos (Polygon y MultiPolygon)
   for (const [index, feature] of data.features.entries()) {
-    if (feature.geometry.type === 'Polygon') {
-      const ring = feature.geometry.coordinates[0];
+    const anillos: number[][][] =
+      feature.geometry.type === 'Polygon'
+        ? (feature.geometry.coordinates as number[][][])
+        : feature.geometry.type === 'MultiPolygon'
+          ? (feature.geometry.coordinates as number[][][][]).flat()
+          : [];
+
+    for (const ring of anillos) {
       const primero = ring[0];
       const ultimo = ring[ring.length - 1];
-      if (primero[0] !== ultimo[0] || primero[1] !== ultimo[1]) {
+      if (!primero || !ultimo || primero[0] !== ultimo[0] || primero[1] !== ultimo[1]) {
         throw new Error(
           `Polígono abierto detectado en ${nombreArchivo} (Feature #${index}): primer punto (${primero}) !== último punto (${ultimo})`
         );
@@ -68,7 +74,7 @@ async function main() {
   const buenAyre = cargarYValidarGeoJSON('buen-ayre-uf12.geojson');
   console.log(`   ✅ buen-ayre-uf12.geojson cargado (${buenAyre.features.length} sectores del Plan U.F. 12 validados).`);
 
-  // 2. Coordenadas de prueba representativas
+  // 2. Coordenadas de prueba representativas (validadas contra Parcelario Geoportal 3F)
   const casosDePrueba = [
     {
       nombre: 'Caseros Centro (Plaza de la Unidad Nacional / Av. San Martín)',
@@ -77,20 +83,20 @@ async function main() {
       zonaEsperada: 'C1',
     },
     {
-      nombre: 'Villa Bosch / Polo Productivo Caseros Sur',
-      coord: [-58.5830, -34.5880],
+      nombre: 'Ciudadela Oeste (Zona Mixta Industrial Media)',
+      coord: [-58.55125, -34.62737],
       esperaEnPartido: true,
       zonaEsperada: 'RMI2',
     },
     {
-      nombre: 'Loma Hermosa (Zona Industrial Intensiva)',
-      coord: [-58.5950, -34.5680],
+      nombre: 'Ciudadela Sur / Acceso Oeste (Zona Industrial Intensiva)',
+      coord: [-58.53138, -34.62671],
       esperaEnPartido: true,
       zonaEsperada: 'RMI3',
     },
     {
-      nombre: 'Sector Camino del Buen Ayre & Arroyo Morón (Logística Pesada)',
-      coord: [-58.6210, -34.5730],
+      nombre: 'Sector Camino del Buen Ayre & Churruca (U.F. 12 - Logística Pesada)',
+      coord: [-58.61597, -34.56222],
       esperaEnPartido: true,
       sectorBuenAyreEsperado: 'RC1',
     },

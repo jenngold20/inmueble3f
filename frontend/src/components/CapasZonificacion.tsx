@@ -14,18 +14,31 @@ const ATRIBUTOS_ACCESIBILIDAD = ['tabindex', 'role', 'aria-label', 'aria-haspopu
 
 type ListenerTeclado = (evento: KeyboardEvent) => void;
 
+const ORDEN_PINTADO_CATEGORIA: Record<PropiedadesZona['categoria'], number> = {
+  residencial: 1,
+  industrial: 2,
+  comercial: 3,
+  logistica_pesada: 4,
+};
+
 /**
  * Renderiza un GeoJSON por feature para poder usar Tooltip/Popup React
- * específicos de cada zona. Los RC se dibujan después de la zonificación 2020
- * (misma pane, mayor orden de inserción), por lo que prevalecen en la
- * superposición, igual que en el cruce del backend.
+ * específicos de cada zona. Orden visual de apilado: residencial < industrial <
+ * comercial < logística pesada (RC).
  */
 export const CapasZonificacion: React.FC<CapasZonificacionProps> = React.memo(
   ({ zonas, visibles }) => {
     const listenersRef = useRef<Map<SVGElement, ListenerTeclado>>(new Map());
 
     const zonasVisibles = useMemo(
-      () => zonas.filter((zona) => visibles[zona.properties.categoria]),
+      () =>
+        zonas
+          .filter((zona) => visibles[zona.properties.categoria])
+          .sort(
+            (a, b) =>
+              ORDEN_PINTADO_CATEGORIA[a.properties.categoria] -
+              ORDEN_PINTADO_CATEGORIA[b.properties.categoria]
+          ),
       [zonas, visibles]
     );
 
