@@ -120,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Listado de inmuebles */}
       <section aria-labelledby="listado-titulo" className="flex min-h-0 flex-1 flex-col">
-        <div className="space-y-2 border-b border-slate-200 bg-white px-4 py-3">
+        <div className="border-b border-slate-200 bg-white px-4 py-3">
           <div className="flex items-baseline justify-between gap-2">
             <h2 id="listado-titulo" className="text-sm font-bold uppercase tracking-wider text-slate-800">
               Inmuebles disponibles
@@ -129,27 +129,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {textoContador}
             </p>
           </div>
-          <p className="flex items-start rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs leading-relaxed text-amber-900">
-            <svg
-              className="mr-1.5 mt-0.5 h-3.5 w-3.5 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            <span>
-              <strong className="font-semibold">Datos de prueba:</strong> estas propiedades son ficticias y se
-              reemplazarán por la oferta real.
-            </span>
-          </p>
         </div>
 
         <div

@@ -20,6 +20,7 @@ Este documento centraliza todos los comandos de test, verificación y benchmarki
 | **`backend/`** | `npm run db:sync` | Sincronización y validación de tablas Sequelize en Postgres | ⚠️ **Sí** | ~1 s |
 | **`scraper/`** | `npm test` *(o `npm run scrape:test`)* | Extracción y validación Zod de fixtures HTML offline | ❌ No | ~1 s |
 | **`scraper/`** | `npm run scrape:json` | Extracción y exportación de avisos en JSON para pruebas | ❌ No | < 1 s |
+| **`scraper/`** | `npm run pipeline:fixtures` | Conversión offline de HTML fixtures a catálogo `mock-inmuebles.json` para demo | ❌ No | ~2 s |
 | **`scraper/`** | `npm run build` | Chequeo estricto de tipos TypeScript (`tsc`) | ❌ No | ~1 s |
 
 ---
@@ -76,6 +77,14 @@ Extrae avisos desde capturas HTML crudas guardadas en `data/html-fixtures/` (mod
 ### `npm run scrape:json`
 Ejecuta la extracción sobre los fixtures y vuelca el resultado a un archivo JSON estructurado para alimentar pipelines de prueba locales.
 
+### `npm run pipeline:fixtures`
+Ejecuta el pipeline offline completo para alimentar la demo del Frontend:
+1. Lee las capturas HTML reales almacenadas en `data/html-fixtures/`.
+2. Extrae avisos con Cheerio y normaliza tipologías comerciales (`local`, `galpon`, `oficina`, `terreno`).
+3. Resuelve coordenadas geográficas en Tres de Febrero y cruza con las capas GeoJSON de zonificación oficial 2020 y Plan Buen Ayre vía Turf.js.
+4. Valida los datos contra `InmueblesSchema` de Zod.
+5. Exporta el catálogo validado directamente a `frontend/src/mocks/mock-inmuebles.json` (creando un backup previo), permitiendo probar la app en vivo sin levantar Docker ni base de datos.
+
 ---
 
 ## 4. Ejecución Rápida desde la Raíz del Repositorio
@@ -92,6 +101,9 @@ cd backend ; npm test ; cd ..
 
 # Scraper (fixtures offline)
 cd scraper ; npm test ; cd ..
+
+# Pipeline offline (convertir fixtures HTML a catálogo frontend para demo)
+cd scraper ; npm run pipeline:fixtures ; cd ..
 ```
 
 ### Comandos de Infraestructura (Docker):
