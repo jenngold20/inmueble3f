@@ -11,6 +11,7 @@ import {
   ResultadoAvisoSchema,
   ResultadoIngestaSchema,
 } from '../schemas/ingesta.schema.js';
+import type { AvisoCrudo } from './dominio.types.js';
 
 /* ==========================================================================
    TIPOS INFERIDOS DESDE ZOD (ADR-001)
@@ -18,6 +19,13 @@ import {
 
 export type AvisoCrudoIngesta = z.infer<typeof AvisoCrudoIngestaSchema>;
 export type IngestaLote = z.infer<typeof IngestaLoteSchema>;
+
+/**
+ * Aviso de dominio ya normalizado: las coordenadas son obligatorias.
+ * Lo producen `normalizarAvisoCrudo()` y el servicio de persistencia, y lo
+ * comparten el orquestador de ingesta y la suite de integración.
+ */
+export type AvisoValidado = AvisoCrudo & { lat: number; lng: number };
 
 export type MotivoFalloIngesta = z.infer<typeof MotivoFalloIngestaEnum>;
 export type FalloIngesta = z.infer<typeof FalloIngestaSchema>;

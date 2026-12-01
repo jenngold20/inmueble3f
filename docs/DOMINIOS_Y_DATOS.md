@@ -5,6 +5,8 @@ El sistema separa estrictamente la propiedad física de sus publicaciones comerc
 - **`Inmueble`:** Representa la parcela o propiedad física real en Tres de Febrero. Tiene ubicación única (`lat`, `lng`), dirección normalizada, localidad, superficie, tipo y código de zonificación municipal.
 - **`Aviso`:** Representa una publicación en una fuente externa (Argenprop, Zonaprop, Carga Manual, Planilla). Un `Inmueble` puede tener múltiples `Avisos` asociados. El `Aviso` contiene precio, moneda, URL original, comercializadora/inmobiliaria, `fechaVistoPrimeraVez`, `fechaVistoUltimaVez` y estado (`activo` | `baja`).
 
+> **Nota (CARD-ING-03B):** el “último visto” de un inmueble **no** se denormaliza en `Inmueble`. Se deriva del historial de sus avisos con `MAX(avisos.fechaVistoUltimaVez)`. Lo mismo aplica al estado: el `Inmueble` no tiene `estado`; su vigencia surge de sus `Avisos`.
+
 ## 2. Heurística de Deduplicación (MVP)
 Cuando ingresa un `Aviso` nuevo, se vincula a un `Inmueble` existente si cumple TODAS estas condiciones:
 1. Mismo `tipo` de propiedad (`galpon`, `local`, `oficina`, `terreno`).

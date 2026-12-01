@@ -1,16 +1,11 @@
-import {
-  ConnectionError,
-  DatabaseError,
-  UniqueConstraintError,
-  type Transaction,
-} from 'sequelize';
+import { ConnectionError } from 'sequelize';
 import type { ZodError } from 'zod';
-import { AvisoModel, InmuebleModel, sequelize } from '../models/index.js';
 import { AvisoCrudoSchema } from '../schemas/dominio.schema.js';
-import type { AvisoCrudo, FuenteDatos } from '../types/dominio.types.js';
+import type { FuenteDatos } from '../types/dominio.types.js';
 import { AvisoCrudoIngestaSchema } from '../schemas/ingesta.schema.js';
 import type {
   AvisoCrudoIngesta,
+  AvisoValidado,
   FalloIngesta,
   IngestaLote,
   MotivoFalloIngesta,
@@ -20,8 +15,8 @@ import type {
 } from '../types/ingesta.types.js';
 import { esResultadoFallido } from '../types/ingesta.types.js';
 import { AppError } from '../types/errors.js';
-import { buscarInmuebleCoincidenteEnBD } from './deduplicacion.service.js';
-import { determinarZonaMunicipal } from './geo.service.js';
+import { crearFallo, describirError } from '../utils/ingesta-errors.js';
+import { guardarAvisoDeduplicado } from './persistencia-aviso.service.js';
 import {
   finalizarCorrida,
   iniciarCorrida,
@@ -32,9 +27,6 @@ import {
 /* ==========================================================================
    INGESTA DE AVISOS (CARD-ING-01B)
    ========================================================================== */
-
-/** Aviso de dominio ya normalizado: las coordenadas son obligatorias. */
-type AvisoValidado = AvisoCrudo & { lat: number; lng: number };
 
 type ResultadoNormalizacion =
   | { ok: true; aviso: AvisoValidado }
@@ -59,23 +51,6 @@ function extraerIdExterno(raw: unknown): string | null {
 
   const valor = (raw as Record<string, unknown>).idExterno;
   return typeof valor === 'string' && valor.length > 0 ? valor : null;
-}
-
-function describirError(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-function clasificarError(error: unknown): MotivoFalloIngesta {
-  return error instanceof DatabaseError ? 'ERROR_BD' : 'ERROR_DESCONOCIDO';
-}
-
-function crearFallo(
-  indice: number,
-  idExterno: string | null,
-  motivo: MotivoFalloIngesta,
-  detalle: string
-): ResultadoAvisoFallido {
-  return { estado: 'fallido', indice, idExterno, motivo, detalle };
 }
 
 /**
@@ -155,189 +130,6 @@ function normalizarAvisoCrudo(raw: unknown, fuente: FuenteDatos): ResultadoNorma
   };
 }
 
-/* ==========================================================================
-   RESOLUCIÓN MÍNIMA DEL INMUEBLE (SEAM DE CARD-ING-03B)
-   ========================================================================== */
-
-async function resolverInmuebleId(
-  aviso: AvisoValidado,
-  transaction: Transaction
-): Promise<string> {
-  const deduplicacion = await buscarInmuebleCoincidenteEnBD(
-    {
-      tipo: aviso.tipo,
-      localidad: aviso.localidad,
-      lat: aviso.lat,
-      lng: aviso.lng,
-      superficieCubiertaM2: aviso.superficieCubiertaM2,
-      superficieTotalM2: aviso.superficieTotalM2,
-      direccion: aviso.direccion,
-    },
-    transaction
-  );
-
-  if (deduplicacion.coincide && deduplicacion.inmuebleCoincidente) {
-    return deduplicacion.inmuebleCoincidente.id;
-  }
-
-  // Cruce espacial inmediato con capas GeoJSON mediante Turf.js (GEO-06)
-  const cruce = determinarZonaMunicipal(aviso.lat, aviso.lng);
-
-  const inmueble = await InmuebleModel.create(
-    {
-      direccion: aviso.direccion,
-      direccionNormalizada: null,
-      localidad: aviso.localidad,
-      lat: aviso.lat,
-      lng: aviso.lng,
-      superficieTotalM2: aviso.superficieTotalM2 ?? null,
-      superficieCubiertaM2: aviso.superficieCubiertaM2 ?? null,
-      tipo: aviso.tipo,
-      zonaCodigo: cruce.zona ?? null,
-      macrozona: cruce.macrozona ?? null,
-    },
-    { transaction }
-  );
-
-  return inmueble.id;
-}
-
-/* ==========================================================================
-   UPSERT EXPLÍCITO (D3)
-   ========================================================================== */
-
-/** Campos refrescables de un aviso existente. La whitelist es explícita. */
-function camposMutables(aviso: AvisoValidado, fechaCorrida: Date) {
-  return {
-    url: aviso.url,
-    titulo: aviso.titulo,
-    descripcion: aviso.descripcion ?? null,
-    precio: aviso.precio ?? null,
-    moneda: aviso.moneda,
-    operacion: aviso.operacion,
-    anunciante: aviso.anunciante ?? null,
-    comercializadora: aviso.comercializadora ?? null,
-    contactoTelefono: aviso.contactoTelefono ?? null,
-    fechaVistoUltimaVez: fechaCorrida,
-    estado: 'activo' as const,
-  };
-}
-
-async function resolverConflictoUnicidad(
-  aviso: AvisoValidado,
-  indice: number,
-  fechaCorrida: Date
-): Promise<ResultadoAviso> {
-  try {
-    return await sequelize.transaction(async (transaction): Promise<ResultadoAviso> => {
-      const existente = await AvisoModel.findOne({
-        where: { fuente: aviso.fuente, idExterno: aviso.idExterno },
-        transaction,
-      });
-
-      if (!existente) {
-        return crearFallo(
-          indice,
-          aviso.idExterno,
-          'CONFLICTO_UNICIDAD',
-          'El índice único reportó un conflicto pero el aviso no pudo releerse'
-        );
-      }
-
-      await existente.update(camposMutables(aviso, fechaCorrida), { transaction });
-
-      return {
-        estado: 'actualizado',
-        indice,
-        idExterno: aviso.idExterno,
-        avisoId: existente.id,
-        inmuebleId: existente.inmuebleId,
-      };
-    });
-  } catch (error) {
-    if (error instanceof ConnectionError) {
-      throw error;
-    }
-
-    return crearFallo(indice, aviso.idExterno, clasificarError(error), describirError(error));
-  }
-}
-
-/**
- * Una transacción corta por aviso (D5): Inmueble + Aviso se confirman o
- * revierten juntos. Una carrera de unicidad se reclasifica como actualización.
- */
-async function procesarAvisoPersistencia(
-  aviso: AvisoValidado,
-  indice: number,
-  fechaCorrida: Date
-): Promise<ResultadoAviso> {
-  try {
-    return await sequelize.transaction(async (transaction): Promise<ResultadoAviso> => {
-      // Se busca primero el aviso: si ya existe, sólo se refresca. Resolver el
-      // Inmueble antes crearía inmuebles huérfanos cuando cambian los m².
-      const existente = await AvisoModel.findOne({
-        where: { fuente: aviso.fuente, idExterno: aviso.idExterno },
-        transaction,
-      });
-
-      if (existente) {
-        await existente.update(camposMutables(aviso, fechaCorrida), { transaction });
-
-        return {
-          estado: 'actualizado',
-          indice,
-          idExterno: aviso.idExterno,
-          avisoId: existente.id,
-          inmuebleId: existente.inmuebleId,
-        };
-      }
-
-      const inmuebleId = await resolverInmuebleId(aviso, transaction);
-
-      const creado = await AvisoModel.create(
-        {
-          inmuebleId,
-          idExterno: aviso.idExterno,
-          fuente: aviso.fuente,
-          url: aviso.url,
-          titulo: aviso.titulo,
-          descripcion: aviso.descripcion ?? null,
-          precio: aviso.precio ?? null,
-          moneda: aviso.moneda,
-          operacion: aviso.operacion,
-          anunciante: aviso.anunciante ?? null,
-          comercializadora: aviso.comercializadora ?? null,
-          contactoTelefono: aviso.contactoTelefono ?? null,
-          fechaVistoPrimeraVez: fechaCorrida,
-          fechaVistoUltimaVez: fechaCorrida,
-          estado: 'activo',
-        },
-        { transaction }
-      );
-
-      return {
-        estado: 'nuevo',
-        indice,
-        idExterno: aviso.idExterno,
-        avisoId: creado.id,
-        inmuebleId: creado.inmuebleId,
-      };
-    });
-  } catch (error) {
-    if (error instanceof UniqueConstraintError) {
-      return resolverConflictoUnicidad(aviso, indice, fechaCorrida);
-    }
-
-    // Un error de conexión no es un aviso fallido: tumba la corrida completa.
-    if (error instanceof ConnectionError) {
-      throw error;
-    }
-
-    return crearFallo(indice, aviso.idExterno, clasificarError(error), describirError(error));
-  }
-}
-
 async function procesarRegistro(
   raw: unknown,
   indice: number,
@@ -355,7 +147,7 @@ async function procesarRegistro(
     );
   }
 
-  return procesarAvisoPersistencia(normalizado.aviso, indice, fechaCorrida);
+  return guardarAvisoDeduplicado(normalizado.aviso, { indice, fechaCorrida });
 }
 
 /* ==========================================================================
