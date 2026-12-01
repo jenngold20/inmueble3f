@@ -12,6 +12,8 @@ export type GrupoCapaId = CategoriaZona | 'limite' | 'localidades';
 
 export type PaneCapa = 'zonificacion' | 'limite' | 'localidades';
 
+export type TipoVisualCapa = 'area' | 'linea';
+
 export interface GrupoCapa {
   id: GrupoCapaId;
   /** Etiqueta visible del control de capas. */
@@ -19,6 +21,8 @@ export interface GrupoCapa {
   /** Detalle con los códigos oficiales que agrupa. */
   detalle: string;
   pane: PaneCapa;
+  /** Diferencia áreas rellenas (zonas) de límites administrativos (líneas). */
+  tipoVisual: TipoVisualCapa;
 }
 
 export const GRUPOS_CAPA: readonly GrupoCapa[] = [
@@ -27,36 +31,42 @@ export const GRUPOS_CAPA: readonly GrupoCapa[] = [
     titulo: 'Zonas Industriales (RMI)',
     detalle: 'Mixto industrial — RMI1 · RMI2 · RMI3',
     pane: 'zonificacion',
+    tipoVisual: 'area',
   },
   {
     id: 'comercial',
     titulo: 'Zonas Comerciales (C)',
     detalle: 'Comercial — C1 · C2 · C3',
     pane: 'zonificacion',
+    tipoVisual: 'area',
   },
   {
     id: 'logistica_pesada',
     titulo: 'Sectores Camino del Buen Ayre (RC)',
-    detalle: 'Logística e industria pesada — RC1 · RC2 · RC3',
+    detalle: 'Logística e industria pesada — RC1 · RC2',
     pane: 'zonificacion',
+    tipoVisual: 'area',
   },
   {
     id: 'residencial',
     titulo: 'Zonas Residenciales (R)',
-    detalle: 'Residencial — R1a · R2a',
+    detalle: 'Residencial — R1a · R1b · R2a · R2b',
     pane: 'zonificacion',
+    tipoVisual: 'area',
   },
   {
     id: 'localidades',
     titulo: 'Localidades',
-    detalle: 'Referencia territorial — 15 localidades del partido',
+    detalle: 'Límites discontinuos — 15 localidades',
     pane: 'localidades',
+    tipoVisual: 'linea',
   },
   {
     id: 'limite',
     titulo: 'Límite del partido',
     detalle: 'Perímetro de Tres de Febrero',
     pane: 'limite',
+    tipoVisual: 'linea',
   },
 ];
 
@@ -87,50 +97,32 @@ export const ESTILO_LIMITE: PathOptions = {
 };
 
 /**
- * Paleta cartográfica por código de entidad (`cod_ent`) de `localidades.geojson`.
- * Seleccionada para que dos localidades lindantes nunca compartan el mismo tono
- * y mantengan legibles las calles, nombres y capas de zonificación.
+ * Límites de localidades: contorno discontinuo sin relleno permanente para no
+ * superponer ni mezclar colores con los polígonos de zonificación.
+ * El relleno se mantiene en `fill: true` con `fillOpacity: 0` para conservar
+ * el área interactiva de tooltip/popup sin teñir el mapa.
  */
-export const COLORES_LOCALIDAD: Readonly<Record<string, string>> = {
-  '01': '#0284C7', // Caseros
-  '02': '#7C3AED', // Churruca
-  '03': '#16A34A', // Ciudad Jardín Lomas del Palomar
-  '04': '#EA580C', // Ciudadela
-  '05': '#0D9488', // El Libertador
-  '06': '#4F46E5', // José Ingenieros
-  '07': '#2563EB', // Loma Hermosa
-  '08': '#9333EA', // Martín Coronado
-  '09': '#EA580C', // Once de Septiembre
-  '10': '#E11D48', // Pablo Podestá
-  '11': '#65A30D', // Remedios de Escalada de San Martín
-  '12': '#DC2626', // Sáenz Peña
-  '13': '#0D9488', // Santos Lugares
-  '14': '#DB2777', // Villa Bosch
-  '15': '#D97706', // Villa Raffo
-};
-
-/** Límites de localidades: estilo base con relleno suave translúcido. */
 export const ESTILO_LOCALIDAD: PathOptions = {
   color: COLOR_LOCALIDADES,
   weight: 2,
-  opacity: 0.85,
+  opacity: 0.8,
+  dashArray: '6 4',
   fill: true,
-  fillColor: COLOR_LOCALIDADES,
-  fillOpacity: 0.16,
+  fillColor: '#0F172A',
+  fillOpacity: 0,
 };
 
-export function obtenerColorLocalidad(codEnt: string): string {
-  return COLORES_LOCALIDAD[codEnt] ?? COLOR_LOCALIDADES;
-}
-
-export function obtenerEstiloLocalidad(codEnt: string, resaltado = false): PathOptions {
-  const color = obtenerColorLocalidad(codEnt);
-  return {
-    color,
-    weight: resaltado ? 3.5 : 2,
-    opacity: resaltado ? 1 : 0.85,
-    fill: true,
-    fillColor: color,
-    fillOpacity: resaltado ? 0.3 : 0.16,
-  };
+export function obtenerEstiloLocalidad(_codEnt: string, resaltado = false): PathOptions {
+  if (resaltado) {
+    return {
+      color: '#0F172A',
+      weight: 3,
+      opacity: 1,
+      dashArray: undefined,
+      fill: true,
+      fillColor: '#0F172A',
+      fillOpacity: 0.06,
+    };
+  }
+  return ESTILO_LOCALIDAD;
 }

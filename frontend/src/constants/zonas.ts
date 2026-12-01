@@ -5,7 +5,6 @@ export interface ZonaInfo {
   etiqueta: string;
   /**
    * Descripción oficial (properties.descripcion de /data/geojson).
-   * R1b y R2b no tienen feature en zonificacion-2020.geojson: se usa la etiqueta oficial.
    */
   descripcion: string;
   /** Color de la capa en el mapa (properties.color de /data/geojson). Solo decorativo: el código siempre se muestra como texto. */

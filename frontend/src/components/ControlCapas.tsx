@@ -88,42 +88,69 @@ export const ControlCapas: React.FC<ControlCapasProps> = React.memo(({
               Las capas de zonificación no están disponibles.
             </p>
           ) : (
-            <div className="space-y-0.5">
-              {GRUPOS_CAPA.map((grupo) => {
-                const color = colores[grupo.id];
-                const inputId = `capa-${grupo.id}`;
+            <div className="space-y-2">
+              {(
+                [
+                  { tituloSeccion: 'Zonificación (Áreas)', tipo: 'area' as const },
+                  { tituloSeccion: 'Referencias territoriales (Límites)', tipo: 'linea' as const },
+                ] as const
+              ).map(({ tituloSeccion, tipo }) => (
+                <div key={tipo} className="space-y-0.5">
+                  <p className="px-1 pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    {tituloSeccion}
+                  </p>
+                  {GRUPOS_CAPA.filter((grupo) => grupo.tipoVisual === tipo).map((grupo) => {
+                    const color = colores[grupo.id];
+                    const inputId = `capa-${grupo.id}`;
 
-                return (
-                  <label
-                    key={grupo.id}
-                    htmlFor={inputId}
-                    className="flex cursor-pointer items-start gap-2 rounded-md px-1 py-1.5 hover:bg-municipal-50/70"
-                  >
-                    <input
-                      id={inputId}
-                      type="checkbox"
-                      checked={visibles[grupo.id]}
-                      onChange={() => onToggle(grupo.id)}
-                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-municipal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500 focus-visible:ring-offset-1"
-                    />
-                    <span
-                      className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full border border-white shadow-sm ${
-                        color ? '' : 'bg-slate-400'
-                      }`}
-                      style={color ? { backgroundColor: color } : undefined}
-                      aria-hidden="true"
-                    />
-                    <span className="min-w-0">
-                      <span className="block text-xs font-semibold leading-snug text-slate-900">
-                        {grupo.titulo}
-                      </span>
-                      <span className="block text-[11px] leading-snug text-slate-500">
-                        {grupo.detalle}
-                      </span>
-                    </span>
-                  </label>
-                );
-              })}
+                    return (
+                      <label
+                        key={grupo.id}
+                        htmlFor={inputId}
+                        className="flex cursor-pointer items-start gap-2 rounded-md px-1 py-1.5 hover:bg-municipal-50/70"
+                      >
+                        <input
+                          id={inputId}
+                          type="checkbox"
+                          checked={visibles[grupo.id]}
+                          onChange={() => onToggle(grupo.id)}
+                          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-municipal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500 focus-visible:ring-offset-1"
+                        />
+                        {grupo.tipoVisual === 'area' ? (
+                          <span
+                            className={`mt-1 h-3 w-3 shrink-0 rounded-sm border ${
+                              color ? '' : 'border-slate-400 bg-slate-300'
+                            }`}
+                            style={
+                              color
+                                ? {
+                                    backgroundColor: `${color}66`,
+                                    borderColor: color,
+                                  }
+                                : undefined
+                            }
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <span
+                            className="mt-2 h-0 w-3.5 shrink-0 border-t-2 border-dashed"
+                            style={{ borderColor: color ?? '#334155' }}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="min-w-0">
+                          <span className="block text-xs font-semibold leading-snug text-slate-900">
+                            {grupo.titulo}
+                          </span>
+                          <span className="block text-[11px] leading-snug text-slate-500">
+                            {grupo.detalle}
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
           )}
         </fieldset>

@@ -23,8 +23,8 @@ async function main() {
   const enCaseros = estaEnTresDeFebrero(-34.6061, -58.5645);
   assert(enCaseros === true, 'Caseros Centro (-34.6061, -58.5645) está DENTRO de 3F');
 
-  const enBuenAyre = estaEnTresDeFebrero(-34.575, -58.618);
-  assert(enBuenAyre === true, 'Camino del Buen Ayre (-34.5750, -58.6180) está DENTRO de 3F');
+  const enBuenAyre = estaEnTresDeFebrero(-34.56222, -58.61597);
+  assert(enBuenAyre === true, 'Camino del Buen Ayre (-34.5622, -58.6160) está DENTRO de 3F');
 
   const enRamosMejia = estaEnTresDeFebrero(-34.65, -58.565);
   assert(enRamosMejia === false, 'Ramos Mejía (-34.6500, -58.5650) está FUERA de 3F');
@@ -40,14 +40,14 @@ async function main() {
   assert(zonaCaseros.zona === 'C1', `Caseros clasifica como C1 (obtenido: ${zonaCaseros.zona})`);
   assert(zonaCaseros.categoriaZona === 'comercial', `Caseros categoría comercial (obtenido: ${zonaCaseros.categoriaZona})`);
 
-  const zonaBosch = determinarZonaMunicipal(-34.588, -58.583);
-  assert(zonaBosch.zona === 'RMI2', `Villa Bosch clasifica como RMI2 (obtenido: ${zonaBosch.zona})`);
-  assert(zonaBosch.aptoLogistica === true, 'Villa Bosch RMI2 califica como apto logística/productiva');
+  const zonaRMI2 = determinarZonaMunicipal(-34.62737, -58.55125);
+  assert(zonaRMI2.zona === 'RMI2', `Ciudadela RMI2 clasifica como RMI2 (obtenido: ${zonaRMI2.zona})`);
+  assert(zonaRMI2.aptoLogistica === true, 'Ciudadela RMI2 califica como apto logística/productiva');
 
-  const zonaHermosa = determinarZonaMunicipal(-34.568, -58.595);
-  assert(zonaHermosa.zona === 'RMI3', `Loma Hermosa clasifica como RMI3 (obtenido: ${zonaHermosa.zona})`);
+  const zonaRMI3 = determinarZonaMunicipal(-34.62671, -58.53138);
+  assert(zonaRMI3.zona === 'RMI3', `Ciudadela Sur clasifica como RMI3 (obtenido: ${zonaRMI3.zona})`);
 
-  const zonaRC1 = determinarZonaMunicipal(-34.575, -58.618);
+  const zonaRC1 = determinarZonaMunicipal(-34.56222, -58.61597);
   assert(zonaRC1.sectorBuenAyre === 'RC1', `Buen Ayre clasifica como sector RC1 (obtenido: ${zonaRC1.sectorBuenAyre})`);
   assert(zonaRC1.aptoLogistica === true, 'Buen Ayre califica como apto logística');
 

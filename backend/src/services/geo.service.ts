@@ -194,23 +194,25 @@ export function determinarZonaMunicipal(lat: number, lng: number): ResultadoCruc
     }
   }
 
-  // 2. Verificar zonificación general 2020 (C1..C3, RMI1..RMI3, R1..R2)
+  // 2. Verificar zonificación general 2020 (C1..C3, RMI1..RMI3, R1..R2) si no cayó en UF 12 Buen Ayre
   let zona: ZonaCodigo | null = sectorBuenAyre ?? null;
   let nombreZona: string | undefined = sectorBuenAyre ? `Sector Buen Ayre ${sectorBuenAyre}` : undefined;
   let categoriaZona: 'comercial' | 'industrial' | 'residencial' | undefined = sectorBuenAyre ? 'industrial' : undefined;
   let macrozona: Macrozona | null = null;
 
-  for (const feature of capas.zonificacion.features) {
-    if (booleanPointInPolygon(pt, feature.geometry)) {
-      const codigo = feature.properties.codigo as ZonaCodigo;
-      zona = codigo;
-      nombreZona = feature.properties.nombre;
-      categoriaZona = feature.properties.categoria;
-      macrozona = feature.properties.macrozona ?? null;
-      if (codigo === 'RMI1' || codigo === 'RMI2' || codigo === 'RMI3' || sectorBuenAyre) {
-        aptoLogistica = true;
+  if (!sectorBuenAyre) {
+    for (const feature of capas.zonificacion.features) {
+      if (booleanPointInPolygon(pt, feature.geometry)) {
+        const codigo = feature.properties.codigo as ZonaCodigo;
+        zona = codigo;
+        nombreZona = feature.properties.nombre;
+        categoriaZona = feature.properties.categoria;
+        macrozona = feature.properties.macrozona ?? null;
+        if (codigo === 'RMI1' || codigo === 'RMI2' || codigo === 'RMI3') {
+          aptoLogistica = true;
+        }
+        break;
       }
-      break;
     }
   }
 

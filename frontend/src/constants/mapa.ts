@@ -27,10 +27,11 @@ export const TILE_LAYER_ATTRIBUTION =
 /**
  * Trazos de las capas de límites (no son colores de zona, ver IDENTIDAD_VISUAL §1).
  * - Límite del partido: azul oscuro de marca (municipal-800, #00365B).
- * - Localidades: gris neutro (slate-500, #64748B) para no competir con la zonificación.
+ * - Localidades: pizarra oscuro (slate-700, #334155) en trazo discontinuo sin relleno
+ *   permanente para diferenciarse claramente de los polígonos rellenos de zonificación.
  */
 export const COLOR_LIMITE_PARTIDO = '#00365B';
-export const COLOR_LOCALIDADES = '#64748B';
+export const COLOR_LOCALIDADES = '#334155';
 
 /**
  * Generador de pin SVG/CSS personalizado para Leaflet.

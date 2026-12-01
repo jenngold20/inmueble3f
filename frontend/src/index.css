@@ -11,6 +11,32 @@
   z-index: 10;
 }
 
+/* Etiquetas cartográficas de localidades (no interceptan clics sobre zonas o pines) */
+.etiqueta-localidad {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.etiqueta-localidad-texto {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1e293b;
+  text-shadow:
+    -1px -1px 0 rgba(255, 255, 255, 0.92),
+    1px -1px 0 rgba(255, 255, 255, 0.92),
+    -1px 1px 0 rgba(255, 255, 255, 0.92),
+    1px 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 6px rgba(255, 255, 255, 0.95);
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Foco por teclado en los pines del mapa (ver MapView.tsx) */
 .custom-leaflet-pin:focus-visible {
   outline: none;
