@@ -12,6 +12,12 @@ import { InmueblesSchema, type Inmueble } from '../schemas/inmueble.schema.js';
 import { filtrarInmuebles } from '../hooks/useInmueblesFiltrados.js';
 import { escribirEstadoURL, leerEstadoURL } from '../utils/filtros-url.js';
 import { obtenerSuperficieDestacada } from '../utils/inmueble.js';
+import {
+  LOCALIDADES_3F,
+  NOMBRES_LOCALIDADES_3F,
+  buscarLocalidadOficial,
+  obtenerEtiquetaLocalidad,
+} from '../constants/localidades.js';
 
 /* ==========================================================================
    SUITE DE PRUEBAS DE FILTROS MULTICRITERIO (CARD-MAP-10)
@@ -278,11 +284,12 @@ assert(
   JSON.stringify(leido16)
 );
 
-console.log('\n--- TEST 17: Claves repetidas usan el último valor ---');
+console.log('\n--- TEST 17: Claves repetidas (listas se combinan, escalares usan el último valor) ---');
 const leido17 = leerEstadoURL('?tipo=local&tipo=galpon&operacion=venta&operacion=alquiler');
 assert(
-  leido17.filtros.tipos.join(',') === 'galpon' && leido17.filtros.operacion === 'alquiler',
-  'Caso 17: Con claves repetidas gana la última',
+  leido17.filtros.tipos.slice().sort().join(',') === 'galpon,local' &&
+    leido17.filtros.operacion === 'alquiler',
+  'Caso 17: En listas (?tipo=local&tipo=galpon) se combinan ambas tipologías y en escalares gana la última',
   JSON.stringify(leido17.filtros)
 );
 
@@ -301,6 +308,79 @@ assert(
   query19 === '',
   'Caso 19: Estado inicial no agrega parámetros a la URL',
   `Query: "${query19}"`
+);
+
+console.log('\n--- TEST 20: Catálogo oficial de 15 localidades de Tres de Febrero (CARD-UI-09) ---');
+const localidadesEsperadas = [
+  'Caseros',
+  'Churruca',
+  'Ciudad Jardín Lomas del Palomar',
+  'Ciudadela',
+  'El Libertador',
+  'José Ingenieros',
+  'Loma Hermosa',
+  'Martín Coronado',
+  'Once de Septiembre',
+  'Pablo Podestá',
+  'Remedios de Escalada de San Martín',
+  'Sáenz Peña',
+  'Santos Lugares',
+  'Villa Bosch',
+  'Villa Raffo',
+];
+const nombresActuales = NOMBRES_LOCALIDADES_3F.slice().sort((a, b) => a.localeCompare(b, 'es'));
+const nombresEsperados = localidadesEsperadas.slice().sort((a, b) => a.localeCompare(b, 'es'));
+const caserosInfo = LOCALIDADES_3F.find((l) => l.nombre === 'Caseros');
+assert(
+  LOCALIDADES_3F.length === 15 &&
+    JSON.stringify(nombresActuales) === JSON.stringify(nombresEsperados) &&
+    caserosInfo?.esCabecera === true,
+  'Caso 20: El catálogo oficial cuenta con las 15 localidades de 3F y marca a Caseros como cabecera',
+  `Total localidades: ${LOCALIDADES_3F.length} | Cabecera: ${caserosInfo?.etiqueta}`
+);
+
+console.log('\n--- TEST 21: Búsqueda tolerante a mayúsculas y acentos en catálogo oficial ---');
+const busqueda1 = buscarLocalidadOficial('saenz pena');
+const busqueda2 = buscarLocalidadOficial('CIUDAD JARDIN LOMAS DEL PALOMAR');
+const busqueda3 = buscarLocalidadOficial('martin coronado');
+assert(
+  busqueda1?.nombre === 'Sáenz Peña' &&
+    busqueda2?.nombre === 'Ciudad Jardín Lomas del Palomar' &&
+    busqueda3?.nombre === 'Martín Coronado',
+  'Caso 21: Búsqueda O(1) de localidades insensibles a diacríticos y mayúsculas',
+  `${busqueda1?.nombre}, ${busqueda2?.nombre}, ${busqueda3?.nombre}`
+);
+
+console.log('\n--- TEST 22: Obtención de etiquetas oficiales descriptivas ---');
+const etiquetaCaseros = obtenerEtiquetaLocalidad('Caseros');
+const etiquetaBosch = obtenerEtiquetaLocalidad('Villa Bosch');
+const etiquetaExterna = obtenerEtiquetaLocalidad('Hurlingham');
+assert(
+  etiquetaCaseros === 'Caseros (cabecera)' &&
+    etiquetaBosch === 'Villa Bosch' &&
+    etiquetaExterna === 'Hurlingham',
+  'Caso 22: Caseros retorna etiqueta con cabecera y localidades no oficiales devuelven su nombre original',
+  `Caseros: "${etiquetaCaseros}" | Bosch: "${etiquetaBosch}" | Externa: "${etiquetaExterna}"`
+);
+
+console.log('\n--- TEST 23: Filtrar por localidad oficial sin oferta actual retorna vacío sin errores ---');
+const res23 = filtrarInmuebles(inmuebles, { ...FILTROS_INICIALES, localidad: 'Churruca' });
+assert(
+  res23.length === 0,
+  'Caso 23: Seleccionar localidad oficial sin inmuebles activos devuelve array vacío limpiamente',
+  `Resultados en Churruca: ${res23.length}`
+);
+
+console.log('\n--- TEST 24: Roundtrip URL con localidades compuestas y con acentos ---');
+const query24 = escribirEstadoURL(
+  { ...FILTROS_INICIALES, localidad: 'Ciudad Jardín Lomas del Palomar' },
+  null
+);
+const leido24 = leerEstadoURL(query24);
+assert(
+  leido24.filtros.localidad === 'Ciudad Jardín Lomas del Palomar',
+  'Caso 24: Sincronización y lectura de localidad con espacios y tildes en query string',
+  query24
 );
 
 console.log('\n========================================================');

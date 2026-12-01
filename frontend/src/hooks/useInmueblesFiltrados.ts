@@ -9,6 +9,7 @@ import {
 } from '../schemas/filtros.schema';
 import type { Aviso, Inmueble, ZonaCodigo } from '../schemas/inmueble.schema';
 import { obtenerAvisoPrincipal, obtenerSuperficieDestacada } from '../utils/inmueble';
+import { LOCALIDADES_3F } from '../constants/localidades';
 import { useDebouncedValue } from './useDebouncedValue';
 
 const DEBOUNCE_NUMERICO_MS = 250;
@@ -139,6 +140,16 @@ export function useInmueblesFiltrados(
 
   const localidadesDisponibles = useMemo(() => {
     const porClave = new Map<string, string>();
+
+    // 1. Catálogo oficial del Municipio de Tres de Febrero (CARD-UI-09)
+    for (const loc of LOCALIDADES_3F) {
+      const clave = normalizarTextoFiltro(loc.nombre);
+      if (clave && !porClave.has(clave)) {
+        porClave.set(clave, loc.nombre);
+      }
+    }
+
+    // 2. Localidades presentes en inmuebles (resiliencia si hubiera datos fuera de catálogo)
     for (const inmueble of inmuebles) {
       const clave = normalizarTextoFiltro(inmueble.localidad);
       if (clave && !porClave.has(clave)) {
