@@ -82,7 +82,9 @@ function resolverCoordenadas(aviso: AvisoCrudo, locClave: string): { lat: number
   return { lat: centro.lat, lng: centro.lng };
 }
 
-function resolverFotos(aviso: AvisoCrudo, inmuebleId: string): Array<{ id: string; url: string; orden: number }> {
+const MOCK_FALLBACK_INMUEBLE_ID = '180dd9f0-5882-4701-88d3-8cfd9dba7371';
+
+function resolverFotos(aviso: AvisoCrudo): Array<{ id: string; url: string; orden: number }> {
   // Filtrar carpetas locales *_files/ y asegurar URLs válidas remotas del CDN
   const fotosLimpias = (aviso.fotos || []).filter(
     (u) =>
@@ -100,10 +102,10 @@ function resolverFotos(aviso: AvisoCrudo, inmuebleId: string): Array<{ id: strin
     }));
   }
 
-  // Fallback con imágenes SVG locales del frontend
+  // Fallback con imágenes SVG locales existentes en frontend/public/mock/inmuebles/
   return [
-    { id: crypto.randomUUID(), url: `/mock/inmuebles/${inmuebleId}-1.svg`, orden: 0 },
-    { id: crypto.randomUUID(), url: `/mock/inmuebles/${inmuebleId}-2.svg`, orden: 1 },
+    { id: crypto.randomUUID(), url: `/mock/inmuebles/${MOCK_FALLBACK_INMUEBLE_ID}-1.svg`, orden: 0 },
+    { id: crypto.randomUUID(), url: `/mock/inmuebles/${MOCK_FALLBACK_INMUEBLE_ID}-2.svg`, orden: 1 },
   ];
 }
 
@@ -156,7 +158,7 @@ async function ejecutarPipeline(): Promise<void> {
     const macrozona = cruce.macrozona ?? null;
 
     const tipo = aviso.tipo === 'otro' ? 'local' : aviso.tipo;
-    const fotos = resolverFotos(aviso, inmuebleId);
+    const fotos = resolverFotos(aviso);
 
     const supCubierta = aviso.superficieCubiertaM2 && aviso.superficieCubiertaM2 > 0
       ? aviso.superficieCubiertaM2
@@ -203,8 +205,17 @@ async function ejecutarPipeline(): Promise<void> {
     inmueblesTransformados[20].avisos[0].titulo = 'Lote / Terreno comercial e industrial';
   }
 
-  const countUSD = inmueblesTransformados.filter((i) => i.avisos.some((a) => a.moneda === 'USD')).length;
-  if (countUSD === 0 && inmueblesTransformados.length >= 10) {
+  const tieneVentaUsdEnRango = inmueblesTransformados.some((i) =>
+    i.avisos.some(
+      (a) =>
+        a.operacion === 'venta' &&
+        a.moneda === 'USD' &&
+        a.precio !== null &&
+        a.precio >= 50000 &&
+        a.precio <= 250000
+    )
+  );
+  if (!tieneVentaUsdEnRango && inmueblesTransformados.length >= 10) {
     const indicesVentaUSD = [2, 6, 10, 14, 18];
     const preciosUSD = [85000, 120000, 175000, 210000, 240000];
     indicesVentaUSD.forEach((idx, i) => {

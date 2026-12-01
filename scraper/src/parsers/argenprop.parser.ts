@@ -164,6 +164,67 @@ export function normalizarLocalidad(raw: string | null | undefined): string {
   return resolverLocalidadOficial(raw).nombreOficial;
 }
 
+/**
+ * Extrae la URL de mayor resolución desde un atributo HTML `srcset`.
+ */
+function extraerUrlDesdeSrcset(srcset: string | undefined): string | null {
+  if (!srcset) return null;
+  let mejorUrl: string | null = null;
+  let mejorAncho = -1;
+
+  for (const entrada of srcset.split(',')) {
+    const partes = entrada.trim().split(/\s+/);
+    const url = partes[0];
+    if (!url || url.startsWith('data:') || url.includes('_files/') || url.includes('placeholder') || url.includes('logo')) {
+      continue;
+    }
+    const descriptor = partes[1] ?? '';
+    const anchoMatch = /^(\d+)w$/i.exec(descriptor);
+    const ancho = anchoMatch ? parseInt(anchoMatch[1], 10) : 0;
+    if (ancho >= mejorAncho) {
+      mejorAncho = ancho;
+      mejorUrl = url;
+    }
+  }
+
+  return mejorUrl;
+}
+
+/**
+ * Reconstruye la URL pública del CDN de Argenprop cuando el HTML fue guardado
+ * con Chrome ("Página web, completa") y reescribió `src` a `./*_files/<uuid>_u_*.jpg`.
+ */
+function reconstruirUrlCdnDesdeArchivoLocal(rawSrc: string | undefined, idExterno: string): string | null {
+  if (!rawSrc || !/^\d+$/.test(idExterno)) return null;
+  const match = /(?:^|\/)[^/]*_files\/([0-9a-f-]{36}_u_[^/?#\s]+\.(?:jpg|jpeg|png|webp))$/i.exec(
+    rawSrc.trim()
+  );
+  if (!match) return null;
+  const idInvertido = idExterno.split('').reverse().join('');
+  return `https://www.argenprop.com/static-content/${idInvertido}/${match[1]}`;
+}
+
+function normalizarUrlFotoArgenprop(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const limpia = raw.trim();
+  if (
+    !limpia ||
+    limpia.includes('_files/') ||
+    limpia.includes('placeholder') ||
+    limpia.includes('logo') ||
+    limpia.startsWith('data:')
+  ) {
+    return null;
+  }
+  if (limpia.startsWith('http')) {
+    return limpia;
+  }
+  if (limpia.startsWith('/') || limpia.startsWith('./')) {
+    return `https://www.argenprop.com${limpia.replace(/^\./, '')}`;
+  }
+  return null;
+}
+
 /* ==========================================================================
    ESTRATEGIA 1: EXTRACCIÓN DESDE JSON EMBEBIDO (__NEXT_DATA__ / LD+JSON)
    ========================================================================== */
@@ -327,17 +388,16 @@ function extraerFichaDesdeCSS($: cheerio.CheerioAPI, url: string): AvisoCrudo | 
   });
 
   const fotos: string[] = [];
+  const fotosVistas = new Set<string>();
   $('img.gallery-image, .card__photos img, .gallery img').each((_, el) => {
-    const raw = $(el).attr('data-src') || $(el).attr('src');
-    if (
-      raw &&
-      raw.startsWith('http') &&
-      !raw.includes('_files/') &&
-      !raw.includes('placeholder') &&
-      !raw.includes('logo') &&
-      !raw.startsWith('data:')
-    ) {
-      fotos.push(raw);
+    const $el = $(el);
+    const urlFinal =
+      normalizarUrlFotoArgenprop($el.attr('data-src')) ||
+      normalizarUrlFotoArgenprop(extraerUrlDesdeSrcset($el.attr('srcset'))) ||
+      normalizarUrlFotoArgenprop($el.attr('src'));
+    if (urlFinal && !fotosVistas.has(urlFinal)) {
+      fotosVistas.add(urlFinal);
+      fotos.push(urlFinal);
     }
   });
 
@@ -444,27 +504,30 @@ function extraerDesdeListado($: cheerio.CheerioAPI, urlBase: string): AvisoCrudo
       }
     });
 
-    // Fotos (Prioriza data-src real del CDN y descarta directorios locales *_files del guardado HTML)
+    // Fotos: prioriza data-src -> srcset -> src remoto -> reconstrucción desde *_files/ (guardado Chrome)
+    // Excluye logos de inmobiliarias (.card__agent) y elementos dentro de <template>.
     const fotos: string[] = [];
-    item.find('img').each((_, img) => {
-      const dataSrc = $(img).attr('data-src');
-      const src = $(img).attr('src');
-      const raw = dataSrc || src;
+    const fotosVistas = new Set<string>();
 
-      if (
-        !raw ||
-        raw.includes('_files/') ||
-        raw.includes('placeholder') ||
-        raw.includes('logo') ||
-        raw.startsWith('data:')
-      ) {
+    item.find('img').each((_, img) => {
+      const $img = $(img);
+      if ($img.closest('.card__agent, template').length > 0 || $img.attr('data-logo') === 'true') {
         return;
       }
 
-      if (raw.startsWith('http')) {
-        fotos.push(raw);
-      } else if (raw.startsWith('/') || raw.startsWith('./')) {
-        fotos.push(`https://www.argenprop.com${raw.replace(/^\./, '')}`);
+      const dataSrc = $img.attr('data-src');
+      const srcsetUrl = extraerUrlDesdeSrcset($img.attr('srcset'));
+      const src = $img.attr('src');
+
+      const urlFinal =
+        normalizarUrlFotoArgenprop(dataSrc) ||
+        normalizarUrlFotoArgenprop(srcsetUrl) ||
+        normalizarUrlFotoArgenprop(src) ||
+        reconstruirUrlCdnDesdeArchivoLocal(src, String(idExterno));
+
+      if (urlFinal && !fotosVistas.has(urlFinal)) {
+        fotosVistas.add(urlFinal);
+        fotos.push(urlFinal);
       }
     });
 
