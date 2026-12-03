@@ -16,6 +16,8 @@ import type {
 import { esResultadoFallido } from '../types/ingesta.types.js';
 import { AppError } from '../types/errors.js';
 import { crearFallo, describirError } from '../utils/ingesta-errors.js';
+import { resolverLocalidadDesdeUbicacion } from '../constants/localidades.js';
+import { estaEnTresDeFebrero } from './geo.service.js';
 import { guardarAvisoDeduplicado } from './persistencia-aviso.service.js';
 import {
   finalizarCorrida,
@@ -91,6 +93,28 @@ function normalizarAvisoCrudo(raw: unknown, fuente: FuenteDatos): ResultadoNorma
   const lat = aviso.lat;
   const lng = aviso.lng;
 
+  if (!estaEnTresDeFebrero(lat, lng)) {
+    return {
+      ok: false,
+      motivo: 'FUERA_DE_PARTIDO',
+      detalle: `Las coordenadas (${lat}, ${lng}) caen fuera del Partido de Tres de Febrero`,
+    };
+  }
+
+  const locResuelta = resolverLocalidadDesdeUbicacion({
+    localidad: aviso.localidad,
+    direccion: aviso.direccion,
+    titulo: aviso.titulo,
+  });
+
+  if (!locResuelta) {
+    return {
+      ok: false,
+      motivo: 'FUERA_DE_PARTIDO',
+      detalle: `La localidad "${aviso.localidad}" no pertenece a las 15 localidades oficiales de Tres de Febrero`,
+    };
+  }
+
   const candidatoDominio = {
     idExterno: aviso.idExterno,
     fuente,
@@ -102,7 +126,7 @@ function normalizarAvisoCrudo(raw: unknown, fuente: FuenteDatos): ResultadoNorma
     precio: aviso.precio ?? null,
     moneda: aviso.moneda,
     direccion: aviso.direccion,
-    localidad: aviso.localidad,
+    localidad: locResuelta.nombreOficial,
     lat,
     lng,
     superficieTotalM2: aviso.superficieTotalM2 ?? null,

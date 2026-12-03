@@ -82,7 +82,7 @@ const baseFixture = fixture.find((aviso) => aviso.tipo === 'galpon') ?? fixture[
  * Coordenada propia de CARD-PERF-01, separada de la base de CARD-ING-01B
  * para que los escenarios de bbox no interfieran con los existentes.
  */
-const PERF_COORD = { lat: -34.5802, lng: -58.5401 };
+const PERF_COORD = { lat: -34.5823, lng: -58.5804 };
 
 /**
  * Coordenada propia de CARD-ING-03B, separada de COORD y PERF_COORD para que
