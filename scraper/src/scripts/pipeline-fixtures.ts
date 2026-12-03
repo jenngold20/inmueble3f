@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
 
 // 1. Reutilización de Schemas y Tipos del Dominio Oficial (Frontend & Scraper)
 import { InmueblesSchema, type Inmueble } from '../../../frontend/src/schemas/inmueble.schema.js';
@@ -9,39 +8,25 @@ import { AvisoCrudoSchema, type AvisoCrudo } from '../schemas/aviso-crudo.schema
 import { parsearArgenprop } from '../parsers/argenprop.parser.js';
 
 // 2. Reutilización de Servicios Geoespaciales y Zonificación Municipal Oficial
-import { estaEnTresDeFebrero, determinarZonaMunicipal } from '../../../backend/src/services/geo.service.js';
+import {
+  estaEnTresDeFebrero,
+  determinarZonaMunicipal,
+  geocodificarDireccion,
+} from '../../../backend/src/services/geo.service.js';
 
 // 3. Reutilización de Constantes de Localidades y Helpers Compartidos
 import {
   CENTROS_LOCALIDADES,
-  resolverLocalidadOficial,
+  resolverLocalidadDesdeUbicacion,
 } from '../../../backend/src/constants/localidades.js';
-import { resolverDirectorio } from '../../../backend/src/utils/paths.js';
+import { resolverFixturesHtmlDir, resolverFrontendMocksDir } from '../utils/paths.js';
 
 /* ==========================================================================
    RESOLUCIÓN DE DIRECTORIOS
    ========================================================================== */
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const fixturesDir = resolverDirectorio(
-  [
-    path.resolve(__dirname, '../../../data/html-fixtures'),
-    path.resolve(process.cwd(), 'data/html-fixtures'),
-    path.resolve(process.cwd(), '../data/html-fixtures'),
-  ],
-  'el directorio data/html-fixtures'
-);
-
-const frontendMockDir = resolverDirectorio(
-  [
-    path.resolve(__dirname, '../../../frontend/src/mocks'),
-    path.resolve(process.cwd(), 'frontend/src/mocks'),
-    path.resolve(process.cwd(), '../frontend/src/mocks'),
-  ],
-  'el directorio frontend/src/mocks'
-);
+const fixturesDir = resolverFixturesHtmlDir();
+const frontendMockDir = resolverFrontendMocksDir();
 
 /* ==========================================================================
    HELPERS DE PIPELINE
@@ -56,30 +41,83 @@ function hashString(str: string): number {
   return Math.abs(hash);
 }
 
-function resolverCoordenadas(aviso: AvisoCrudo, locClave: string): { lat: number; lng: number } {
-  const centro = CENTROS_LOCALIDADES[locClave] ?? CENTROS_LOCALIDADES['caseros'];
+function limpiarCalleParaGeoref(direccion: string): string {
+  return direccion
+    .split(',')[0]
+    .replace(/\bal\s+(\d+)/gi, '$1')
+    .replace(/\s+piso.*$/gi, '')
+    .trim();
+}
 
-  if (
-    typeof aviso.lat === 'number' &&
-    typeof aviso.lng === 'number' &&
-    estaEnTresDeFebrero(aviso.lat, aviso.lng)
-  ) {
-    return { lat: aviso.lat, lng: aviso.lng };
+function registrarCoordenadaUnica(
+  lat: number,
+  lng: number,
+  usadas: Set<string>
+): { lat: number; lng: number } {
+  let latActual = Number(lat.toFixed(6));
+  let lngActual = Number(lng.toFixed(6));
+  let intento = 0;
+
+  while (usadas.has(`${latActual},${lngActual}`) && intento < 36) {
+    intento++;
+    const angulo = intento * 0.9;
+    const radio = 0.00055 * (1 + Math.floor(intento / 6));
+    const candidataLat = Number((lat + Math.sin(angulo) * radio).toFixed(6));
+    const candidataLng = Number((lng + Math.cos(angulo) * radio).toFixed(6));
+    if (estaEnTresDeFebrero(candidataLat, candidataLng)) {
+      latActual = candidataLat;
+      lngActual = candidataLng;
+    }
   }
 
-  // Micro-dispersión determinista de +-300m para evitar solapamiento visual de pines
+  usadas.add(`${latActual},${lngActual}`);
+  return { lat: latActual, lng: lngActual };
+}
+
+async function resolverCoordenadas(
+  aviso: AvisoCrudo,
+  locClave: string,
+  coordenadasUsadas: Set<string>
+): Promise<{ lat: number; lng: number } | null> {
+  if (typeof aviso.lat === 'number' && typeof aviso.lng === 'number') {
+    if (!estaEnTresDeFebrero(aviso.lat, aviso.lng)) {
+      return null;
+    }
+    return registrarCoordenadaUnica(aviso.lat, aviso.lng, coordenadasUsadas);
+  }
+
+  const centro = CENTROS_LOCALIDADES[locClave];
+  if (!centro) {
+    return null;
+  }
+
+  // Intentar geocodificación real contra API Georef antes de usar centroide de localidad
+  const calleLimpia = limpiarCalleParaGeoref(aviso.direccion || '');
+  if (calleLimpia.length >= 4) {
+    try {
+      const geo = await geocodificarDireccion(calleLimpia, aviso.localidad);
+      if (geo && estaEnTresDeFebrero(geo.lat, geo.lng)) {
+        return registrarCoordenadaUnica(geo.lat, geo.lng, coordenadasUsadas);
+      }
+    } catch {
+      // Fallback limpio al centroide de localidad si no hay conectividad o falla Georef
+    }
+  }
+
+  // Micro-dispersión determinista dentro de Tres de Febrero para evitar solapamiento visual de pines
   const seed = hashString(`${aviso.idExterno}_${aviso.direccion}`);
-  const deltaLat = (((seed % 100) / 100) - 0.5) * 0.006;
-  const deltaLng = ((((seed >> 4) % 100) / 100) - 0.5) * 0.006;
+  for (let intento = 0; intento < 24; intento++) {
+    const angulo = ((seed + intento * 47) % 360) * (Math.PI / 180);
+    const radio = 0.0006 + (((seed >> 3) + intento * 13) % 24) * 0.0001;
+    const latPropuesta = Number((centro.lat + Math.sin(angulo) * radio).toFixed(6));
+    const lngPropuesta = Number((centro.lng + Math.cos(angulo) * radio).toFixed(6));
 
-  const latPropuesta = Number((centro.lat + deltaLat).toFixed(6));
-  const lngPropuesta = Number((centro.lng + deltaLng).toFixed(6));
-
-  if (estaEnTresDeFebrero(latPropuesta, lngPropuesta)) {
-    return { lat: latPropuesta, lng: lngPropuesta };
+    if (estaEnTresDeFebrero(latPropuesta, lngPropuesta)) {
+      return registrarCoordenadaUnica(latPropuesta, lngPropuesta, coordenadasUsadas);
+    }
   }
 
-  return { lat: centro.lat, lng: centro.lng };
+  return registrarCoordenadaUnica(centro.lat, centro.lng, coordenadasUsadas);
 }
 
 const MOCK_FALLBACK_INMUEBLE_ID = '180dd9f0-5882-4701-88d3-8cfd9dba7371';
@@ -144,17 +182,38 @@ async function ejecutarPipeline(): Promise<void> {
   console.log(`\n🎯 Total de avisos únicos extraídos: ${avisosCrudos.length}`);
 
   const inmueblesTransformados: Inmueble[] = [];
+  const coordenadasUsadas = new Set<string>();
+  let descartadosFuera3F = 0;
 
   for (const aviso of avisosCrudos) {
-    const inmuebleId = crypto.randomUUID();
-    const avisoId = crypto.randomUUID();
-    const { nombreOficial, clave } = resolverLocalidadOficial(`${aviso.localidad} ${aviso.direccion} ${aviso.titulo}`);
-    const coords = resolverCoordenadas(aviso, clave);
+    const locResuelta = resolverLocalidadDesdeUbicacion({
+      localidad: aviso.localidad,
+      direccion: aviso.direccion,
+      titulo: aviso.titulo,
+    });
+    if (!locResuelta) {
+      descartadosFuera3F++;
+      continue;
+    }
+
+    const coords = await resolverCoordenadas(aviso, locResuelta.clave, coordenadasUsadas);
+    if (!coords) {
+      descartadosFuera3F++;
+      continue;
+    }
 
     // Cruce espacial oficial contra capas GeoJSON de 3F
     const cruce = determinarZonaMunicipal(coords.lat, coords.lng);
-    const centro = CENTROS_LOCALIDADES[clave] ?? CENTROS_LOCALIDADES['caseros'];
-    const zonaCodigo = cruce.zona ?? centro.defaultZona;
+    if (!cruce.dentroPartido) {
+      descartadosFuera3F++;
+      continue;
+    }
+
+    const inmuebleId = crypto.randomUUID();
+    const avisoId = crypto.randomUUID();
+    const { nombreOficial, clave } = locResuelta;
+    const centro = CENTROS_LOCALIDADES[clave];
+    const zonaCodigo = cruce.zona ?? centro?.defaultZona ?? null;
     const macrozona = cruce.macrozona ?? null;
 
     const tipo = aviso.tipo === 'otro' ? 'local' : aviso.tipo;
@@ -265,7 +324,7 @@ async function ejecutarPipeline(): Promise<void> {
   }
 
   fs.writeFileSync(mockPath, JSON.stringify(validacion.data, null, 2) + '\n', 'utf-8');
-  console.log(`✨ Mock actualizado con éxito (${validacion.data.length} inmuebles): ${mockPath}`);
+  console.log(`✨ Mock actualizado con éxito (${validacion.data.length} inmuebles, ${descartadosFuera3F} descartados fuera de 3F): ${mockPath}`);
 }
 
 ejecutarPipeline().catch((err) => {

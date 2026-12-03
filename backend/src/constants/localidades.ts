@@ -32,27 +32,28 @@ export interface CentroLocalidad {
 }
 
 /**
- * Coordenadas de referencia (centroides) y zonificación predominante por localidad.
+ * Coordenadas de referencia (centroides reales calculados desde localidades.geojson)
+ * y zonificación predominante por localidad.
  * Utilizado como fallback determinista en georreferenciación y benchmarks.
  */
 export const CENTROS_LOCALIDADES: Record<string, CentroLocalidad> = {
-  caseros: { lat: -34.6064, lng: -58.5645, defaultZona: 'C1' },
-  churruca: { lat: -34.5682, lng: -58.6012, defaultZona: 'RMI1' },
-  'ciudad jardin lomas del palomar': { lat: -34.5985, lng: -58.588, defaultZona: 'R1a' },
-  'ciudad jardin': { lat: -34.5985, lng: -58.588, defaultZona: 'R1a' },
-  ciudadela: { lat: -34.6385, lng: -58.5362, defaultZona: 'C2' },
-  'el libertador': { lat: -34.5582, lng: -58.5891, defaultZona: 'RC1' },
-  'jose ingenieros': { lat: -34.6221, lng: -58.5284, defaultZona: 'R2a' },
-  'loma hermosa': { lat: -34.5654, lng: -58.5952, defaultZona: 'RMI2' },
-  'martin coronado': { lat: -34.5883, lng: -58.5821, defaultZona: 'RMI2' },
-  'once de septiembre': { lat: -34.5671, lng: -58.6083, defaultZona: 'RMI3' },
-  'pablo podesta': { lat: -34.5772, lng: -58.6042, defaultZona: 'RC2' },
-  'remedios de escalada de san martin': { lat: -34.5721, lng: -58.5873, defaultZona: 'RC3' },
-  'remedios de escalada': { lat: -34.5721, lng: -58.5873, defaultZona: 'RC3' },
-  'saenz pena': { lat: -34.5992, lng: -58.5321, defaultZona: 'C3' },
-  'santos lugares': { lat: -34.6001, lng: -58.5482, defaultZona: 'C2' },
-  'villa bosch': { lat: -34.5912, lng: -58.5771, defaultZona: 'RMI1' },
-  'villa raffo': { lat: -34.6132, lng: -58.5251, defaultZona: 'R2b' },
+  caseros: { lat: -34.6091, lng: -58.5658, defaultZona: 'C1' },
+  churruca: { lat: -34.5577, lng: -58.6259, defaultZona: 'RC1' },
+  'ciudad jardin lomas del palomar': { lat: -34.5967, lng: -58.5956, defaultZona: 'C3' },
+  'ciudad jardin': { lat: -34.5967, lng: -58.5956, defaultZona: 'C3' },
+  ciudadela: { lat: -34.6332, lng: -58.543, defaultZona: 'RMI2' },
+  'el libertador': { lat: -34.5554, lng: -58.6153, defaultZona: 'RC1' },
+  'jose ingenieros': { lat: -34.6189, lng: -58.5357, defaultZona: 'R2b' },
+  'loma hermosa': { lat: -34.5684, lng: -58.6032, defaultZona: 'RMI1' },
+  'martin coronado': { lat: -34.5856, lng: -58.5919, defaultZona: 'RMI1' },
+  'once de septiembre': { lat: -34.566, lng: -58.6189, defaultZona: 'RMI1' },
+  'pablo podesta': { lat: -34.5811, lng: -58.6112, defaultZona: 'RMI1' },
+  'remedios de escalada de san martin': { lat: -34.5682, lng: -58.6291, defaultZona: 'RMI1' },
+  'remedios de escalada': { lat: -34.5682, lng: -58.6291, defaultZona: 'RMI1' },
+  'saenz pena': { lat: -34.5993, lng: -58.5323, defaultZona: 'R2b' },
+  'santos lugares': { lat: -34.6011, lng: -58.5456, defaultZona: 'R1a' },
+  'villa bosch': { lat: -34.5823, lng: -58.5804, defaultZona: 'RMI2' },
+  'villa raffo': { lat: -34.61, lng: -58.5342, defaultZona: 'R2b' },
 };
 
 /**
@@ -63,28 +64,139 @@ export function normalizarTexto(texto: string): string {
     .trim()
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+const ALIAS_LOCALIDADES_OFICIALES: Readonly<Record<string, Localidad3F>> = {
+  'ciudad jardin': 'Ciudad Jardín Lomas del Palomar',
+  '11 de septiembre': 'Once de Septiembre',
+  'remedios de escalada': 'Remedios de Escalada de San Martín',
+};
+
+const PATRONES_LOCALIDADES_ORDENADOS: ReadonlyArray<{
+  patronNorm: string;
+  nombreOficial: Localidad3F;
+  clave: string;
+}> = [
+  ...LOCALIDADES_TRES_DE_FEBRERO.map((nombreOficial) => ({
+    patronNorm: normalizarTexto(nombreOficial),
+    nombreOficial,
+    clave: normalizarTexto(nombreOficial),
+  })),
+  ...Object.entries(ALIAS_LOCALIDADES_OFICIALES).map(([alias, nombreOficial]) => ({
+    patronNorm: normalizarTexto(alias),
+    nombreOficial,
+    clave: normalizarTexto(nombreOficial),
+  })),
+].sort((a, b) => b.patronNorm.length - a.patronNorm.length);
+
+function escaparRegExp(texto: string): string {
+  return texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function contieneFraseCompleta(textoNorm: string, fraseNorm: string): boolean {
+  const regex = new RegExp(`(^|[^a-z0-9])${escaparRegExp(fraseNorm)}([^a-z0-9]|$)`);
+  return regex.test(textoNorm);
+}
+
+const SUFIJOS_GENERICOS_REGION = new Set([
+  'argentina',
+  'provincia de buenos aires',
+  'buenos aires',
+  'gba oeste',
+  'zona oeste',
+  'gran buenos aires',
+  'tres de febrero',
+  'partido de tres de febrero',
+]);
+
+function esSegmentoUnidadOPiso(segmentoNorm: string): boolean {
+  return /^(piso|pb|planta baja|dpto|depto|departamento|oficina|of|uf|local|lote|manzana|mz)\b/.test(
+    segmentoNorm
+  ) || /^\d+$/.test(segmentoNorm);
+}
+
+export interface LocalidadResuelta {
+  nombreOficial: Localidad3F;
+  clave: string;
 }
 
 /**
- * Resuelve una localidad a partir de cualquier texto (dirección, título, localidad cruda),
- * devolviendo el nombre oficial normalizado y su clave normalizada.
+ * Detecta si un texto contiene alguna de las 15 localidades oficiales de Tres de Febrero
+ * (o sus alias válidos). Devuelve `null` si no hay coincidencia, sin fallback silencioso.
  */
-export function resolverLocalidadOficial(texto: string): { nombreOficial: Localidad3F; clave: string } {
+export function detectarLocalidadOficial(texto: string | null | undefined): LocalidadResuelta | null {
+  if (!texto) return null;
   const norm = normalizarTexto(texto);
+  if (!norm) return null;
 
-  for (const loc of LOCALIDADES_TRES_DE_FEBRERO) {
-    const locNorm = normalizarTexto(loc);
-    if (norm.includes(locNorm)) {
-      return { nombreOficial: loc, clave: locNorm };
+  for (const entrada of PATRONES_LOCALIDADES_ORDENADOS) {
+    if (contieneFraseCompleta(norm, entrada.patronNorm)) {
+      return { nombreOficial: entrada.nombreOficial, clave: entrada.clave };
     }
   }
 
-  // Si incluye "ciudad jardin" abreviado
-  if (norm.includes('ciudad jardin')) {
-    return { nombreOficial: 'Ciudad Jardín Lomas del Palomar', clave: 'ciudad jardin lomas del palomar' };
+  return null;
+}
+
+/**
+ * Resuelve la localidad oficial de 3F a partir de campos estructurados de ubicación.
+ * - Si `localidad` o el sufijo de `direccion` nombran explícitamente una localidad externa
+ *   (ej. "Formosa 2600, Ramos Mejía" o "Calle Caseros 100, San Martín"), retorna `null`
+ *   para evitar falsos positivos con nombres de calles o menciones en el título.
+ */
+export function resolverLocalidadDesdeUbicacion(params: {
+  localidad?: string | null;
+  direccion?: string | null;
+  titulo?: string | null;
+}): LocalidadResuelta | null {
+  const locNorm = params.localidad ? normalizarTexto(params.localidad) : '';
+  if (locNorm) {
+    const matchLocalidad = detectarLocalidadOficial(locNorm);
+    if (matchLocalidad) {
+      return matchLocalidad;
+    }
+    if (!SUFIJOS_GENERICOS_REGION.has(locNorm)) {
+      return null;
+    }
   }
 
-  // Default a Caseros (cabecera municipal)
-  return { nombreOficial: 'Caseros', clave: 'caseros' };
+  const direccion = params.direccion?.trim() ?? '';
+  if (direccion) {
+    const segmentos = direccion
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+
+    if (segmentos.length >= 2) {
+      for (let i = segmentos.length - 1; i >= 1; i--) {
+        const segNorm = normalizarTexto(segmentos[i]);
+        if (!segNorm || SUFIJOS_GENERICOS_REGION.has(segNorm) || esSegmentoUnidadOPiso(segNorm)) {
+          continue;
+        }
+        return detectarLocalidadOficial(segNorm);
+      }
+    }
+
+    const matchDireccion = detectarLocalidadOficial(direccion);
+    if (matchDireccion) {
+      return matchDireccion;
+    }
+  }
+
+  if (params.titulo) {
+    return detectarLocalidadOficial(params.titulo);
+  }
+
+  return null;
+}
+
+/**
+ * Resuelve una localidad a partir de cualquier texto con fallback a Caseros (cabecera municipal).
+ * Preferir `detectarLocalidadOficial` o `resolverLocalidadDesdeUbicacion` cuando se requiera
+ * validación territorial estricta.
+ */
+export function resolverLocalidadOficial(texto: string): LocalidadResuelta {
+  return detectarLocalidadOficial(texto) ?? { nombreOficial: 'Caseros', clave: 'caseros' };
 }

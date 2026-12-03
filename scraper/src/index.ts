@@ -1,25 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parsearArgenprop } from './parsers/argenprop.parser.js';
 import { AvisoCrudoSchema, type AvisoCrudo } from './schemas/aviso-crudo.schema.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const resolveFixturesDir = (): string => {
-  const candidates = [
-    path.resolve(__dirname, '../../data/html-fixtures'),
-    path.resolve(process.cwd(), 'data/html-fixtures'),
-    path.resolve(process.cwd(), '../data/html-fixtures'),
-  ];
-
-  for (const dir of candidates) {
-    if (fs.existsSync(dir)) return dir;
-  }
-
-  throw new Error(`No se pudo localizar el directorio de fixtures en: ${candidates.join(', ')}`);
-};
+import { resolverFixturesHtmlDir } from './utils/paths.js';
 
 export const runScrapeTest = (): void => {
   console.log('🤖 ========================================================');
@@ -27,7 +10,7 @@ export const runScrapeTest = (): void => {
   console.log('   Plataforma Inmobiliaria Tres de Febrero');
   console.log('========================================================\n');
 
-  const fixturesDir = resolveFixturesDir();
+  const fixturesDir = resolverFixturesHtmlDir();
   console.log(`📁 Directorio de fixtures: ${fixturesDir}`);
 
   const files = fs.readdirSync(fixturesDir).filter((f) => f.endsWith('.html') || f.endsWith('.htm'));

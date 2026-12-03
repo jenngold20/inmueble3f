@@ -46,6 +46,7 @@ export const MOTIVO_FALLO_MENSAJES = {
   ZOD_INVALIDO: 'El registro no cumple el contrato AvisoCrudo',
   TIPO_NO_APTO: 'La tipología del aviso no es apta para la ingesta',
   SIN_COORDENADAS: 'El aviso no informa latitud/longitud',
+  FUERA_DE_PARTIDO: 'El aviso no pertenece al Partido de Tres de Febrero',
   INMUEBLE_NO_RESOLUBLE: 'No se pudo resolver ni crear el Inmueble asociado',
   CONFLICTO_UNICIDAD: 'Conflicto de unicidad irresoluble para (fuente, idExterno)',
   ERROR_BD: 'Error de base de datos al persistir el aviso',

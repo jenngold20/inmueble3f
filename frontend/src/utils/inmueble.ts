@@ -34,3 +34,32 @@ export const obtenerSuperficieDestacada = (inmueble: Inmueble): SuperficieDestac
   }
   return null;
 };
+
+const HOSTNAMES_CON_PROXY = new Set([
+  'www.argenprop.com',
+  'argenprop.com',
+  'imgar.zonapropcdn.com',
+  'static.properati.com.ar',
+]);
+
+/**
+ * Envuelve URLs de portales inmobiliarios externos con el proxy del backend
+ * (`/api/inmuebles/imagen?url=...`) para evitar bloqueos ORB/CORB del navegador,
+ * manteniendo intactas las rutas locales (`/mock/...`).
+ */
+export const resolverUrlImagen = (url: string): string => {
+  if (!url || url.startsWith('/') || !url.startsWith('https://')) {
+    return url;
+  }
+
+  try {
+    const parsed = new URL(url);
+    if (HOSTNAMES_CON_PROXY.has(parsed.hostname.toLowerCase())) {
+      return `/api/inmuebles/imagen?url=${encodeURIComponent(url)}`;
+    }
+  } catch {
+    return url;
+  }
+
+  return url;
+};
