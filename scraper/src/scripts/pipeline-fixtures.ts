@@ -15,10 +15,8 @@ import {
 } from '../../../backend/src/services/geo.service.js';
 
 // 3. Reutilización de Constantes de Localidades y Helpers Compartidos
-import {
-  CENTROS_LOCALIDADES,
-  resolverLocalidadDesdeUbicacion,
-} from '../../../backend/src/constants/localidades.js';
+import { CENTROS_LOCALIDADES } from '../../../backend/src/constants/localidades.js';
+import { resolverLocalidadDesdeUbicacion } from '../../../shared/dist/index.js';
 import { resolverFixturesHtmlDir, resolverFrontendMocksDir } from '../utils/paths.js';
 
 /* ==========================================================================

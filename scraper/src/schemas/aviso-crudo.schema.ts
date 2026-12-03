@@ -1,26 +1,25 @@
 import { z } from 'zod';
+import {
+  FUENTES_DATOS,
+  MONEDAS,
+  TIPOS_INMUEBLE,
+  TIPOS_OPERACION,
+} from '../../../shared/dist/index.js';
 
 /* ==========================================================================
-   ENUMS DE DOMINIO DEL SCRAPER
+   ENUMS DE DOMINIO DEL SCRAPER (fuente única en shared/)
    ========================================================================== */
 
-export const TipoInmuebleEnum = z.enum(['local', 'galpon', 'oficina', 'terreno', 'otro']);
+export const TipoInmuebleEnum = z.enum([...TIPOS_INMUEBLE, 'otro']);
 export type TipoInmueble = z.infer<typeof TipoInmuebleEnum>;
 
-export const TipoOperacionEnum = z.enum(['venta', 'alquiler']);
+export const TipoOperacionEnum = z.enum(TIPOS_OPERACION);
 export type TipoOperacion = z.infer<typeof TipoOperacionEnum>;
 
-export const MonedaEnum = z.enum(['USD', 'ARS']);
+export const MonedaEnum = z.enum(MONEDAS);
 export type Moneda = z.infer<typeof MonedaEnum>;
 
-export const FuenteDatosEnum = z.enum([
-  'argenprop',
-  'zonaprop',
-  'properati',
-  'manual_municipal',
-  'planilla_externa',
-  'baja_comercial',
-]);
+export const FuenteDatosEnum = z.enum(FUENTES_DATOS);
 export type FuenteDatos = z.infer<typeof FuenteDatosEnum>;
 
 /* ==========================================================================

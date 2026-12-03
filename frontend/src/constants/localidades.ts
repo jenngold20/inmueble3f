@@ -1,64 +1,34 @@
+import {
+  ALIAS_LOCALIDADES_OFICIALES,
+  CATALOGO_LOCALIDADES_3F,
+  LOCALIDADES_TRES_DE_FEBRERO,
+  normalizarTexto,
+  type Localidad3F,
+  type LocalidadInfo3F,
+} from '../../../shared/src/index.js';
+
 /**
  * Catálogo Oficial de Localidades del Partido de Tres de Febrero (PBA).
- * Fuente: Secretaría de Trabajo y Producción / Municipalidad de Tres de Febrero.
- * Caseros es la cabecera del partido.
+ * Fuente única en `shared/src/localidades.ts`.
  * Referencia Trello: [CARD-UI-09]
  */
 
-export interface LocalidadInfo {
-  /** Nombre canónico/normalizado para persistencia y filtrado */
-  nombre: string;
-  /** Etiqueta descriptiva para visualización en el componente Select y UI */
-  etiqueta: string;
-  /** Identifica si es la cabecera distrital */
-  esCabecera?: boolean;
-}
-
-export const LOCALIDADES_3F: readonly LocalidadInfo[] = [
-  { nombre: 'Caseros', etiqueta: 'Caseros (cabecera)', esCabecera: true },
-  { nombre: 'Churruca', etiqueta: 'Churruca' },
-  { nombre: 'Ciudad Jardín Lomas del Palomar', etiqueta: 'Ciudad Jardín Lomas del Palomar' },
-  { nombre: 'Ciudadela', etiqueta: 'Ciudadela' },
-  { nombre: 'El Libertador', etiqueta: 'El Libertador' },
-  { nombre: 'José Ingenieros', etiqueta: 'José Ingenieros' },
-  { nombre: 'Loma Hermosa', etiqueta: 'Loma Hermosa' },
-  { nombre: 'Martín Coronado', etiqueta: 'Martín Coronado' },
-  { nombre: 'Once de Septiembre', etiqueta: 'Once de Septiembre' },
-  { nombre: 'Pablo Podestá', etiqueta: 'Pablo Podestá' },
-  { nombre: 'Remedios de Escalada de San Martín', etiqueta: 'Remedios de Escalada de San Martín' },
-  { nombre: 'Sáenz Peña', etiqueta: 'Sáenz Peña' },
-  { nombre: 'Santos Lugares', etiqueta: 'Santos Lugares' },
-  { nombre: 'Villa Bosch', etiqueta: 'Villa Bosch' },
-  { nombre: 'Villa Raffo', etiqueta: 'Villa Raffo' },
-] as const;
+export type LocalidadInfo = LocalidadInfo3F;
+export const LOCALIDADES_3F: readonly LocalidadInfo[] = CATALOGO_LOCALIDADES_3F;
 
 /** Lista de nombres puros de las localidades oficiales de Tres de Febrero */
-export const NOMBRES_LOCALIDADES_3F: readonly string[] = LOCALIDADES_3F.map((loc) => loc.nombre);
+export const NOMBRES_LOCALIDADES_3F: readonly string[] = LOCALIDADES_TRES_DE_FEBRERO;
 
-export type LocalidadTresDeFebrero = (typeof LOCALIDADES_3F)[number]['nombre'];
+export type LocalidadTresDeFebrero = Localidad3F;
 
 /**
  * Normaliza un texto para comparación tolerante a mayúsculas y diacríticos (tildes).
  */
-export function normalizarLocalidad(texto: string): string {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim();
-}
-
-/**
- * Alias usados por fuentes externas (p. ej. `data/geojson/localidades.geojson`)
- * para referirse a una misma localidad del catálogo oficial.
- */
-const ALIAS_LOCALIDADES_3F: Readonly<Record<string, string>> = {
-  '11 de septiembre': 'Once de Septiembre',
-};
+export const normalizarLocalidad = normalizarTexto;
 
 function normalizarClaveLocalidad(nombre: string): string {
   const normalizado = normalizarLocalidad(nombre);
-  const destino = ALIAS_LOCALIDADES_3F[normalizado];
+  const destino = ALIAS_LOCALIDADES_OFICIALES[normalizado];
   return destino ? normalizarLocalidad(destino) : normalizado;
 }
 

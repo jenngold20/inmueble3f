@@ -9,7 +9,7 @@ import {
 import {
   detectarLocalidadOficial,
   resolverLocalidadDesdeUbicacion,
-} from '../../../backend/src/constants/localidades.js';
+} from '../../../shared/dist/index.js';
 import { estaEnTresDeFebrero } from '../../../backend/src/services/geo.service.js';
 
 /* ==========================================================================
