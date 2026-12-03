@@ -6,9 +6,14 @@
   "main": "dist/index.js",
   "scripts": {
     "scrape:test": "tsx src/index.ts",
+    "scrape:json": "tsx src/scripts/export-avisos-json.ts",
+    "pipeline:fixtures": "tsx src/scripts/pipeline-fixtures.ts",
+    "test": "npm run scrape:test",
     "build": "tsc"
   },
   "dependencies": {
+    "@turf/boolean-point-in-polygon": "^7.2.0",
+    "@turf/helpers": "^7.2.0",
     "cheerio": "^1.0.0",
     "zod": "^3.24.2"
   },

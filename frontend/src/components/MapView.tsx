@@ -1,71 +1,95 @@
-import React from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import L from 'leaflet';
+import React, { useCallback, useMemo, useState } from 'react';
+import { MapContainer, Pane, TileLayer } from 'react-leaflet';
+import {
+  BOUNDS_TRES_DE_FEBRERO,
+  INITIAL_ZOOM,
+  MAX_ZOOM,
+  MIN_ZOOM,
+  TILE_LAYER_ATTRIBUTION,
+  TILE_LAYER_URL,
+  TRES_DE_FEBRERO_CENTER,
+} from '../constants/mapa';
+import { VISIBILIDAD_INICIAL, type GrupoCapaId } from '../constants/capas';
+import type { Inmueble } from '../schemas/inmueble.schema';
+import { obtenerCapas } from '../services/geojson.service';
+import { CapaLimite } from './CapaLimite';
+import { CapaLocalidades } from './CapaLocalidades';
+import { CapasZonificacion } from './CapasZonificacion';
+import { ControlCapas } from './ControlCapas';
+import { PinInmueble } from './PinInmueble';
 
-// Coordenadas oficiales Tres de Febrero
-const TRES_DE_FEBRERO_CENTER: [number, number] = [-34.6037, -58.5626];
-const INITIAL_ZOOM = 13;
+interface MapViewProps {
+  inmuebles: Inmueble[];
+  seleccionadoId: string | null;
+  onSeleccionar: (id: string) => void;
+}
 
-// Marcador SVG personalizado para evitar problemas de assets estáticos en Leaflet
-const customIcon = L.divIcon({
-  className: 'custom-leaflet-pin',
-  html: `
-    <div style="
-      background-color: #0284c7;
-      width: 32px;
-      height: 32px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      border: 2px solid white;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    ">
-      <div style="
-        width: 10px;
-        height: 10px;
-        background: white;
-        border-radius: 50%;
-        transform: rotate(45deg);
-      "></div>
-    </div>
-  `,
-  iconSize: [32, 32],
-  iconAnchor: [16, 32],
-  popupAnchor: [0, -32],
-});
+/**
+ * Orquesta el mapa: capas base, capas GeoJSON de referencia y pines.
+ * Las capas se validan y memorizan una sola vez en geojson.service.
+ * Panes: límite (410) < localidades (415) < zonificación (420) < etiquetas localidades (430) < pines (600).
+ */
+export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onSeleccionar }) => {
+  const capas = useMemo(() => obtenerCapas(), []);
+  const [visibles, setVisibles] = useState<Record<GrupoCapaId, boolean>>(VISIBILIDAD_INICIAL);
 
-export const MapView: React.FC = () => {
+  const alternarCapa = useCallback((id: GrupoCapaId) => {
+    setVisibles((previas) => ({ ...previas, [id]: !previas[id] }));
+  }, []);
+
   return (
     <div className="relative w-full h-full flex-1 bg-slate-100">
       <MapContainer
         center={TRES_DE_FEBRERO_CENTER}
         zoom={INITIAL_ZOOM}
+        minZoom={MIN_ZOOM}
+        maxZoom={MAX_ZOOM}
+        maxBounds={BOUNDS_TRES_DE_FEBRERO}
+        maxBoundsViscosity={1.0}
         scrollWheelZoom={true}
         className="w-full h-full"
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution={TILE_LAYER_ATTRIBUTION}
+          url={TILE_LAYER_URL}
         />
-        <Marker position={TRES_DE_FEBRERO_CENTER} icon={customIcon}>
-          <Popup>
-            <div className="text-xs p-1">
-              <strong className="block text-sky-800 text-sm mb-1">Tres de Febrero</strong>
-              <p className="text-slate-600">Centro geográfico del Municipio.</p>
-              <span className="inline-block mt-2 px-2 py-0.5 rounded bg-sky-50 text-sky-700 font-medium text-[10px]">
-                Lat: -34.6037, Lng: -58.5626
-              </span>
-            </div>
-          </Popup>
-        </Marker>
+
+        {capas.ok && (
+          <>
+            <Pane name="limite" style={{ zIndex: 410 }}>
+              {visibles.limite && <CapaLimite limite={capas.limite} />}
+            </Pane>
+            <Pane name="localidades" style={{ zIndex: 415 }}>
+              {visibles.localidades && <CapaLocalidades localidades={capas.localidades} />}
+            </Pane>
+            <Pane name="zonificacion" style={{ zIndex: 420 }}>
+              <CapasZonificacion zonas={capas.zonas} visibles={visibles} />
+            </Pane>
+            <Pane name="localidades-etiquetas" style={{ zIndex: 430, pointerEvents: 'none' }} />
+          </>
+        )}
+
+        {inmuebles.map((inmueble) => (
+          <PinInmueble
+            key={inmueble.id}
+            inmueble={inmueble}
+            seleccionado={inmueble.id === seleccionadoId}
+            onSeleccionar={onSeleccionar}
+          />
+        ))}
       </MapContainer>
 
+      <ControlCapas
+        visibles={visibles}
+        onToggle={alternarCapa}
+        disponible={capas.ok}
+        zonas={capas.ok ? capas.zonas : []}
+      />
+
       {/* Floating Info Overlay */}
-      <div className="absolute top-4 right-4 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 px-3 py-2 rounded-lg shadow-sm text-xs text-slate-700">
+      <div className="absolute bottom-4 left-4 z-[400] hidden md:block bg-white/95 backdrop-blur-sm border border-slate-200 px-3 py-2 rounded-lg shadow-sm text-xs text-slate-700">
         <span className="font-semibold text-slate-900">Plataforma Inmobiliaria 3F</span>
-        <div className="text-[11px] text-slate-500">Zonificación & Radicación Productiva</div>
+        <div className="text-xs text-slate-600">Zonificación & Radicación Productiva</div>
       </div>
     </div>
   );

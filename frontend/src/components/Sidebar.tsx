@@ -1,115 +1,209 @@
 import React from 'react';
+import type { ErroresRangoFiltros, FiltrosInmuebles } from '../schemas/filtros.schema';
+import type { Inmueble } from '../schemas/inmueble.schema';
+import { FiltersPanel } from './FiltersPanel';
+import { InmuebleCard, InmuebleCardSkeleton } from './InmuebleCard';
 
-export const Sidebar: React.FC = () => {
+interface SidebarProps {
+  inmuebles: Inmueble[];
+  totalInmuebles: number;
+  loading: boolean;
+  error: string | null;
+  onRetry: () => void;
+  seleccionadoId: string | null;
+  onSeleccionar: (id: string) => void;
+  filtros: FiltrosInmuebles;
+  resetVersion: number;
+  localidadesDisponibles: string[];
+  cantidadFiltrosActivos: number;
+  hayFiltrosActivos: boolean;
+  erroresRango: ErroresRangoFiltros;
+  onActualizarFiltros: (parcial: Partial<FiltrosInmuebles>) => void;
+  onLimpiarFiltros: () => void;
+  abierto?: boolean;
+  onCerrar?: () => void;
+}
+
+const CANTIDAD_SKELETONS = 4;
+const SKELETON_IDS = Array.from({ length: CANTIDAD_SKELETONS }, (_, i) => `skeleton-${i}`);
+
+const BOTON_REINTENTAR =
+  'mt-3 min-h-11 cursor-pointer rounded-md bg-rose-700 px-4 text-sm font-semibold text-white hover:bg-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700 focus-visible:ring-offset-2';
+
+const BOTON_RESTABLECER =
+  'mt-3 min-h-11 cursor-pointer rounded-md bg-municipal-600 px-4 text-sm font-semibold text-white hover:bg-municipal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500 focus-visible:ring-offset-2';
+
+export const Sidebar: React.FC<SidebarProps> = ({
+  inmuebles,
+  totalInmuebles,
+  loading,
+  error,
+  onRetry,
+  seleccionadoId,
+  onSeleccionar,
+  filtros,
+  resetVersion,
+  localidadesDisponibles,
+  cantidadFiltrosActivos,
+  hayFiltrosActivos,
+  erroresRango,
+  onActualizarFiltros,
+  onLimpiarFiltros,
+  abierto = true,
+  onCerrar,
+}) => {
+  const hayResultados = !loading && !error && inmuebles.length > 0;
+  const sinResultados = !loading && !error && inmuebles.length === 0;
+  const hayErrorRango = erroresRango.superficie !== null || erroresRango.precio !== null;
+  const sinResultadosPorFiltros = sinResultados && hayFiltrosActivos && totalInmuebles > 0;
+
+  const textoContador = loading
+    ? 'Cargando…'
+    : error
+      ? ''
+      : hayFiltrosActivos
+        ? `Mostrando ${inmuebles.length} de ${totalInmuebles}`
+        : `${inmuebles.length} ${inmuebles.length === 1 ? 'inmueble' : 'inmuebles'}`;
+
   return (
-    <aside className="w-80 md:w-96 bg-white border-r border-slate-200 flex flex-col h-full shadow-sm z-10 flex-shrink-0 overflow-y-auto">
-      {/* Header del Sidebar */}
-      <div className="p-4 border-b border-slate-100 bg-slate-50">
-        <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center">
-          <svg className="w-4 h-4 mr-2 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+    <aside className={`fixed left-0 top-16 bottom-0 z-[100] w-80 flex flex-shrink-0 flex-col border-r border-slate-200 bg-white shadow-lg transition-transform duration-200 md:static md:top-auto md:bottom-auto md:z-10 md:w-96 md:shadow-sm ${
+      !abierto ? '-translate-x-full md:translate-x-0' : ''
+    }`}>
+      <details className="group shrink-0 border-b border-slate-200 bg-slate-50">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 py-2 font-display text-sm font-black uppercase tracking-wider text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-municipal-500 [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2">
+            <svg
+              className="h-4 w-4 text-municipal-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+              />
+            </svg>
+            <span>Filtros de Radicación</span>
+            {hayFiltrosActivos && (
+              <span className="rounded-full bg-municipal-500 px-2 py-0.5 font-sans text-xs font-semibold normal-case tracking-normal text-white">
+                {cantidadFiltrosActivos}
+              </span>
+            )}
+          </span>
+          <svg
+            className="h-4 w-4 text-slate-500 motion-safe:transition-transform group-open:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
-          Filtros de Radicación
-        </h2>
-        <p className="text-xs text-slate-500 mt-1">
-          Búsqueda de inmuebles comerciales e industriales según zonificación
-        </p>
-      </div>
+        </summary>
+        <div className="max-h-[45vh] overflow-y-auto bg-white md:max-h-[50vh]">
+          <FiltersPanel
+            filtros={filtros}
+            resetVersion={resetVersion}
+            localidadesDisponibles={localidadesDisponibles}
+            erroresRango={erroresRango}
+            hayFiltrosActivos={hayFiltrosActivos}
+            onActualizarFiltros={onActualizarFiltros}
+            onLimpiarFiltros={onLimpiarFiltros}
+          />
+        </div>
+      </details>
 
-      <div className="p-4 space-y-6 flex-1">
-        {/* Aviso de Fase 0 */}
-        <div className="p-3 bg-sky-50 border border-sky-100 rounded-lg text-xs text-sky-900 leading-relaxed">
-          <span className="font-semibold block text-sky-950 mb-1">🚀 Walking Skeleton (Fase 0)</span>
-          Los filtros interactivos se conectarán en la siguiente fase cuando se implementen los modelos de dominio y el cruce espacial con Turf.js.
+      {/* Listado de inmuebles */}
+      <section aria-labelledby="listado-titulo" className="flex min-h-0 flex-1 flex-col">
+        <div className="border-b border-slate-200 bg-white px-4 py-3">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 id="listado-titulo" className="text-sm font-bold uppercase tracking-wider text-slate-800">
+              Inmuebles disponibles
+            </h2>
+            <p className="text-xs font-medium text-slate-600" aria-live="polite">
+              {textoContador}
+            </p>
+          </div>
         </div>
 
-        {/* Tipo de Inmueble */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-            Tipo de Inmueble
-          </label>
-          <div className="grid grid-cols-2 gap-2">
-            {['Galpón / Depósito', 'Local Comercial', 'Oficina', 'Terreno'].map((tipo) => (
-              <button
-                key={tipo}
-                type="button"
-                disabled
-                className="px-3 py-2 text-xs font-medium rounded-md border border-slate-200 text-slate-600 bg-slate-50 cursor-not-allowed opacity-80"
-              >
-                {tipo}
+        <div
+          className="flex-1 overflow-y-auto overscroll-contain bg-slate-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-municipal-500"
+          tabIndex={0}
+          aria-label="Listado de inmuebles"
+          aria-busy={loading}
+        >
+          {loading && (
+            <div role="status">
+              <span className="sr-only">Cargando inmuebles…</span>
+              <div className="space-y-3">
+                {SKELETON_IDS.map((id) => (
+                  <InmuebleCardSkeleton key={id} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-rose-900">
+              <p className="text-sm font-semibold">No se pudo cargar el listado</p>
+              <p className="mt-1 text-xs">{error}</p>
+              <button type="button" onClick={onRetry} className={BOTON_REINTENTAR}>
+                Reintentar
               </button>
-            ))}
-          </div>
-        </div>
+            </div>
+          )}
 
-        {/* Tipo de Operación */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-            Operación
-          </label>
-          <div className="flex space-x-2">
-            {['Alquiler', 'Venta'].map((op) => (
-              <button
-                key={op}
-                type="button"
-                disabled
-                className="flex-1 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 text-slate-600 bg-slate-50 cursor-not-allowed opacity-80 text-center"
-              >
-                {op}
+          {sinResultadosPorFiltros && (
+            <div className="rounded-lg border border-dashed border-slate-300 bg-white p-4 text-center text-slate-700">
+              <p className="text-sm font-semibold">
+                {hayErrorRango
+                  ? 'Rango de filtros inválido'
+                  : 'No se encontraron inmuebles con estos criterios'}
+              </p>
+              <p className="mt-1 text-xs text-slate-600">
+                {hayErrorRango
+                  ? 'Corregí los valores mínimos y máximos en el panel de filtros para ver resultados.'
+                  : 'Probá ajustar o restablecer los filtros aplicados.'}
+              </p>
+              <button type="button" onClick={onLimpiarFiltros} className={BOTON_RESTABLECER}>
+                Restablecer filtros
               </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Superficie */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-            Superficie Total (m²)
-          </label>
-          <div className="flex items-center space-x-2">
-            <input
-              type="number"
-              disabled
-              placeholder="Mínimo"
-              className="w-full px-3 py-1.5 text-xs rounded-md border border-slate-200 bg-slate-50 cursor-not-allowed text-slate-500"
-            />
-            <span className="text-slate-400 text-xs">-</span>
-            <input
-              type="number"
-              disabled
-              placeholder="Máximo"
-              className="w-full px-3 py-1.5 text-xs rounded-md border border-slate-200 bg-slate-50 cursor-not-allowed text-slate-500"
-            />
-          </div>
-        </div>
-
-        {/* Códigos de Zonificación */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-            Zonificación Municipal
-          </label>
-          <div className="space-y-1.5 text-xs">
-            <div className="flex items-center justify-between p-2 rounded border border-slate-100 bg-slate-50/70 text-slate-600">
-              <span className="font-medium text-slate-700">RMI (Mixto Industrial)</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Prioritario</span>
             </div>
-            <div className="flex items-center justify-between p-2 rounded border border-slate-100 bg-slate-50/70 text-slate-600">
-              <span className="font-medium text-slate-700">RC (Camino Buen Ayre)</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">Logístico</span>
-            </div>
-            <div className="flex items-center justify-between p-2 rounded border border-slate-100 bg-slate-50/70 text-slate-600">
-              <span className="font-medium text-slate-700">C1 / C2 / C3 (Comercial)</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Centralidad</span>
-            </div>
-          </div>
-        </div>
-      </div>
+          )}
 
-      {/* Footer del Sidebar */}
-      <div className="p-4 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
-        <span>Capa Geoespacial: Turf.js</span>
-        <span className="font-semibold text-slate-600">Versión 0.1.0</span>
-      </div>
+          {sinResultados && !sinResultadosPorFiltros && (
+            <div className="rounded-lg border border-dashed border-slate-300 bg-white p-4 text-center text-slate-700">
+              <p className="text-sm font-semibold">No se encontraron inmuebles disponibles</p>
+              <p className="mt-1 text-xs text-slate-600">Probá volver a cargar el listado.</p>
+              <button type="button" onClick={onRetry} className={BOTON_REINTENTAR}>
+                Volver a cargar
+              </button>
+            </div>
+          )}
+
+          {hayResultados && (
+            <ul className="space-y-3">
+              {inmuebles.map((inmueble) => (
+                <li key={inmueble.id}>
+                  <InmuebleCard
+                    inmueble={inmueble}
+                    seleccionado={inmueble.id === seleccionadoId}
+                    onSeleccionar={(id) => {
+                      onSeleccionar(id);
+                      onCerrar?.();
+                    }}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
     </aside>
   );
 };
