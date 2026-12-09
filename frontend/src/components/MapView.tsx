@@ -1,5 +1,5 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { MapContainer, Pane, TileLayer } from 'react-leaflet';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { MapContainer, Pane, TileLayer, useMap } from 'react-leaflet';
 import {
   BOUNDS_TRES_DE_FEBRERO,
   INITIAL_ZOOM,
@@ -24,6 +24,34 @@ interface MapViewProps {
   onSeleccionar: (id: string) => void;
 }
 
+interface ControlarVistaSeleccionadoProps {
+  inmueble: Inmueble | null;
+}
+
+const ControlarVistaSeleccionado: React.FC<ControlarVistaSeleccionadoProps> = ({ inmueble }) => {
+  const map = useMap();
+  const ultimoIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!inmueble || inmueble.id === ultimoIdRef.current) {
+      if (!inmueble) ultimoIdRef.current = null;
+      return;
+    }
+
+    ultimoIdRef.current = inmueble.id;
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    map.flyTo([inmueble.lat, inmueble.lng], Math.max(map.getZoom(), 14), {
+      animate: !reduceMotion,
+      duration: 0.45,
+    });
+  }, [inmueble, map]);
+
+  return null;
+};
+
 /**
  * Orquesta el mapa: capas base, capas GeoJSON de referencia y pines.
  * Las capas se validan y memorizan una sola vez en geojson.service.
@@ -32,6 +60,11 @@ interface MapViewProps {
 export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onSeleccionar }) => {
   const capas = useMemo(() => obtenerCapas(), []);
   const [visibles, setVisibles] = useState<Record<GrupoCapaId, boolean>>(VISIBILIDAD_INICIAL);
+
+  const seleccionado = useMemo(
+    () => inmuebles.find((item) => item.id === seleccionadoId) ?? null,
+    [inmuebles, seleccionadoId]
+  );
 
   const alternarCapa = useCallback((id: GrupoCapaId) => {
     setVisibles((previas) => ({ ...previas, [id]: !previas[id] }));
@@ -53,6 +86,7 @@ export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onS
           attribution={TILE_LAYER_ATTRIBUTION}
           url={TILE_LAYER_URL}
         />
+        <ControlarVistaSeleccionado inmueble={seleccionado} />
 
         {capas.ok && (
           <>
