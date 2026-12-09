@@ -151,6 +151,9 @@ export const ControlCapas: React.FC<ControlCapasProps> = React.memo(({
                   })}
                 </div>
               ))}
+              <p className="border-t border-slate-200 px-1 pt-2 text-[11px] leading-snug text-slate-600">
+                Capas de carácter orientativo. Verificar factibilidad y habilitación ante el Municipio.
+              </p>
             </div>
           )}
         </fieldset>

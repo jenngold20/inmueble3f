@@ -4,11 +4,14 @@ import {
   UniqueConstraintError,
 } from 'sequelize';
 import { AvisoModel, InmuebleModel, sequelize } from '../models/index.js';
+import { env } from '../config/env.js';
+import type { DatosCatastrales } from '../schemas/catastro.schema.js';
 import type { AvisoValidado, ResultadoAviso } from '../types/ingesta.types.js';
 import {
   buscarInmuebleCoincidenteEnBD,
   normalizarTextoLocalidad,
 } from './deduplicacion.service.js';
+import { obtenerDatosCatastralesSiAplica } from './catastro.service.js';
 import { determinarZonaMunicipal } from './geo.service.js';
 import {
   clasificarError,
@@ -35,6 +38,7 @@ import {
 export interface ContextoGuardadoAviso {
   indice: number;
   fechaCorrida: Date;
+  enriquecerCatastro?: boolean;
 }
 
 const MAX_REINTENTOS_SERIALIZACION = 3;
@@ -120,6 +124,7 @@ async function adquirirCandadoParcela(
 
 async function resolverInmuebleId(
   aviso: AvisoValidado,
+  datosCatastrales: DatosCatastrales | null,
   transaction: Transaction
 ): Promise<string> {
   const deduplicacion = await buscarInmuebleCoincidenteEnBD(
@@ -139,7 +144,8 @@ async function resolverInmuebleId(
     return deduplicacion.inmuebleCoincidente.id;
   }
 
-  // Cruce espacial inmediato con capas GeoJSON mediante Turf.js (GEO-06).
+  // Cruce espacial inmediato con capas GeoJSON mediante Turf.js (GEO-06)
+  // complementado con datos catastrales obtenidos fuera de la transacción (GEO-09).
   const cruce = determinarZonaMunicipal(aviso.lat, aviso.lng);
 
   const inmueble = await InmuebleModel.create(
@@ -154,6 +160,15 @@ async function resolverInmuebleId(
       tipo: aviso.tipo,
       zonaCodigo: cruce.zona ?? null,
       macrozona: cruce.macrozona ?? null,
+      partidaArba: datosCatastrales?.partidaArba ?? null,
+      nomenclaturaCatastral: datosCatastrales?.nomenclaturaCatastral ?? null,
+      subzona: datosCatastrales?.subzona ?? null,
+      usosSuelo: datosCatastrales?.usosSuelo ?? null,
+      corredorC2: datosCatastrales?.enCorredorC2 ?? null,
+      fos: datosCatastrales?.fos ?? null,
+      fot: datosCatastrales?.fot ?? null,
+      alturaMax: datosCatastrales?.alturaMax ?? null,
+      superficieParcelaM2: datosCatastrales?.superficieParcelaM2 ?? null,
     },
     { transaction }
   );
@@ -186,6 +201,7 @@ async function persistirAviso(
   aviso: AvisoValidado,
   indice: number,
   fechaCorrida: Date,
+  datosCatastrales: DatosCatastrales | null,
   transaction: Transaction
 ): Promise<ResultadoAviso> {
   // El candado se adquiere ANTES de cualquier lectura para que la snapshot
@@ -214,7 +230,7 @@ async function persistirAviso(
     };
   }
 
-  const inmuebleId = await resolverInmuebleId(aviso, transaction);
+  const inmuebleId = await resolverInmuebleId(aviso, datosCatastrales, transaction);
 
   const creado = await AvisoModel.create(
     {
@@ -253,12 +269,13 @@ async function persistirAviso(
 function ejecutarTransaccionPersistencia(
   aviso: AvisoValidado,
   indice: number,
-  fechaCorrida: Date
+  fechaCorrida: Date,
+  datosCatastrales: DatosCatastrales | null
 ): Promise<ResultadoAviso> {
   return sequelize.transaction(
     { isolationLevel: Transaction.ISOLATION_LEVELS.SERIALIZABLE },
     async (transaction): Promise<ResultadoAviso> =>
-      persistirAviso(aviso, indice, fechaCorrida, transaction)
+      persistirAviso(aviso, indice, fechaCorrida, datosCatastrales, transaction)
   );
 }
 
@@ -325,10 +342,17 @@ export async function guardarAvisoDeduplicado(
   contexto: ContextoGuardadoAviso
 ): Promise<ResultadoAviso> {
   const { indice, fechaCorrida } = contexto;
+  const debeEnriquecer = contexto.enriquecerCatastro ?? env.GEOPORTAL_ENRIQUECIMIENTO_INGESTA;
+
+  // Enriquecimiento catastral estrictamente FUERA de la transacción SERIALIZABLE
+  // para no retener el advisory lock durante llamadas HTTP al Geoportal (CARD-GEO-09).
+  const datosCatastrales = debeEnriquecer
+    ? await obtenerDatosCatastralesSiAplica(avisoData.lat, avisoData.lng)
+    : null;
 
   try {
     return await conReintentoSerializable(() =>
-      ejecutarTransaccionPersistencia(avisoData, indice, fechaCorrida)
+      ejecutarTransaccionPersistencia(avisoData, indice, fechaCorrida, datosCatastrales)
     );
   } catch (error) {
     if (error instanceof UniqueConstraintError) {
