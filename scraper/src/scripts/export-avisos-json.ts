@@ -1,30 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parsearArgenprop } from '../parsers/argenprop.parser.js';
 import { AvisoCrudoSchema, type AvisoCrudo } from '../schemas/aviso-crudo.schema.js';
-import { resolverDirectorio } from '../../../backend/src/utils/paths.js';
+import { resolverDataDir, resolverFixturesHtmlDir } from '../utils/paths.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const fixturesDir = resolverDirectorio(
-  [
-    path.resolve(__dirname, '../../data/html-fixtures'),
-    path.resolve(process.cwd(), 'data/html-fixtures'),
-    path.resolve(process.cwd(), '../data/html-fixtures'),
-  ],
-  'el directorio de fixtures HTML'
-);
-
-const dataDir = resolverDirectorio(
-  [
-    path.resolve(__dirname, '../../data'),
-    path.resolve(process.cwd(), 'data'),
-    path.resolve(process.cwd(), '../data'),
-  ],
-  'el directorio /data'
-);
+const fixturesDir = resolverFixturesHtmlDir();
+const dataDir = resolverDataDir();
 
 const archivos = fs
   .readdirSync(fixturesDir)

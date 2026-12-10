@@ -24,6 +24,7 @@ export const PinInmueble: React.FC<PinInmuebleProps> = React.memo(({ inmueble, s
       icon={ICONOS_POR_TIPO[inmueble.tipo][seleccionado ? 'seleccionado' : 'normal']}
       title={etiqueta}
       alt={etiqueta}
+      zIndexOffset={seleccionado ? 1000 : 0}
       riseOnHover
       eventHandlers={{
         click: () => onSeleccionar(inmueble.id),

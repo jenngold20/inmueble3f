@@ -1,0 +1,9 @@
+{
+  "name": "inmuebles-3f-shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Contratos de dominio, localidades y utilidades puras compartidas entre backend, frontend y scraper",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
+}

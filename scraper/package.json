@@ -5,11 +5,14 @@
   "description": "Motor de extracción y scraping para Plataforma Inmobiliaria 3F",
   "main": "dist/index.js",
   "scripts": {
+    "prescrape:test": "tsc -p ../shared/tsconfig.json",
     "scrape:test": "tsx src/index.ts",
+    "prescrape:json": "tsc -p ../shared/tsconfig.json",
     "scrape:json": "tsx src/scripts/export-avisos-json.ts",
+    "prepipeline:fixtures": "tsc -p ../shared/tsconfig.json",
     "pipeline:fixtures": "tsx src/scripts/pipeline-fixtures.ts",
     "test": "npm run scrape:test",
-    "build": "tsc"
+    "build": "tsc -p ../shared/tsconfig.json && tsc"
   },
   "dependencies": {
     "@turf/boolean-point-in-polygon": "^7.2.0",

@@ -7,6 +7,7 @@ import {
 } from 'sequelize';
 import type { TipoInmueble } from '../types/dominio.types.js';
 import { InmuebleModel } from '../models/Inmueble.model.js';
+import { normalizarTexto } from '../constants/localidades.js';
 
 /* ==========================================================================
    CONSTANTES Y REGLAS DE NEGOCIO (ADR-007)
@@ -90,13 +91,7 @@ export interface ResultadoDeduplicacion {
  * Normaliza nombres de localidades para comparación determinista
  * (remueve espacios redundantes, minúsculas y tildes).
  */
-export function normalizarTextoLocalidad(texto: string): string {
-  return texto
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
+export const normalizarTextoLocalidad = normalizarTexto;
 
 /**
  * Calcula la distancia geodésica en metros entre dos puntos (lat, lng)

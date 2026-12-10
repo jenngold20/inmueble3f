@@ -70,6 +70,7 @@ export const MotivoFalloIngestaEnum = z.enum([
   'ZOD_INVALIDO',
   'TIPO_NO_APTO',
   'SIN_COORDENADAS',
+  'FUERA_DE_PARTIDO',
   'INMUEBLE_NO_RESOLUBLE',
   'CONFLICTO_UNICIDAD',
   'ERROR_BD',

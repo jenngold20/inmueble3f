@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TIPO_LABEL } from '../constants/inmuebles';
 import type { Foto, TipoInmueble } from '../schemas/inmueble.schema';
 import { ImageWithFallback } from './ImageWithFallback';
@@ -24,8 +24,23 @@ export const GaleriaFotos: React.FC<GaleriaFotosProps> = ({ fotos, tipo, descrip
   const [fotosRotas, setFotosRotas] = useState<Set<string>>(new Set());
 
   const marcarFotoRota = (fotoId: string) => {
-    setFotosRotas((prev) => new Set([...prev, fotoId]));
+    setFotosRotas((prev) => {
+      if (prev.has(fotoId)) return prev;
+      const next = new Set(prev);
+      next.add(fotoId);
+      return next;
+    });
   };
+
+  useEffect(() => {
+    const fotoActual = fotos[Math.min(indice, Math.max(fotos.length - 1, 0))];
+    if (fotoActual && fotosRotas.has(fotoActual.id)) {
+      const siguienteSana = fotos.findIndex((f) => !fotosRotas.has(f.id));
+      if (siguienteSana !== -1) {
+        setIndice(siguienteSana);
+      }
+    }
+  }, [fotos, fotosRotas, indice]);
 
   if (fotos.length === 0) {
     return (

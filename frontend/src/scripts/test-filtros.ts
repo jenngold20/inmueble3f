@@ -11,7 +11,8 @@ import {
 import { InmueblesSchema, type Inmueble } from '../schemas/inmueble.schema.js';
 import { filtrarInmuebles } from '../hooks/useInmueblesFiltrados.js';
 import { escribirEstadoURL, leerEstadoURL } from '../utils/filtros-url.js';
-import { obtenerSuperficieDestacada } from '../utils/inmueble.js';
+import { obtenerSuperficieDestacada, resolverUrlImagen } from '../utils/inmueble.js';
+import { TestRunner } from './test-helpers.js';
 import {
   LOCALIDADES_3F,
   NOMBRES_LOCALIDADES_3F,
@@ -29,21 +30,9 @@ console.log('   SUITE DE PRUEBAS: FILTROS MULTICRITERIO (CARD-MAP-10)');
 console.log('   Plataforma Inmobiliaria Tres de Febrero');
 console.log('========================================================\n');
 
-let totalTests = 0;
-let testsPasados = 0;
-
-function assert(condicion: boolean, nombre: string, detalle?: string) {
-  totalTests++;
-  if (condicion) {
-    testsPasados++;
-    console.log(`  ✅ [PASS] ${nombre}`);
-    if (detalle) console.log(`     └─ ${detalle}`);
-  } else {
-    console.error(`  ❌ [FAIL] ${nombre}`);
-    if (detalle) console.error(`     └─ DETALLE: ${detalle}`);
-    process.exitCode = 1;
-  }
-}
+const runner = new TestRunner('PRUEBAS DE FILTROS');
+const assert = (condicion: boolean, nombre: string, detalle?: string): boolean =>
+  runner.assert(condicion, nombre, detalle);
 
 // Cargar y validar mock oficial
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -392,10 +381,27 @@ assert(
   `Alias: "11 de Septiembre" -> "${aliasGeoJson?.nombre}"`
 );
 
-console.log('\n========================================================');
-console.log(`🎉 RESUMEN DE PRUEBAS DE FILTROS: ${testsPasados}/${totalTests} EXITOSAS`);
-console.log('========================================================\n');
+console.log('\n--- TEST 26: Catálogo libre de partidos externos y proxy de imágenes (CARD-ING-05) ---');
+const todosEn3F = inmuebles.every(
+  (i) =>
+    NOMBRES_LOCALIDADES_3F.includes(i.localidad) &&
+    !i.direccion.toLowerCase().includes('ramos mej')
+);
+const todosConFotosCdn = inmuebles.every((i) =>
+  i.avisos.some((a) =>
+    a.fotos.some((f) => f.url.startsWith('https://www.argenprop.com/static-content/'))
+  )
+);
+const urlProxyArgenprop = resolverUrlImagen(
+  'https://www.argenprop.com/static-content/76543602/923ac3d5-7456-4bfd-a9ee-df42f83604bf_u_small.jpg'
+);
+const urlMockLocal = resolverUrlImagen('/mock/inmuebles/180dd9f0-5882-4701-88d3-8cfd9dba7371-1.svg');
+assert(
+  todosEn3F &&
+    todosConFotosCdn &&
+    urlProxyArgenprop.startsWith('/api/inmuebles/imagen?url=') &&
+    urlMockLocal === '/mock/inmuebles/180dd9f0-5882-4701-88d3-8cfd9dba7371-1.svg',
+  'Caso 26: Catálogo 100% en 15 localidades de 3F, fotos reales de CDN y resolverUrlImagen sin tocar /mock'
+);
 
-if (testsPasados !== totalTests) {
-  process.exit(1);
-}
+runner.imprimirResumen();

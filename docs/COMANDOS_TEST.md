@@ -8,13 +8,14 @@ Este documento centraliza todos los comandos de test, verificación y benchmarki
 
 | Módulo | Comando | Qué valida | Requiere DB | Duración estimada |
 | :--- | :--- | :--- | :---: | :---: |
-| **`frontend/`** | `npm test` *(o `npm run test:filtros`)* | 14 casos de filtrado multicriterio, rangos, tildes y zonificación | ❌ No | ~1 s |
+| **`frontend/`** | `npm test` *(o `npm run test:filtros` / `npm run test:capas`)* | 26 casos de filtros/URL/localidades/proxy + 19 validaciones GeoJSON | ❌ No | ~1 s |
 | **`frontend/`** | `npm run build` | Compilación estricta TypeScript (`tsc -b`) y bundle Vite | ❌ No | ~3 s |
-| **`backend/`** | `npm test` *(o `npm run test:fast`)* | Suite completa sin DB: GeoJSON, Turf.js, dedup y semáforos | ❌ No | ~3 s |
+| **`backend/`** | `npm test` *(o `npm run test:fast`)* | Suite completa sin DB: GeoJSON, Turf.js, dedup, semáforos y CARD-ING-05 | ❌ No | ~3 s |
 | **`backend/`** | `npm run geo:verify` | Integridad topológica de capas GeoJSON de 3F | ❌ No | < 1 s |
 | **`backend/`** | `npm run geo:service-test` | Clasificación de zonas (C1, RMI, RC) y geocodificación | ❌ No | ~1 s |
 | **`backend/`** | `npm run dedup:test` | Deduplicación geodésica (<=80m), superficie y BBox | ❌ No | < 1 s |
 | **`backend/`** | `npm run scrapers:test` | Reglas semafóricas (VERDE, AMARILLO, ROJO) y contrato Zod | ❌ No | < 1 s |
+| **`backend/`** | `npm run ing05:test` | Filtro territorial 3F, allowlist SSRF, caché LRU y proxy `/api/inmuebles/imagen` | ❌ No | < 1 s |
 | **`backend/`** | `npm run perf:dedup` | Benchmark de deduplicación con 500 inmuebles ($O(N \log N)$) | ❌ No | ~1 s |
 | **`backend/`** | `npm run ingesta:test` | Pipeline completo de ingesta y persistencia Sequelize | ⚠️ **Sí** | ~2 s |
 | **`backend/`** | `npm run db:sync` | Sincronización y validación de tablas Sequelize en Postgres | ⚠️ **Sí** | ~1 s |
@@ -29,15 +30,16 @@ Este documento centraliza todos los comandos de test, verificación y benchmarki
 
 Ubicación: `cd frontend`
 
-### `npm test` / `npm run test:filtros`
-Ejecuta la suite automatizada de filtros multicriterio sobre el padrón oficial de 25 inmuebles:
+### `npm test` (`npm run test:filtros` y `npm run test:capas`)
+Ejecuta la suite automatizada de filtros multicriterio (`26` casos) y la validación de capas GeoJSON (`19` aserciones):
 * Unión de tipologías (`local`, `galpon`, `oficina`, `terreno`).
 * Filtros por operación (`alquiler`, `venta`) y moneda (`USD`, `ARS`).
 * Rangos de superficie y precio en aviso.
 * Normalización insensible a mayúsculas y acentos (`"caseros"` vs `"Caseros"`).
 * Agrupación normativa por código de zona (`RMI1`, `RMI2`, `RMI3`).
-* Intersección lógica simultánea de 5 criterios.
+* Intersección lógica simultánea de 5 criterios y sincronización con `searchParams`.
 * Manejo de rangos numéricos inválidos (`min > max`) y formateo argentino (`1.500`, `120,5`).
+* Validación del padrón oficial de 15 localidades, proxy de imágenes (`resolverUrlImagen`) e integridad topológica de `/data/geojson/` (`test:capas`).
 
 ### `npm run build`
 Verifica que no existan errores de tipos TypeScript (`"strict": true`, sin `any`) y genera el paquete optimizado de producción.
@@ -58,6 +60,7 @@ O de manera individual:
 * **`npm run geo:service-test`**: Prueba unitaria de `GeoService` (cruce espacial con `@turf/boolean-point-in-polygon`, categorización de usos y caché de geocodificación Georef).
 * **`npm run dedup:test`**: Prueba unitaria de `DeduplicacionService` (cálculo geodésico Haversine, tolerancia del 5% en m², umbral de 80 metros y pre-filtro SQL Bounding Box).
 * **`npm run scrapers:test`**: Verifica el cálculo de estado de salud semafórico de scrapers y el cumplimiento del esquema Zod de respuesta.
+* **`npm run ing05:test`**: Valida el filtro territorial estricto de las 15 localidades de Tres de Febrero (sin falsos positivos en calles como `Av. San Martín` ni desvíos a Caseros), la allowlist anti-SSRF, la caché LRU en memoria y el endpoint `GET /api/inmuebles/imagen`.
 * **`npm run perf:dedup`**: Simula una carga de 500 avisos para medir tiempos de deduplicación y asegurar que el pre-filtro BBox mantenga el orden $O(N \log N)$.
 
 ### Pruebas con Base de Datos (Requiere Docker)
