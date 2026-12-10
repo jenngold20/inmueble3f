@@ -20,18 +20,26 @@ export const BOUNDS_TRES_DE_FEBRERO: L.LatLngBoundsLiteral = [
   [-34.53, -58.49],
 ];
 
-export const TILE_LAYER_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-export const TILE_LAYER_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-
-/**
- * Trazos de las capas de límites (no son colores de zona, ver IDENTIDAD_VISUAL §1).
- * - Límite del partido: azul oscuro de marca (municipal-800, #00365B).
- * - Localidades: pizarra oscuro (slate-700, #334155) en trazo discontinuo sin relleno
- *   permanente para diferenciarse claramente de los polígonos rellenos de zonificación.
- */
-export const COLOR_LIMITE_PARTIDO = '#00365B';
-export const COLOR_LOCALIDADES = '#334155';
+/* Mapas base, capas WMS y créditos: ver constants/mapa-base.ts */
+export {
+  CAPAS_WMS,
+  CAPAS_WMS_INICIALES,
+  CREDITOS_MAPA,
+  MAPA_BASE_INICIAL,
+  MAPAS_BASE,
+  OPACIDAD_WMS_MAX,
+  OPACIDAD_WMS_MIN,
+  TILE_LAYER_ATTRIBUTION,
+  TILE_LAYER_URL,
+  type CapaWmsId,
+  type CreditoMapa,
+  type DefinicionCapaWms,
+  type EstadoCapaWms,
+  type MapaBase,
+  type MapaBaseId,
+  type ParametrosCapaWms,
+} from './mapa-base';
+export { COLOR_LIMITE_PARTIDO, COLOR_LOCALIDADES } from './mapa-base';
 
 /**
  * Generador de pin SVG/CSS personalizado para Leaflet.
