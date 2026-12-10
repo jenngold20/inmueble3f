@@ -5,6 +5,7 @@ import type { Inmueble } from '../schemas/inmueble.schema';
 import { formatearM2, formatearPrecio } from '../utils/format';
 import { obtenerAvisoPrincipal } from '../utils/inmueble';
 import { ContactoAviso } from './ContactoAviso';
+import { DatosCatastralesBox } from './DatosCatastralesBox';
 import { GaleriaFotos } from './GaleriaFotos';
 import { ZonaBadge } from './ZonaBadge';
 
@@ -168,7 +169,7 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
             <p className="text-2xl font-bold text-slate-900">{formatearPrecio(aviso.precio, aviso.moneda)}</p>
           </section>
 
-          <section aria-labelledby="ficha-superficie" className="space-y-2">
+          <section aria-labelledby="ficha-superficie" className="space-y-2 border-t border-slate-200 pt-5">
             <h3 id="ficha-superficie" className="text-xs font-semibold uppercase tracking-wider text-slate-600">
               Superficie
             </h3>
@@ -192,7 +193,7 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
             )}
           </section>
 
-          <section aria-labelledby="ficha-zona" className="space-y-2">
+          <section aria-labelledby="ficha-zona" className="space-y-2 border-t border-slate-200 pt-5">
             <h3 id="ficha-zona" className="text-xs font-semibold uppercase tracking-wider text-slate-600">
               Zonificación municipal
             </h3>
@@ -200,11 +201,20 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
             <p className="text-sm text-slate-700">
               {inmueble.zonaCodigo
                 ? ZONA_INFO[inmueble.zonaCodigo].descripcion
-                : 'Sin zona asignada en el cruce espacial.'}
+                : 'Sin zona asignada para esta ubicación.'}
             </p>
           </section>
 
-          <section aria-labelledby="ficha-avisos" className="space-y-2">
+          <section aria-labelledby="ficha-catastro" className="border-t border-slate-200 pt-5">
+            <DatosCatastralesBox
+              lat={inmueble.lat}
+              lng={inmueble.lng}
+              zonaInmueble={inmueble.zonaCodigo}
+              headingId="ficha-catastro"
+            />
+          </section>
+
+          <section aria-labelledby="ficha-avisos" className="space-y-2 border-t border-slate-200 pt-5">
             <h3 id="ficha-avisos" className="text-xs font-semibold uppercase tracking-wider text-slate-600">
               {sinAvisosActivos ? 'Avisos' : `Avisos activos (${avisosActivos.length})`}
             </h3>

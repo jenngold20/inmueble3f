@@ -6,6 +6,18 @@ import { z } from 'zod';
 dotenv.config();
 dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 
+const envOptionalBoolean = z
+  .union([z.boolean(), z.string()])
+  .optional()
+  .transform((val): boolean | undefined => {
+    if (val === undefined || val === '') return undefined;
+    if (typeof val === 'boolean') return val;
+    const normalized = val.trim().toLowerCase();
+    if (['true', '1', 'yes', 'si'].includes(normalized)) return true;
+    if (['false', '0', 'no'].includes(normalized)) return false;
+    return undefined;
+  });
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().default(3001),
@@ -22,10 +34,23 @@ const envSchema = z.object({
   SCRAPER_TIMEOUT_COLGADO_HORAS: z.coerce.number().positive().default(2),
   SCRAPER_SLA_FRESCO_HORAS: z.coerce.number().positive().default(24),
   SCRAPER_SLA_CRITICO_HORAS: z.coerce.number().positive().default(48),
+  GEOPORTAL_WFS_URL: z
+    .string()
+    .url('GEOPORTAL_WFS_URL debe ser una URL válida')
+    .default('https://geoportal.tresdefebrero.gob.ar/geoserver/ows'),
+  GEOPORTAL_WMS_URL: z
+    .string()
+    .url('GEOPORTAL_WMS_URL debe ser una URL válida')
+    .default('https://geoportal.tresdefebrero.gob.ar/geoserver/ows'),
+  GEOPORTAL_LAYER_PARCELARIO: z.string().min(1).default('geonode:Parcelario'),
+  GEOPORTAL_TIMEOUT_MS: z.coerce.number().int().positive().max(15000).default(3500),
+  GEOPORTAL_ENRIQUECIMIENTO_INGESTA: envOptionalBoolean,
 }).transform((data) => ({
   ...data,
   TELEGRAM_BOT_TOKEN: data.TELEGRAM_BOT_TOKEN || data.BOT_TOKEN,
   TELEGRAM_CHAT_ID: data.TELEGRAM_CHAT_ID || data.CHAT_ID,
+  GEOPORTAL_ENRIQUECIMIENTO_INGESTA:
+    data.GEOPORTAL_ENRIQUECIMIENTO_INGESTA ?? data.NODE_ENV !== 'test',
 }));
 
 const parseEnv = () => {

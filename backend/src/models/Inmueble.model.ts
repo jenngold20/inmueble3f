@@ -25,6 +25,15 @@ export class InmuebleModel extends Model<
   declare tipo: TipoInmueble;
   declare zonaCodigo: ZonaCodigo | null;
   declare macrozona: Macrozona | null;
+  declare partidaArba: CreationOptional<string | null>;
+  declare nomenclaturaCatastral: CreationOptional<string | null>;
+  declare subzona: CreationOptional<string | null>;
+  declare usosSuelo: CreationOptional<string | null>;
+  declare corredorC2: CreationOptional<boolean | null>;
+  declare fos: CreationOptional<number | null>;
+  declare fot: CreationOptional<number | null>;
+  declare alturaMax: CreationOptional<number | null>;
+  declare superficieParcelaM2: CreationOptional<number | null>;
 
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
@@ -98,6 +107,42 @@ InmuebleModel.init(
       ),
       allowNull: true,
     },
+    partidaArba: {
+      type: DataTypes.STRING(32),
+      allowNull: true,
+    },
+    nomenclaturaCatastral: {
+      type: DataTypes.STRING(64),
+      allowNull: true,
+    },
+    subzona: {
+      type: DataTypes.STRING(120),
+      allowNull: true,
+    },
+    usosSuelo: {
+      type: DataTypes.STRING(60),
+      allowNull: true,
+    },
+    corredorC2: {
+      type: DataTypes.BOOLEAN,
+      allowNull: true,
+    },
+    fos: {
+      type: DataTypes.DOUBLE,
+      allowNull: true,
+    },
+    fot: {
+      type: DataTypes.DOUBLE,
+      allowNull: true,
+    },
+    alturaMax: {
+      type: DataTypes.DOUBLE,
+      allowNull: true,
+    },
+    superficieParcelaM2: {
+      type: DataTypes.DOUBLE,
+      allowNull: true,
+    },
     createdAt: {
       type: DataTypes.DATE,
       allowNull: false,
@@ -128,6 +173,10 @@ InmuebleModel.init(
       {
         fields: ['zonaCodigo'],
         name: 'idx_inmuebles_zona_codigo',
+      },
+      {
+        fields: ['partidaArba'],
+        name: 'idx_inmuebles_partida_arba',
       },
     ],
   }

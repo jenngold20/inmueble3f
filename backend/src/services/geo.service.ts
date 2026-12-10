@@ -5,6 +5,7 @@ import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 import turfDistance from '@turf/distance';
 import { point } from '@turf/helpers';
 import type { ZonaCodigo, Macrozona } from '../types/dominio.types.js';
+import { CacheLRU } from '../utils/cache-lru.js';
 import { resolverDirectorio } from '../utils/paths.js';
 
 /* ==========================================================================
@@ -92,8 +93,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 let capasEnMemoria: CapasGeoJSONCargadas | null = null;
-const cacheGeoref = new Map<string, ResultadoGeocodificacion | null>();
 const MAX_CACHE_SIZE = 1000;
+const CACHE_GEOREF_TTL_MS = 24 * 60 * 60 * 1000;
+const cacheGeoref = new CacheLRU<ResultadoGeocodificacion | null>(
+  MAX_CACHE_SIZE,
+  CACHE_GEOREF_TTL_MS
+);
 
 /**
  * Localiza de forma robusta la carpeta de GeoJSON tanto en desarrollo como en ejecución compilada.
@@ -272,13 +277,9 @@ export async function geocodificarDireccion(
   }
 
   const cacheKey = `${direccionLimpia.toLowerCase()}__${(localidad || '').trim().toLowerCase()}`;
-  if (cacheGeoref.has(cacheKey)) {
-    return cacheGeoref.get(cacheKey) ?? null;
-  }
-
-  // Limpiar caché si supera el tamaño máximo
-  if (cacheGeoref.size >= MAX_CACHE_SIZE) {
-    cacheGeoref.clear();
+  const enCache = cacheGeoref.get(cacheKey);
+  if (enCache !== undefined) {
+    return enCache;
   }
 
   try {
