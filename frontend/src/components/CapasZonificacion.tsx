@@ -1,13 +1,13 @@
 import React, { useCallback, useMemo, useRef } from 'react';
 import { GeoJSON, Popup, Tooltip } from 'react-leaflet';
 import type { GeoJSON as LeafletGeoJSON, Path as LeafletPath } from 'leaflet';
-import type { GrupoCapaId } from '../constants/capas';
+import type { VisibilidadCapas } from '../constants/capas';
 import type { FeatureZona, PropiedadesZona } from '../schemas/geojson.schema';
 import { PopupZona } from './PopupZona';
 
 interface CapasZonificacionProps {
   zonas: FeatureZona[];
-  visibles: Record<GrupoCapaId, boolean>;
+  visibles: VisibilidadCapas;
 }
 
 const ATRIBUTOS_ACCESIBILIDAD = ['tabindex', 'role', 'aria-label', 'aria-haspopup'] as const;
@@ -33,7 +33,11 @@ export const CapasZonificacion: React.FC<CapasZonificacionProps> = React.memo(
     const zonasVisibles = useMemo(
       () =>
         zonas
-          .filter((zona) => visibles[zona.properties.categoria])
+          .filter(
+            (zona) =>
+              visibles.grupos[zona.properties.categoria] &&
+              visibles.codigos[zona.properties.codigo]
+          )
           .sort(
             (a, b) =>
               ORDEN_PINTADO_CATEGORIA[a.properties.categoria] -

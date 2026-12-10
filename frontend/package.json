@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:filtros": "npx tsx src/scripts/test-filtros.ts",
     "test:capas": "npx tsx src/scripts/test-capas-geojson.ts",
-    "test": "npm run test:filtros && npm run test:capas"
+    "test:capas-desglose": "npx tsx src/scripts/test-capas-desglose.ts",
+    "test": "npm run test:filtros && npm run test:capas && npm run test:capas-desglose"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

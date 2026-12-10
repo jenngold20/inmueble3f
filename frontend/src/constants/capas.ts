@@ -1,6 +1,7 @@
 import type { PathOptions } from 'leaflet';
 import type { CategoriaZona } from '../schemas/geojson.schema';
-import { COLOR_LIMITE_PARTIDO, COLOR_LOCALIDADES } from './mapa';
+import type { ZonaCodigo } from '../schemas/inmueble.schema';
+import { COLOR_LIMITE_PARTIDO, COLOR_LOCALIDADES } from './mapa-base';
 
 /* ==========================================================================
    GRUPOS DE CAPAS DEL MAPA (CARD-GEO-08)
@@ -80,6 +81,73 @@ export const VISIBILIDAD_INICIAL: Record<GrupoCapaId, boolean> = {
   // Ruido para el caso de uso de radicación productiva: se activa a demanda.
   residencial: false,
 };
+
+/* ==========================================================================
+   DESGLOSE INDIVIDUAL POR CÓDIGO DE ZONA (CARD-GEO-10)
+   Una zona se muestra solo si su grupo y su código están encendidos (AND).
+   El desglose se limita a los códigos con geometría en /data/geojson:
+   RC3 existe en el enum pero todavía no tiene polígono, por eso no se ofrece.
+   ========================================================================== */
+
+export interface DesgloseZona {
+  categoria: CategoriaZona;
+  codigos: readonly ZonaCodigo[];
+}
+
+export interface VisibilidadCapas {
+  grupos: Record<GrupoCapaId, boolean>;
+  codigos: Record<ZonaCodigo, boolean>;
+}
+
+const CODIGOS_POR_CATEGORIA: Record<CategoriaZona, readonly ZonaCodigo[]> = {
+  industrial: ['RMI1', 'RMI2', 'RMI3'],
+  comercial: ['C1', 'C2', 'C3'],
+  logistica_pesada: ['RC1', 'RC2'],
+  residencial: ['R1a', 'R1b', 'R2a', 'R2b'],
+};
+
+/** Orden alineado al de GRUPOS_CAPA (industrial → comercial → RC → residencial). */
+export const DESGLOSE_ZONAS: readonly DesgloseZona[] = (
+  ['industrial', 'comercial', 'logistica_pesada', 'residencial'] as const
+).map((categoria) => ({
+  categoria,
+  codigos: CODIGOS_POR_CATEGORIA[categoria],
+}));
+
+/** Espejo de VISIBILIDAD_INICIAL: los códigos de grupos apagados arrancan apagados. */
+export const VISIBILIDAD_CODIGO_INICIAL: Record<ZonaCodigo, boolean> = {
+  C1: true,
+  C2: true,
+  C3: true,
+  R1a: false,
+  R1b: false,
+  R2a: false,
+  R2b: false,
+  RMI1: true,
+  RMI2: true,
+  RMI3: true,
+  RC1: true,
+  RC2: true,
+  // Sin geometría en /data/geojson: el toggle no se ofrece (ver DesgloseZona).
+  RC3: false,
+};
+
+const CATEGORIAS_ZONA: readonly GrupoCapaId[] = [
+  'comercial',
+  'industrial',
+  'residencial',
+  'logistica_pesada',
+];
+
+/** Distingue los grupos de zonificación de los de referencia territorial. */
+export function esCategoriaZona(id: GrupoCapaId): id is CategoriaZona {
+  return CATEGORIAS_ZONA.includes(id);
+}
+
+/** Códigos con geometría que pertenecen a una categoría de zonificación. */
+export function codigosDeGrupo(categoria: CategoriaZona): readonly ZonaCodigo[] {
+  return CODIGOS_POR_CATEGORIA[categoria];
+}
 
 export const CATEGORIA_LABEL: Record<CategoriaZona, string> = {
   comercial: 'Comercial',

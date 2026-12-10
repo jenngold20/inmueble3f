@@ -2,18 +2,33 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { MapContainer, Pane, TileLayer, useMap } from 'react-leaflet';
 import {
   BOUNDS_TRES_DE_FEBRERO,
+  CAPAS_WMS_INICIALES,
   INITIAL_ZOOM,
+  MAPA_BASE_INICIAL,
+  MAPAS_BASE,
   MAX_ZOOM,
   MIN_ZOOM,
-  TILE_LAYER_ATTRIBUTION,
-  TILE_LAYER_URL,
+  OPACIDAD_WMS_MAX,
+  OPACIDAD_WMS_MIN,
   TRES_DE_FEBRERO_CENTER,
+  type CapaWmsId,
+  type EstadoCapaWms,
+  type MapaBaseId,
 } from '../constants/mapa';
-import { VISIBILIDAD_INICIAL, type GrupoCapaId } from '../constants/capas';
-import type { Inmueble } from '../schemas/inmueble.schema';
+import {
+  VISIBILIDAD_CODIGO_INICIAL,
+  VISIBILIDAD_INICIAL,
+  codigosDeGrupo,
+  esCategoriaZona,
+  type GrupoCapaId,
+  type VisibilidadCapas,
+} from '../constants/capas';
+import type { Inmueble, ZonaCodigo } from '../schemas/inmueble.schema';
 import { obtenerCapas } from '../services/geojson.service';
+import { BarraControlesMapa } from './BarraControlesMapa';
 import { CapaLimite } from './CapaLimite';
 import { CapaLocalidades } from './CapaLocalidades';
+import { CapasWmsOficiales } from './CapasWmsOficiales';
 import { CapasZonificacion } from './CapasZonificacion';
 import { ControlCapas } from './ControlCapas';
 import { PinInmueble } from './PinInmueble';
@@ -53,21 +68,75 @@ const ControlarVistaSeleccionado: React.FC<ControlarVistaSeleccionadoProps> = ({
 };
 
 /**
- * Orquesta el mapa: capas base, capas GeoJSON de referencia y pines.
- * Las capas se validan y memorizan una sola vez en geojson.service.
- * Panes: límite (410) < localidades (415) < zonificación (420) < etiquetas localidades (430) < pines (600).
+ * Orquesta el mapa: capas base, capas WMS oficiales, capas GeoJSON de
+ * referencia y pines. Las capas se validan y memorizan una sola vez en
+ * geojson.service. Una zona se muestra solo si su grupo y su código están
+ * encendidos (CARD-GEO-10).
+ * Panes: límite (410) < localidades (415) < zonificación (420) < etiquetas (430) < pines (600).
  */
 export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onSeleccionar }) => {
   const capas = useMemo(() => obtenerCapas(), []);
-  const [visibles, setVisibles] = useState<Record<GrupoCapaId, boolean>>(VISIBILIDAD_INICIAL);
+  const [visibles, setVisibles] = useState<VisibilidadCapas>(() => ({
+    grupos: VISIBILIDAD_INICIAL,
+    codigos: VISIBILIDAD_CODIGO_INICIAL,
+  }));
+  const [capasWms, setCapasWms] =
+    useState<Record<CapaWmsId, EstadoCapaWms>>(CAPAS_WMS_INICIALES);
+  const [mapaBaseId, setMapaBaseId] = useState<MapaBaseId>(MAPA_BASE_INICIAL);
+
+  const mapaBase = MAPAS_BASE.find((base) => base.id === mapaBaseId) ?? MAPAS_BASE[0];
 
   const seleccionado = useMemo(
     () => inmuebles.find((item) => item.id === seleccionadoId) ?? null,
     [inmuebles, seleccionadoId]
   );
 
-  const alternarCapa = useCallback((id: GrupoCapaId) => {
-    setVisibles((previas) => ({ ...previas, [id]: !previas[id] }));
+  /**
+   * El toggle grupal arrastra a sus códigos: al encender el grupo se encienden
+   * todos sus códigos y al apagarlo se apagan todos.
+   */
+  const alternarGrupo = useCallback((id: GrupoCapaId) => {
+    setVisibles((previas) => {
+      const activo = !previas.grupos[id];
+      const grupos = { ...previas.grupos, [id]: activo };
+
+      if (!esCategoriaZona(id)) {
+        return { ...previas, grupos };
+      }
+
+      const codigos = { ...previas.codigos };
+      for (const codigo of codigosDeGrupo(id)) {
+        codigos[codigo] = activo;
+      }
+
+      return { grupos, codigos };
+    });
+  }, []);
+
+  const alternarCodigo = useCallback((codigo: ZonaCodigo) => {
+    setVisibles((previas) => ({
+      ...previas,
+      codigos: { ...previas.codigos, [codigo]: !previas.codigos[codigo] },
+    }));
+  }, []);
+
+  const alternarCapaWms = useCallback((id: CapaWmsId) => {
+    setCapasWms((previas) => ({
+      ...previas,
+      [id]: { ...previas[id], activa: !previas[id].activa },
+    }));
+  }, []);
+
+  const cambiarOpacidadWms = useCallback((id: CapaWmsId, opacidad: number) => {
+    const acotada = Math.min(OPACIDAD_WMS_MAX, Math.max(OPACIDAD_WMS_MIN, Math.round(opacidad)));
+    setCapasWms((previas) => ({
+      ...previas,
+      [id]: { ...previas[id], opacidad: acotada },
+    }));
+  }, []);
+
+  const cambiarMapaBase = useCallback((id: MapaBaseId) => {
+    setMapaBaseId(id);
   }, []);
 
   return (
@@ -80,21 +149,27 @@ export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onS
         maxBounds={BOUNDS_TRES_DE_FEBRERO}
         maxBoundsViscosity={1.0}
         scrollWheelZoom={true}
+        zoomSnap={0.25}
+        zoomDelta={0.5}
+        wheelPxPerZoomLevel={120}
+        attributionControl={false}
         className="w-full h-full"
       >
         <TileLayer
-          attribution={TILE_LAYER_ATTRIBUTION}
-          url={TILE_LAYER_URL}
+          key={mapaBase.id}
+          url={mapaBase.url}
+          attribution={mapaBase.attribution}
         />
+        <CapasWmsOficiales estados={capasWms} />
         <ControlarVistaSeleccionado inmueble={seleccionado} />
 
         {capas.ok && (
           <>
             <Pane name="limite" style={{ zIndex: 410 }}>
-              {visibles.limite && <CapaLimite limite={capas.limite} />}
+              {visibles.grupos.limite && <CapaLimite limite={capas.limite} />}
             </Pane>
             <Pane name="localidades" style={{ zIndex: 415 }}>
-              {visibles.localidades && <CapaLocalidades localidades={capas.localidades} />}
+              {visibles.grupos.localidades && <CapaLocalidades localidades={capas.localidades} />}
             </Pane>
             <Pane name="zonificacion" style={{ zIndex: 420 }}>
               <CapasZonificacion zonas={capas.zonas} visibles={visibles} />
@@ -111,13 +186,21 @@ export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onS
             onSeleccionar={onSeleccionar}
           />
         ))}
+
+        <BarraControlesMapa />
       </MapContainer>
 
       <ControlCapas
         visibles={visibles}
-        onToggle={alternarCapa}
+        onToggleGrupo={alternarGrupo}
+        onToggleCodigo={alternarCodigo}
         disponible={capas.ok}
         zonas={capas.ok ? capas.zonas : []}
+        mapaBaseId={mapaBaseId}
+        onCambiarMapaBase={cambiarMapaBase}
+        capasWms={capasWms}
+        onToggleCapaWms={alternarCapaWms}
+        onCambiarOpacidadWms={cambiarOpacidadWms}
       />
 
       {/* Floating Info Overlay */}

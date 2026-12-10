@@ -50,7 +50,7 @@ export const ZONA_INFO: Record<ZonaCodigo, ZonaInfo> = {
   RMI1: {
     etiqueta: 'Residencial Mixto Industrial de Baja Densidad',
     descripcion: 'Zona con talleres livianos, depósitos pequeños y vivienda unifamiliar en Caseros Norte y Santos Lugares',
-    color: '#5E35B1',
+    color: '#9575CD',
   },
   RMI2: {
     etiqueta: 'Residencial Mixto Industrial de Media Densidad',
@@ -60,7 +60,7 @@ export const ZONA_INFO: Record<ZonaCodigo, ZonaInfo> = {
   RMI3: {
     etiqueta: 'Residencial Mixto Industrial de Alta Densidad',
     descripcion: 'Zona industrial intensiva en Loma Hermosa, Churruca y El Libertador apta para fábricas y logística pesada',
-    color: '#9575CD',
+    color: '#5E35B1',
   },
   RC1: {
     etiqueta: 'Sector RC 1 - Camino del Buen Ayre',
