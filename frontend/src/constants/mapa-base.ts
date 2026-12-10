@@ -53,22 +53,6 @@ export const MAPA_BASE_INICIAL: MapaBaseId = 'claro';
 export const COLOR_LIMITE_PARTIDO = '#00365B';
 export const COLOR_LOCALIDADES = '#334155';
 
-/** Créditos visibles en el panel de capas (la atribución de Leaflet está desactivada). */
-export interface CreditoMapa {
-  texto: string;
-  url: string;
-}
-
-export const CREDITOS_MAPA: readonly CreditoMapa[] = [
-  { texto: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright' },
-  { texto: 'Instituto Geográfico Nacional (Argenmap)', url: 'https://www.ign.gob.ar/' },
-  { texto: 'Esri World Imagery', url: 'https://www.esri.com/' },
-  {
-    texto: 'Geoportal — Municipalidad de Tres de Febrero',
-    url: 'https://geoportal.tresdefebrero.gob.ar/',
-  },
-];
-
 /* ==========================================================================
    CAPAS WMS OFICIALES CURADAS (INTEGRACION_GEOPORTAL.md §3)
    Solo Parcelario y Red de Tránsito Pesado: cloacas/agua están desactualizadas.

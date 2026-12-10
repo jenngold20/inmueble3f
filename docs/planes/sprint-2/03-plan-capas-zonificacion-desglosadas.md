@@ -60,7 +60,7 @@ lugar de mostrar un toggle que no produce ningún efecto visible.
 
 ### D3 — `mapa-base.ts` sin Leaflet para poder testear offline
 `leaflet` importa `window` al cargarse, por lo que no se puede requerir desde `tsx` en Node.
-Las constantes de mapas base, WMS y créditos viven en `constants/mapa-base.ts`, que sólo
+Las constantes de mapas base y WMS viven en `constants/mapa-base.ts`, que sólo
 depende de `config/env.ts`. `constants/mapa.ts` las re-exporta para que la app siga
 importando desde un único lugar y la suite offline importe el módulo seguro.
 
@@ -89,10 +89,11 @@ Paleta existente reutilizada, de lavanda a azul-violeta oscuro:
 Se corrige en el GeoJSON **y** en `ZONA_INFO` para que la leyenda y el polígono coincidan
 (la suite valida que las luminancias sean estrictamente decrecientes).
 
-### D7 — Zoom fraccional y créditos fuera del control de Leaflet
+### D7 — Zoom fraccional y sin control de atribución de Leaflet
 `zoomSnap={0.25}`, `zoomDelta={0.5}` y `wheelPxPerZoomLevel={120}` dan el zoom suave de la
-referencia. Con `attributionControl={false}` los créditos pasan a un bloque discreto del panel
-de capas (`CREDITOS_MAPA`), evitando el solapamiento del control nativo con la barra inferior.
+referencia. Con `attributionControl={false}` se libera la esquina inferior derecha para la
+barra de controles; la atribución se mantiene declarada en cada `TileLayer`/`WMSTileLayer`,
+pero no se muestra en pantalla.
 
 ### D8 — Barra de controles sin propagar eventos al mapa
 `BarraControlesMapa` agrupa zoom, ubicación (`map.locate`) y pantalla completa. Usa
@@ -105,7 +106,7 @@ lleguen al mapa, y anuncia el resultado del geolocalizado por `role="status"` (s
 
 **Nuevos**
 - `frontend/src/config/env.ts` — esquema Zod de `VITE_*` y objeto `ENV`.
-- `frontend/src/constants/mapa-base.ts` — mapas base, capas WMS, créditos, colores de límites.
+- `frontend/src/constants/mapa-base.ts` — mapas base, capas WMS y colores de límites.
 - `frontend/src/components/SelectorMapaBase.tsx` — `radiogroup` nativo de mapa base.
 - `frontend/src/components/CapasWmsOficiales.tsx` — render de `WMSTileLayer` activos.
 - `frontend/src/components/BarraControlesMapa.tsx` — zoom, ubicación y pantalla completa.
@@ -118,7 +119,7 @@ lleguen al mapa, y anuncia el resultado del geolocalizado por `role="status"` (s
 - `frontend/src/constants/zonas.ts` — colores RMI alineados al GeoJSON.
 - `frontend/src/components/CapasZonificacion.tsx` — predicado grupo AND código.
 - `frontend/src/components/MapView.tsx` — estado de dos niveles, WMS, mapa base, barra, zoom.
-- `frontend/src/components/ControlCapas.tsx` — panel integrado (desglose, base, WMS, créditos).
+- `frontend/src/components/ControlCapas.tsx` — panel integrado (desglose, base y WMS).
 - `frontend/package.json` — script `test:capas-desglose` encadenado en `test`.
 - `data/geojson/zonificacion-2020.geojson` — `properties.color` de RMI1/2/3.
 - `.env.example` — variables `VITE_*` equivalentes a las del backend.
@@ -134,7 +135,7 @@ lleguen al mapa, y anuncia el resultado del geolocalizado por `role="status"` (s
 - [x] Las dos capas WMS curadas se activan, y su slider regula la opacidad 0–100 %.
 - [x] Selector de mapa base con Claro (OSM), Argenmap (IGN) y Satelital.
 - [x] Zoom fraccional y barra inferior derecha con zoom, ubicación y pantalla completa.
-- [x] Créditos visibles en el panel; `attributionControl` desactivado.
+- [x] `attributionControl` desactivado, sin solapa de créditos en el panel.
 - [x] Tooltips, popups y navegación por teclado de zonas se mantienen.
 - [x] Panel con `max-h-[70vh]`, nota orientativa y overlay institucional intactos.
 - [x] Sin `any`, sin `@ts-ignore`, sin dependencias nuevas.
@@ -153,7 +154,7 @@ Smoke test con Chrome headless sobre `npm run dev`:
 | Capas WMS | 2 toggles, teselas del GeoServer con opacidad 70 % y 90 % |
 | Desglose | 18 checkboxes (12 códigos + 6 grupos), cascada e `indeterminate` |
 | Slider de opacidad | 0–100 % sin recarga de la página |
-| Créditos y consola | Enlaces presentes, sin errores JS |
+| Panel sin créditos y consola | Sin solapa de créditos, sin errores JS |
 
 ---
 

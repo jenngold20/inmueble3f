@@ -3,7 +3,6 @@ import {
   CAPAS_WMS,
   COLOR_LIMITE_PARTIDO,
   COLOR_LOCALIDADES,
-  CREDITOS_MAPA,
   OPACIDAD_WMS_MAX,
   OPACIDAD_WMS_MIN,
   type CapaWmsId,
@@ -57,7 +56,7 @@ function obtenerColorGrupo(id: GrupoCapaId, zonas: FeatureZona[]): string | null
 /**
  * Panel de capas accesible (CARD-GEO-10). En pantallas chicas arranca
  * colapsado; en escritorio arranca abierto. Reúne zonificación con desglose
- * por código, mapa base, capas WMS oficiales y créditos.
+ * por código, mapa base y capas WMS oficiales.
  */
 export const ControlCapas: React.FC<ControlCapasProps> = React.memo(
   ({
@@ -393,26 +392,6 @@ export const ControlCapas: React.FC<ControlCapasProps> = React.memo(
                 </p>
               </details>
             </section>
-
-            <details className="rounded-md border border-slate-200 px-2 py-1">
-              <summary className="cursor-pointer text-[11px] font-semibold text-municipal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500">
-                Créditos
-              </summary>
-              <ul className="mt-1 space-y-0.5">
-                {CREDITOS_MAPA.map((credito) => (
-                  <li key={credito.url}>
-                    <a
-                      href={credito.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[11px] leading-snug text-municipal-800 underline decoration-slate-300 underline-offset-2 hover:text-municipal-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500"
-                    >
-                      {credito.texto}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
 
             <p className="border-t border-slate-200 px-1 pt-2 text-[11px] leading-snug text-slate-600">
               Capas de carácter orientativo. Verificar factibilidad y habilitación ante el Municipio.

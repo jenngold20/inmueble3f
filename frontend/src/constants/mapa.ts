@@ -20,11 +20,10 @@ export const BOUNDS_TRES_DE_FEBRERO: L.LatLngBoundsLiteral = [
   [-34.53, -58.49],
 ];
 
-/* Mapas base, capas WMS y créditos: ver constants/mapa-base.ts */
+/* Mapas base y capas WMS: ver constants/mapa-base.ts */
 export {
   CAPAS_WMS,
   CAPAS_WMS_INICIALES,
-  CREDITOS_MAPA,
   MAPA_BASE_INICIAL,
   MAPAS_BASE,
   OPACIDAD_WMS_MAX,
@@ -32,7 +31,6 @@ export {
   TILE_LAYER_ATTRIBUTION,
   TILE_LAYER_URL,
   type CapaWmsId,
-  type CreditoMapa,
   type DefinicionCapaWms,
   type EstadoCapaWms,
   type MapaBase,
