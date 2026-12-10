@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { resolverUrlImagen } from '../utils/inmueble';
 
 interface ImageWithFallbackProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackSrc?: string;
@@ -9,19 +10,26 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   fallbackSrc,
   onErrorCustom,
   onError: onErrorProp,
+  src,
   ...props
 }) => {
   const [error, setError] = useState(false);
 
-  const handleError = () => {
+  useEffect(() => {
+    setError(false);
+  }, [src]);
+
+  const handleError: React.ReactEventHandler<HTMLImageElement> = (event) => {
     setError(true);
     onErrorCustom?.();
-    onErrorProp?.(new Event('error') as any);
+    onErrorProp?.(event);
   };
 
   if (error && fallbackSrc) {
     return <img {...props} src={fallbackSrc} onError={undefined} />;
   }
 
-  return <img {...props} onError={handleError} />;
+  const srcResuelto = typeof src === 'string' ? resolverUrlImagen(src) : src;
+
+  return <img {...props} src={srcResuelto} onError={handleError} />;
 };

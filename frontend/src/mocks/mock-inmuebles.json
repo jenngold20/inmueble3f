@@ -1,18 +1,18 @@
 [
   {
-    "id": "18c41ca3-fbda-481e-861e-b3b99facd82b",
+    "id": "9ca42ac3-e55c-45bb-9e33-8dbe6bdff8a6",
     "direccion": "Bermúdez 4600, Piso 4°, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60424,
-    "lng": -58.56648,
+    "lat": -34.596878,
+    "lng": -58.558298,
     "superficieTotalM2": 36,
     "superficieCubiertaM2": 36,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "R2b",
     "macrozona": null,
     "avisos": [
       {
-        "id": "adb0be1d-80af-496e-9e08-b2f5d93c6d23",
+        "id": "d1c7c495-3a64-40af-ae63-4f7bab0d6906",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20634567",
         "titulo": "Departamento dos ambientes amplios - opcional cochera",
@@ -21,54 +21,59 @@
         "operacion": "alquiler",
         "comercializadora": "Amado Propiedades",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.887Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:05.726Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "16141ebd-774a-418b-b038-f93d62a2dbee",
-            "url": "https://www.argenprop.com/static-content/76543602/bcbfcb76-6430-4d29-acb3-d26f1a16b8a0_u_small.jpg",
+            "id": "d554dbd1-aa77-4387-ae1a-f620ffa7b617",
+            "url": "https://www.argenprop.com/static-content/76543602/923ac3d5-7456-4bfd-a9ee-df42f83604bf_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "b5325863-3cb1-4cb8-8021-7ef97db41e1b",
-            "url": "https://www.argenprop.com/static-content/76543602/ecff66ad-f213-4951-99dd-5e443facf60a_u_small.jpg",
+            "id": "b5be50c0-45a4-43ee-9669-69d8c3943941",
+            "url": "https://www.argenprop.com/static-content/76543602/bcbfcb76-6430-4d29-acb3-d26f1a16b8a0_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "92fcbcb6-25b2-4754-b080-6f3c9714ef0c",
-            "url": "https://www.argenprop.com/static-content/76543602/6914c0ab-2b18-43a1-84fe-97da5b67e8ef_u_small.jpg",
+            "id": "b81338ba-9856-470d-bd0c-cad2fab1cb10",
+            "url": "https://www.argenprop.com/static-content/76543602/ecff66ad-f213-4951-99dd-5e443facf60a_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "f3bb5574-d4eb-4449-933d-8dc29d4acff0",
-            "url": "https://www.argenprop.com/static-content/76543602/e69be9ac-a2a5-4401-9337-69faf586bad3_u_small.jpg",
+            "id": "6baf5772-0a7a-4b29-9286-008ab3b6535b",
+            "url": "https://www.argenprop.com/static-content/76543602/6914c0ab-2b18-43a1-84fe-97da5b67e8ef_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "fff46ebe-78bd-4bc6-b6df-52fadb35aae3",
-            "url": "https://www.argenprop.com/static-content/76543602/5ad43e8b-8963-4e91-8a19-63a3c7a44c3f_u_small.jpg",
+            "id": "df43c31d-1aab-4f65-9ba0-ada107bade66",
+            "url": "https://www.argenprop.com/static-content/76543602/e69be9ac-a2a5-4401-9337-69faf586bad3_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "a26e4808-5beb-4e26-aecf-7625be2f80c9",
-            "url": "https://www.argenprop.com/static-content/76543602/cbe7560e-41bd-4a00-8722-9266e19b0b1d_u_small.jpg",
+            "id": "84419e80-655d-46cf-95b9-e305716a7d38",
+            "url": "https://www.argenprop.com/static-content/76543602/5ad43e8b-8963-4e91-8a19-63a3c7a44c3f_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "696a6450-c8ab-4129-94ba-19aace70db7d",
-            "url": "https://www.argenprop.com/static-content/76543602/56cae39d-d643-4fb4-9f8c-8170f636d8f5_u_small.jpg",
+            "id": "59bc2133-a72c-47bb-b9cb-4536bf1c64c2",
+            "url": "https://www.argenprop.com/static-content/76543602/cbe7560e-41bd-4a00-8722-9266e19b0b1d_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "abf48989-284b-4b69-b8bf-8cde750fccaf",
+            "url": "https://www.argenprop.com/static-content/76543602/56cae39d-d643-4fb4-9f8c-8170f636d8f5_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "df93f740-b92d-4c0f-afe3-f4eb233bc98c",
+    "id": "cbb954b5-4e9c-4d3a-a921-29e9532f7595",
     "direccion": "La merced  al 4800 , Caseros",
     "localidad": "Caseros",
-    "lat": -34.60784,
-    "lng": -58.5663,
+    "lat": -34.608986,
+    "lng": -58.563103,
     "superficieTotalM2": 35,
     "superficieCubiertaM2": 35,
     "tipo": "local",
@@ -76,7 +81,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "22066496-435d-4aa2-a958-2b63e1a0de7f",
+        "id": "56b6bf64-0843-42fc-97c1-ec85f1b8da30",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20584363",
         "titulo": "Departamento en caseros",
@@ -85,54 +90,59 @@
         "operacion": "alquiler",
         "comercializadora": "GABRIEL BALDISSEROTTO Servicio y Desarrollo Inmobiliario",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:05.821Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "7dbf8f93-8229-4066-96cb-6c656f8382ec",
-            "url": "https://www.argenprop.com/static-content/36348502/b5c60717-796f-4825-8ee5-141396224335_u_small.jpg",
+            "id": "0ec9639b-6e04-40fd-ab9e-d412bc4d519a",
+            "url": "https://www.argenprop.com/static-content/36348502/c45ec27b-31da-430f-8f1d-f30d8ee7a2ed_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "707b7bb4-ebcf-46ff-93bd-fd4bd661418b",
-            "url": "https://www.argenprop.com/static-content/36348502/a52aa6b0-918c-4f55-b5b2-77eefc5dea7d_u_small.jpg",
+            "id": "3fb438d8-5a18-4b34-a6f8-3a06bceb657d",
+            "url": "https://www.argenprop.com/static-content/36348502/b5c60717-796f-4825-8ee5-141396224335_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "0022a327-49c7-4287-b1e4-1e6fb8ce7a63",
-            "url": "https://www.argenprop.com/static-content/36348502/47666ad5-4c11-46dd-b20c-a716b7b275c7_u_small.jpg",
+            "id": "5b272e73-86fa-4fac-ae06-5228c9d6c433",
+            "url": "https://www.argenprop.com/static-content/36348502/a52aa6b0-918c-4f55-b5b2-77eefc5dea7d_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "2a349749-476a-40bc-8a3d-4fd9fbd9413d",
-            "url": "https://www.argenprop.com/static-content/36348502/cb441c9f-1b96-478a-8895-4588065fd9e2_u_small.jpg",
+            "id": "0bc5140f-d21b-4997-ada1-bd9333132ce4",
+            "url": "https://www.argenprop.com/static-content/36348502/47666ad5-4c11-46dd-b20c-a716b7b275c7_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "11823308-0e6d-4de5-abec-3840daf97bef",
-            "url": "https://www.argenprop.com/static-content/36348502/17003525-3481-4820-8e5d-aff4ef323742_u_small.jpg",
+            "id": "c0690d62-6ca6-4ffc-8388-1bfa533931ec",
+            "url": "https://www.argenprop.com/static-content/36348502/cb441c9f-1b96-478a-8895-4588065fd9e2_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "6bbd42bb-7801-463e-b786-d577cd5a76dd",
-            "url": "https://www.argenprop.com/static-content/36348502/f6be9e9d-53ab-4216-a0df-a29eef283d72_u_small.jpg",
+            "id": "8b927567-8165-4f2f-aed8-5770aec520fe",
+            "url": "https://www.argenprop.com/static-content/36348502/17003525-3481-4820-8e5d-aff4ef323742_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "e806f5c0-97b0-4787-86de-5124e4bde4ea",
-            "url": "https://www.argenprop.com/static-content/36348502/06db0480-7c87-4138-aa6e-4fcf80fe587a_u_small.jpg",
+            "id": "fe8f6a6c-3ed4-49c2-8817-b4ad2f3f3c9d",
+            "url": "https://www.argenprop.com/static-content/36348502/f6be9e9d-53ab-4216-a0df-a29eef283d72_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "42afba33-8159-42d6-8cf4-2f573e369a45",
+            "url": "https://www.argenprop.com/static-content/36348502/06db0480-7c87-4138-aa6e-4fcf80fe587a_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "4cbefe5b-8309-4aee-9e05-459478455f11",
+    "id": "35bcc0c4-d0c1-4b09-a07e-a05794618672",
     "direccion": "AV. SAN MARTIN 1200, Piso 2, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60694,
-    "lng": -58.56474,
+    "lat": -34.592781,
+    "lng": -58.561216,
     "superficieTotalM2": 30,
     "superficieCubiertaM2": 30,
     "tipo": "local",
@@ -140,7 +150,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "07a7d5ea-ebf3-4174-a143-224268509d96",
+        "id": "50542cdb-d831-400e-8f34-876d20c6d0a3",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20077680",
         "titulo": "Alquiler - departamento 2 amb - caseros - tres de febrero",
@@ -149,62 +159,67 @@
         "operacion": "venta",
         "comercializadora": "Pablo Javier Lima Propiedades",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:05.908Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "ed37ebfe-c8fe-4578-aab5-16244e88c9a8",
-            "url": "https://www.argenprop.com/static-content/08677002/673835ed-4627-4292-b279-db8a63fb00a2_u_small.jpg",
+            "id": "4fed485d-f56c-403e-88e8-5f80734fc946",
+            "url": "https://www.argenprop.com/static-content/08677002/cbc6f8c0-cda2-4f10-b6ba-0becf48bb627_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "17199c54-14cc-494b-ab2f-5276ed9e1bd2",
-            "url": "https://www.argenprop.com/static-content/08677002/a5dbd6d5-c4e2-4bc0-81b8-eb0c7477b16b_u_small.jpg",
+            "id": "fe9b8adb-c76c-4ed0-b4ec-9035e6bf18e8",
+            "url": "https://www.argenprop.com/static-content/08677002/673835ed-4627-4292-b279-db8a63fb00a2_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "357bcac3-31cc-4f74-814c-893ea9cc3fb4",
-            "url": "https://www.argenprop.com/static-content/08677002/11c3ee40-80ce-4a57-9cdd-7f3c904b65b2_u_small.jpg",
+            "id": "0c1e047c-cb8f-4811-ad49-ea4809f91eba",
+            "url": "https://www.argenprop.com/static-content/08677002/a5dbd6d5-c4e2-4bc0-81b8-eb0c7477b16b_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "75786d5f-3c04-4850-a893-e8feea61c646",
-            "url": "https://www.argenprop.com/static-content/08677002/8d679b94-45ef-4751-a34e-e8071ed9b55e_u_small.jpg",
+            "id": "ff33f3bc-5bcf-49d9-aa87-264eb554e7c2",
+            "url": "https://www.argenprop.com/static-content/08677002/11c3ee40-80ce-4a57-9cdd-7f3c904b65b2_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "1e2dc083-971c-45a1-958e-3eea36e91cc8",
-            "url": "https://www.argenprop.com/static-content/08677002/8cbcb7aa-600f-4eed-a5e9-6abdc4950d77_u_small.jpg",
+            "id": "e0fba670-d8b7-4f70-bbe7-dd3c38052d47",
+            "url": "https://www.argenprop.com/static-content/08677002/8d679b94-45ef-4751-a34e-e8071ed9b55e_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "afa1dc14-c0d5-4f22-95af-54f080cdf752",
-            "url": "https://www.argenprop.com/static-content/08677002/d0ca3307-9a7a-4d6d-80cd-203baefa8dc2_u_small.jpg",
+            "id": "67d90175-ba38-4b06-b33f-84038374298a",
+            "url": "https://www.argenprop.com/static-content/08677002/8cbcb7aa-600f-4eed-a5e9-6abdc4950d77_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "0c4df907-9000-4d92-8eef-23191d85c36b",
-            "url": "https://www.argenprop.com/static-content/08677002/84e324e3-edda-4559-ac31-7404a1e3d968_u_small.jpg",
+            "id": "28b25e9c-b78f-4813-b7ce-dac18de4b603",
+            "url": "https://www.argenprop.com/static-content/08677002/d0ca3307-9a7a-4d6d-80cd-203baefa8dc2_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "931b1fa5-d602-4a37-a616-b98d68542269",
+            "url": "https://www.argenprop.com/static-content/08677002/84e324e3-edda-4559-ac31-7404a1e3d968_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "dafb324b-9c66-4275-802a-8b7df8c5f03b",
+    "id": "8b977b6d-f57b-4850-9b49-ac57d2f4376e",
     "direccion": "Valentin Gomez 4600, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60802,
-    "lng": -58.56444,
+    "lat": -34.611448,
+    "lng": -58.564275,
     "superficieTotalM2": 50,
     "superficieCubiertaM2": 50,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "RMI2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "f75cb70b-bd39-4ad0-b4ee-6a728609daf3",
+        "id": "4aff6a5f-c0eb-4cc4-8392-a5c0d9e8fe5a",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20740886",
         "titulo": "Alquiler de departamento 2 amb. balcon. caseros centro",
@@ -213,62 +228,67 @@
         "operacion": "alquiler",
         "comercializadora": "OMAR MARTINEZ PROPIEDADES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:05.997Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "67f4b132-2e1b-4db2-9d6b-fdc7f24576c6",
-            "url": "https://www.argenprop.com/static-content/68804702/2cbf3f74-0f8d-421c-92cd-de7d37c293fb_u_small.jpg",
+            "id": "3d09f25a-26a6-4fe3-b44e-0105df037d98",
+            "url": "https://www.argenprop.com/static-content/68804702/35da2a7e-2d88-4fdb-8d55-9460db05d5ee_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "9f27970e-d2f3-42f6-99f5-a152fffe94a3",
-            "url": "https://www.argenprop.com/static-content/68804702/3d848a7f-ebca-44d7-8579-0e8bf63874a3_u_small.jpg",
+            "id": "4746257e-fc3f-4111-8aa9-6f25cc26d8f6",
+            "url": "https://www.argenprop.com/static-content/68804702/2cbf3f74-0f8d-421c-92cd-de7d37c293fb_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "dd7cba2e-3a71-4764-b497-883030b56cf1",
-            "url": "https://www.argenprop.com/static-content/68804702/c8b25072-f963-4222-afed-ffe0db296b4e_u_small.jpg",
+            "id": "81d4d47d-20d7-49f3-8a65-e631b2db7b25",
+            "url": "https://www.argenprop.com/static-content/68804702/3d848a7f-ebca-44d7-8579-0e8bf63874a3_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "0f8b0c41-a815-4b47-8cad-52b91f0276cd",
-            "url": "https://www.argenprop.com/static-content/68804702/d3a0143a-53ad-4d02-b003-42b2f5c68c76_u_small.jpg",
+            "id": "9c342211-8e32-4ce6-867b-d194548b644b",
+            "url": "https://www.argenprop.com/static-content/68804702/c8b25072-f963-4222-afed-ffe0db296b4e_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "0184d437-7dfd-493f-9b22-e52389560778",
-            "url": "https://www.argenprop.com/static-content/68804702/3620d651-6865-45f8-bc29-3f518ebf8604_u_small.jpg",
+            "id": "f5ddd94a-6a27-4da3-910c-f4b500d5abc8",
+            "url": "https://www.argenprop.com/static-content/68804702/d3a0143a-53ad-4d02-b003-42b2f5c68c76_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "8c87b19c-672d-44e9-b2a6-3dd3896a199f",
-            "url": "https://www.argenprop.com/static-content/68804702/07fb0572-c7b4-4b43-898d-beab9b7047f5_u_small.jpg",
+            "id": "bc9c20d2-52bd-42f5-b0d9-978202066c4c",
+            "url": "https://www.argenprop.com/static-content/68804702/3620d651-6865-45f8-bc29-3f518ebf8604_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "9499a91c-4c9f-485b-b1b5-0b31eaaa93ce",
-            "url": "https://www.argenprop.com/static-content/68804702/2676b4c0-b829-4a73-85c1-5a46ecdf1b72_u_small.jpg",
+            "id": "ebb05760-009e-4d00-9419-d56e40d344be",
+            "url": "https://www.argenprop.com/static-content/68804702/07fb0572-c7b4-4b43-898d-beab9b7047f5_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "dcd396f6-4e8a-4111-b697-95d6cd676aee",
+            "url": "https://www.argenprop.com/static-content/68804702/2676b4c0-b829-4a73-85c1-5a46ecdf1b72_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "d71dca78-0a73-40ea-b0f2-5d207609faa5",
+    "id": "0ee5f6e0-e185-4810-8a4d-36b2185508f9",
     "direccion": "General Villegas al 5200 , Caseros",
     "localidad": "Caseros",
-    "lat": -34.60646,
-    "lng": -58.5621,
+    "lat": -34.62087,
+    "lng": -58.577477,
     "superficieTotalM2": 65,
     "superficieCubiertaM2": 65,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "RMI2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "cac832c1-f6a2-4c95-9814-39271c2c3581",
+        "id": "af806e83-34c3-430d-bd12-81803fe2b024",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20786044",
         "titulo": "Departamento en alquiler en caseros - tres de febrero - 2 ambientes.",
@@ -277,42 +297,47 @@
         "operacion": "alquiler",
         "comercializadora": "MORRONE PROPIEDADES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.089Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "ae5852d6-ad55-482b-8c6e-c7a72e649a5a",
-            "url": "https://www.argenprop.com/static-content/44068702/f4d59f3e-7d45-4545-8213-bd8fa709757a_u_small.jpg",
+            "id": "3990dae3-a629-4723-81ec-c935109cccc8",
+            "url": "https://www.argenprop.com/static-content/44068702/ab5ed521-b569-4da4-92c5-b7d8141fc209_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "9017df52-b65c-4de8-bd5b-baef442e60db",
-            "url": "https://www.argenprop.com/static-content/44068702/34f71fd3-c84a-4fbe-9bc6-ae25e74da9a9_u_small.jpg",
+            "id": "f8543c44-f863-46f8-81b8-5ef124b749d5",
+            "url": "https://www.argenprop.com/static-content/44068702/f4d59f3e-7d45-4545-8213-bd8fa709757a_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "e6b9da2f-abae-4c4d-8c22-53730dac4690",
-            "url": "https://www.argenprop.com/static-content/44068702/2c3982e6-39ff-4baf-83ce-2dc146fe185e_u_small.jpg",
+            "id": "715f5c9f-341f-419a-a285-00b2ab73f4f0",
+            "url": "https://www.argenprop.com/static-content/44068702/34f71fd3-c84a-4fbe-9bc6-ae25e74da9a9_u_small.jpg",
             "orden": 2
+          },
+          {
+            "id": "2251a048-8b16-45ff-a0ba-ece086c1cb49",
+            "url": "https://www.argenprop.com/static-content/44068702/2c3982e6-39ff-4baf-83ce-2dc146fe185e_u_small.jpg",
+            "orden": 3
           }
         ]
       }
     ]
   },
   {
-    "id": "76fd4873-d8d8-45c0-a837-5975bd68b997",
+    "id": "79f1a1d4-1840-4285-b994-9d7ce081ef5c",
     "direccion": "José Murías 2000, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60808,
-    "lng": -58.56672,
+    "lat": -34.61122,
+    "lng": -58.564475,
     "superficieTotalM2": 37,
     "superficieCubiertaM2": 37,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "RMI2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "9d16f146-f79f-49d0-9e7f-a311d91602a8",
+        "id": "8ba6c6a1-9715-44c6-af8e-1038e18b49df",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20261909",
         "titulo": "Departamento de 2 ambientes, caseros",
@@ -321,54 +346,59 @@
         "operacion": "alquiler",
         "comercializadora": "NOEMI KOSINSKY",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.174Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "bdd4006e-f9cc-4a8e-b788-e4f47a4c32d3",
-            "url": "https://www.argenprop.com/static-content/90916202/a5fde3e8-602c-4f51-b4d7-11581741edb7_u_small.jpg",
+            "id": "cb6003e6-3ca2-4afd-a475-1928ce2d4e74",
+            "url": "https://www.argenprop.com/static-content/90916202/78166a30-b5b3-4b6f-aeb0-1ab29de914b8_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "6cb80e70-e7a8-464d-a267-f41f2e364381",
-            "url": "https://www.argenprop.com/static-content/90916202/641b6f6c-5735-402f-8230-19d45496ebca_u_small.jpg",
+            "id": "73d0787c-7e03-45d4-8904-4eaa6ae5c553",
+            "url": "https://www.argenprop.com/static-content/90916202/a5fde3e8-602c-4f51-b4d7-11581741edb7_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "fd398915-ede4-4b5f-9b7c-315221c54c63",
-            "url": "https://www.argenprop.com/static-content/90916202/67b2d81e-c3c4-4277-9b72-6fc62da622b1_u_small.jpg",
+            "id": "4896d341-239a-4f80-a7af-c4d06691dc7d",
+            "url": "https://www.argenprop.com/static-content/90916202/641b6f6c-5735-402f-8230-19d45496ebca_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "d23d8781-e207-40f1-8b1d-aed06f70bbb2",
-            "url": "https://www.argenprop.com/static-content/90916202/e67c06ad-9cf0-4cd3-9c8b-b6e3dc348f9b_u_small.jpg",
+            "id": "69a2a002-9ebe-45bd-a260-72583f0a5f30",
+            "url": "https://www.argenprop.com/static-content/90916202/67b2d81e-c3c4-4277-9b72-6fc62da622b1_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "9292fd37-eb40-4e98-a382-7aeb4b9d9d3d",
-            "url": "https://www.argenprop.com/static-content/90916202/182b05d3-1659-4816-8f87-a46ffaf5eef1_u_small.jpg",
+            "id": "95ad9349-642c-4562-881d-f01f4d0de8f7",
+            "url": "https://www.argenprop.com/static-content/90916202/e67c06ad-9cf0-4cd3-9c8b-b6e3dc348f9b_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "7077546b-4866-4b97-a8c7-7b505feb709a",
-            "url": "https://www.argenprop.com/static-content/90916202/0be51596-c5cb-4611-8059-d6e2541ed257_u_small.jpg",
+            "id": "cfc7c937-ee1e-45c3-b705-d94e06488933",
+            "url": "https://www.argenprop.com/static-content/90916202/182b05d3-1659-4816-8f87-a46ffaf5eef1_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "06aec039-fbd9-439b-9c98-399988745a7b",
-            "url": "https://www.argenprop.com/static-content/90916202/51689c67-e02e-4ebd-86c0-5096a229631a_u_small.jpg",
+            "id": "e136212f-fdfd-4949-8f74-ad887af31f89",
+            "url": "https://www.argenprop.com/static-content/90916202/0be51596-c5cb-4611-8059-d6e2541ed257_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "8338f619-e303-4e36-a493-c355da943081",
+            "url": "https://www.argenprop.com/static-content/90916202/51689c67-e02e-4ebd-86c0-5096a229631a_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "1e4e46ae-c270-414c-afe5-37da3c54978f",
+    "id": "a51cd354-a630-475d-87d2-29c9228125c6",
     "direccion": "General Urquiza 4900, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60856,
-    "lng": -58.566,
+    "lat": -34.609845,
+    "lng": -58.564272,
     "superficieTotalM2": 100,
     "superficieCubiertaM2": 100,
     "tipo": "local",
@@ -376,7 +406,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "f0622a0e-86fb-4677-8cff-eab4f42a8ab7",
+        "id": "32cf8033-735f-4250-8e9e-9cbe2d1fd753",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-4-ambientes--16407597",
         "titulo": "Departamento en alquiler en caseros centro semipiso 3 amb + entrepiso y terraza",
@@ -385,62 +415,67 @@
         "operacion": "venta",
         "comercializadora": "Maria F",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.260Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "b7ca56ae-4bb5-4886-8ef6-66f77bdf24e1",
-            "url": "https://www.argenprop.com/static-content/79570461/449216d8-c4eb-446b-b538-be513fae3a2c_u_small.jpg",
+            "id": "7e9058f1-b0eb-44ec-95b3-5c4283381ee5",
+            "url": "https://www.argenprop.com/static-content/79570461/e3a427d8-9958-4da3-891e-086e30e69bfb_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "7d23aa22-6475-4692-9ef8-ee808929fa67",
-            "url": "https://www.argenprop.com/static-content/79570461/d45ffb0a-a852-4beb-90d0-f306871e7952_u_small.jpg",
+            "id": "d05bfb05-809c-4896-a3e7-128af84fe807",
+            "url": "https://www.argenprop.com/static-content/79570461/449216d8-c4eb-446b-b538-be513fae3a2c_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "cbbb9d5f-4e47-402f-b7b2-ccad1beb18a2",
-            "url": "https://www.argenprop.com/static-content/79570461/ddc6f1b6-727e-42e8-9de3-df80a89cd82e_u_small.jpg",
+            "id": "61ae7a24-6c14-4a2b-85af-53ddc7eba061",
+            "url": "https://www.argenprop.com/static-content/79570461/d45ffb0a-a852-4beb-90d0-f306871e7952_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "bd22ad62-74e4-45a9-9569-bb9a24fbc298",
-            "url": "https://www.argenprop.com/static-content/79570461/ec69cf16-2912-4462-b8a2-bf4aa71e09e2_u_small.jpg",
+            "id": "5e78d36f-46a4-4be1-8d04-b069e2c36dd0",
+            "url": "https://www.argenprop.com/static-content/79570461/ddc6f1b6-727e-42e8-9de3-df80a89cd82e_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "429eeba4-9bb3-4717-b4b3-5662c1cd093f",
-            "url": "https://www.argenprop.com/static-content/79570461/986da688-4d2c-463e-aa67-68af47e44314_u_small.jpg",
+            "id": "68cdf15b-135f-4462-b861-0f1c9c623784",
+            "url": "https://www.argenprop.com/static-content/79570461/ec69cf16-2912-4462-b8a2-bf4aa71e09e2_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "86425944-9701-4c36-9d46-2a25b7552262",
-            "url": "https://www.argenprop.com/static-content/79570461/ab889bf4-a4a5-49dd-9a73-6ef93beb8834_u_small.jpg",
+            "id": "9aa0023b-afdb-4f36-9a54-6a06bda00a37",
+            "url": "https://www.argenprop.com/static-content/79570461/986da688-4d2c-463e-aa67-68af47e44314_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "7cd136c5-2e4c-43b1-908c-4c5027af3da3",
-            "url": "https://www.argenprop.com/static-content/79570461/53f93fc1-af5c-4488-b110-79f52710c536_u_small.jpg",
+            "id": "3b045a8e-94d3-4584-8201-a2e80c3561c3",
+            "url": "https://www.argenprop.com/static-content/79570461/ab889bf4-a4a5-49dd-9a73-6ef93beb8834_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "80b3ed6e-711f-4346-bc04-f8067bac8755",
+            "url": "https://www.argenprop.com/static-content/79570461/53f93fc1-af5c-4488-b110-79f52710c536_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "86ef231d-f875-41af-b897-fc033c587cfb",
+    "id": "1d08048b-3aff-463e-9e35-31e17aa05edf",
     "direccion": "Nuestra Señora De La Merced 5100, Piso 2, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60478,
-    "lng": -58.56648,
+    "lat": -34.610737,
+    "lng": -58.564045,
     "superficieTotalM2": 85,
     "superficieCubiertaM2": 85,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "RMI2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "b7ff4362-c940-4050-8a06-71b30d86ccf8",
+        "id": "2b2a33a3-13bf-4712-b58b-10a404bd93c5",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros--20634054",
         "titulo": "Monoambiente amplio con balcón- cerca de caseros centro.",
@@ -449,62 +484,67 @@
         "operacion": "alquiler",
         "comercializadora": "NOGUEIRA PROPIEDADES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.345Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "f7274922-1a16-4a9a-bdce-d3fd23a8022e",
-            "url": "https://www.argenprop.com/static-content/45043602/2f85e381-bd0f-4d2d-8371-16dbf06098c1_u_small.jpg",
+            "id": "3b4ebb0c-5d40-4b67-9b39-4237c8cc7e6c",
+            "url": "https://www.argenprop.com/static-content/45043602/14a53179-4724-49ca-8c25-9ca155866664_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "9aa1bc35-bee2-42a6-ac3f-8f45aed41b91",
-            "url": "https://www.argenprop.com/static-content/45043602/66ceec4b-9a25-4dec-8886-1de0fcb548e3_u_small.jpg",
+            "id": "c78e1330-2484-4abb-903f-0a9b0b732868",
+            "url": "https://www.argenprop.com/static-content/45043602/2f85e381-bd0f-4d2d-8371-16dbf06098c1_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "afdd5f6f-e9c7-4646-954f-8410faa75c9a",
-            "url": "https://www.argenprop.com/static-content/45043602/75ccd66a-698f-467e-88b1-94e8e30ad962_u_small.jpg",
+            "id": "79dbc0ae-a279-40dd-addd-08662e8ac458",
+            "url": "https://www.argenprop.com/static-content/45043602/66ceec4b-9a25-4dec-8886-1de0fcb548e3_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "08c1fc01-7658-4b1d-b4d5-96a064746d05",
-            "url": "https://www.argenprop.com/static-content/45043602/d5bb75cf-baf4-4e49-954c-e2840af476e4_u_small.jpg",
+            "id": "1c746b4d-a0a8-4bfc-80bc-a8c5b61e3049",
+            "url": "https://www.argenprop.com/static-content/45043602/75ccd66a-698f-467e-88b1-94e8e30ad962_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "2f820522-1dc1-4cf7-a306-0d120dbb7021",
-            "url": "https://www.argenprop.com/static-content/45043602/b4652685-764b-4a0d-822b-8b5bf07e7e1c_u_small.jpg",
+            "id": "0c086b8b-2329-469a-854f-9783fd7c603c",
+            "url": "https://www.argenprop.com/static-content/45043602/d5bb75cf-baf4-4e49-954c-e2840af476e4_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "0fdd06d8-064e-44de-bcf2-f9ad8eeb392f",
-            "url": "https://www.argenprop.com/static-content/45043602/07f4ebe5-23bd-4dfa-b0c6-fa0818e24864_u_small.jpg",
+            "id": "3c52367c-c8ab-4ad4-8dc1-7bdc6136a937",
+            "url": "https://www.argenprop.com/static-content/45043602/b4652685-764b-4a0d-822b-8b5bf07e7e1c_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "3d92f478-0f8f-4d42-b32f-9118df4092fb",
-            "url": "https://www.argenprop.com/static-content/45043602/5d33a924-f019-49a2-9381-8254808e3ef0_u_small.jpg",
+            "id": "361d2329-bf86-4d02-a960-c27d8aa8d259",
+            "url": "https://www.argenprop.com/static-content/45043602/07f4ebe5-23bd-4dfa-b0c6-fa0818e24864_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "6e84411e-f7db-48f0-92a0-e238b608a1b4",
+            "url": "https://www.argenprop.com/static-content/45043602/5d33a924-f019-49a2-9381-8254808e3ef0_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "401c7ef5-2bbc-4737-ac01-dc7c1c5d3c51",
+    "id": "9ca66457-71b9-45f2-99e5-fb7cbb076bbf",
     "direccion": "Lisandro Medina 2200, Piso 5, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60586,
-    "lng": -58.56732,
+    "lat": -34.610422,
+    "lng": -58.567432,
     "superficieTotalM2": 30,
     "superficieCubiertaM2": 30,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "RMI2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "022d6630-2ffe-4493-9def-4c81cbd2e134",
+        "id": "097b1f81-79d3-463d-957e-55336406af0f",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20872399",
         "titulo": "Departamento en alquiler en caseros",
@@ -513,49 +553,54 @@
         "operacion": "alquiler",
         "comercializadora": "Pavon Beatriz Inmobiliaria",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.434Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "8581fe93-e51b-43cb-b694-79a938b19029",
-            "url": "https://www.argenprop.com/static-content/99327802/e6cda545-206f-44bb-a639-76ac181e7715_u_small.jpg",
+            "id": "1c829fb7-5c37-4d45-aaa1-6dd9db5c12b1",
+            "url": "https://www.argenprop.com/static-content/99327802/5d987602-f459-4d2c-9d4d-576fb901d7d9_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "e86237f5-686b-4efa-8657-486e75f5554f",
-            "url": "https://www.argenprop.com/static-content/99327802/5415b188-f452-47fe-9232-ffc316c9cd2d_u_small.jpg",
+            "id": "95127565-4736-4493-8a08-d178daf6bc79",
+            "url": "https://www.argenprop.com/static-content/99327802/e6cda545-206f-44bb-a639-76ac181e7715_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "6b8958fc-2a5d-4353-835b-3a34d8a77f4c",
-            "url": "https://www.argenprop.com/static-content/99327802/01afe44b-ac9f-4214-9bd3-a3b48407abfa_u_small.jpg",
+            "id": "22aa826a-4abb-4847-bcfd-befb9e19fb7e",
+            "url": "https://www.argenprop.com/static-content/99327802/5415b188-f452-47fe-9232-ffc316c9cd2d_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "01eb3e98-798b-47f0-b780-07df5f5c3936",
-            "url": "https://www.argenprop.com/static-content/99327802/fdf880dd-a8f1-49e9-9594-8659b85b9a70_u_small.jpg",
+            "id": "ca31e594-aea5-43c9-8838-fcf13856bcaa",
+            "url": "https://www.argenprop.com/static-content/99327802/01afe44b-ac9f-4214-9bd3-a3b48407abfa_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "7a4a28d5-299b-48c9-aaf8-d30c3785037c",
-            "url": "https://www.argenprop.com/static-content/99327802/25a6c1de-3f88-4d34-8620-07843888387c_u_small.jpg",
+            "id": "60787774-c37c-4cea-83cf-19f93243fa2e",
+            "url": "https://www.argenprop.com/static-content/99327802/fdf880dd-a8f1-49e9-9594-8659b85b9a70_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "d04438d0-736a-4114-8188-1cbd47c02abd",
-            "url": "https://www.argenprop.com/static-content/99327802/35516ace-7b67-46d5-9c76-0ebf509f0554_u_small.jpg",
+            "id": "a4119c5a-fb26-48c5-8c6d-19f64f52fefe",
+            "url": "https://www.argenprop.com/static-content/99327802/25a6c1de-3f88-4d34-8620-07843888387c_u_small.jpg",
             "orden": 5
+          },
+          {
+            "id": "690babe9-6eb5-4e42-ab7e-28da32b1f2fd",
+            "url": "https://www.argenprop.com/static-content/99327802/35516ace-7b67-46d5-9c76-0ebf509f0554_u_small.jpg",
+            "orden": 6
           }
         ]
       }
     ]
   },
   {
-    "id": "c6012c85-5436-4eee-9a74-191f9d24d44e",
+    "id": "a4c2bb68-2e09-4cd8-8e12-91f44ebfc422",
     "direccion": "General Urquiza 4500, Piso 2, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60832,
-    "lng": -58.56672,
+    "lat": -34.609654,
+    "lng": -58.566509,
     "superficieTotalM2": 85,
     "superficieCubiertaM2": 85,
     "tipo": "local",
@@ -563,7 +608,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "e6dcd7f6-f9f3-4aa9-8be1-103ffd9b4bb1",
+        "id": "26a40718-5233-487b-bb4b-bf869e487d20",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20243072",
         "titulo": "Departamento 2 amb. en pleno caseros centro.",
@@ -572,54 +617,59 @@
         "operacion": "alquiler",
         "comercializadora": "NOGUEIRA PROPIEDADES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.527Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "1899f225-2b43-4862-9a14-a9a84aff138f",
-            "url": "https://www.argenprop.com/static-content/27034202/3819bb55-50b4-4547-9198-282075926297_u_small.jpg",
+            "id": "e086ebf5-dba5-444d-bf4b-3e045ea55d37",
+            "url": "https://www.argenprop.com/static-content/27034202/ebcec7e5-0572-4769-8155-56248fc8e4a2_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "d053ee16-10b0-46a3-ab05-039b1ad45fa2",
-            "url": "https://www.argenprop.com/static-content/27034202/e0012cfe-d316-423a-9a9b-a783414db621_u_small.jpg",
+            "id": "ddcc2500-fbfb-4bec-af0d-9249806df8da",
+            "url": "https://www.argenprop.com/static-content/27034202/3819bb55-50b4-4547-9198-282075926297_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "6c9dddcf-2b06-4d92-b924-d8a4af8690dd",
-            "url": "https://www.argenprop.com/static-content/27034202/46d95913-b792-4443-9fd4-91957571c7e9_u_small.jpg",
+            "id": "6c53a125-907c-415d-800e-f9e2128b92c3",
+            "url": "https://www.argenprop.com/static-content/27034202/e0012cfe-d316-423a-9a9b-a783414db621_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "ba7ec745-d84d-4467-b28e-a69539581e02",
-            "url": "https://www.argenprop.com/static-content/27034202/33bac85f-bf0a-4970-8999-b73d9d665701_u_small.jpg",
+            "id": "6dd96079-027a-49f3-8277-19b72dba3a73",
+            "url": "https://www.argenprop.com/static-content/27034202/46d95913-b792-4443-9fd4-91957571c7e9_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "810dbd4b-4eb1-44f6-b5b8-e8e208fb5585",
-            "url": "https://www.argenprop.com/static-content/27034202/237c2d56-ed41-4474-a2af-7768b75ea36c_u_small.jpg",
+            "id": "12727d86-abf0-4aa5-a351-e761b82c6f8a",
+            "url": "https://www.argenprop.com/static-content/27034202/33bac85f-bf0a-4970-8999-b73d9d665701_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "ec509984-31a6-4dd2-8cb2-874f078a92b8",
-            "url": "https://www.argenprop.com/static-content/27034202/e675bf97-9571-4032-9e77-d9a005a435d4_u_small.jpg",
+            "id": "b6fed3bf-5d30-4e51-9683-2746d3e57154",
+            "url": "https://www.argenprop.com/static-content/27034202/237c2d56-ed41-4474-a2af-7768b75ea36c_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "db4b0c0b-cae1-4ba4-9570-e43bb396bfef",
-            "url": "https://www.argenprop.com/static-content/27034202/586234b5-2bcf-45d8-a5c7-533ae493f55c_u_small.jpg",
+            "id": "fae25c43-ba1e-469b-b323-29b7428ec2e4",
+            "url": "https://www.argenprop.com/static-content/27034202/e675bf97-9571-4032-9e77-d9a005a435d4_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "52e41a2d-d783-4bb2-b98f-6098806b7a80",
+            "url": "https://www.argenprop.com/static-content/27034202/586234b5-2bcf-45d8-a5c7-533ae493f55c_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "295aae11-5c5c-4607-941e-555fd559dcf2",
+    "id": "fc17e5a9-2c47-4748-ba97-e0ab2315f46a",
     "direccion": "Cavassa 2700, Piso 1, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60808,
-    "lng": -58.5648,
+    "lat": -34.606024,
+    "lng": -58.558826,
     "superficieTotalM2": 85,
     "superficieCubiertaM2": 85,
     "tipo": "local",
@@ -627,7 +677,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "623baa78-d859-4f06-aba5-dc664e8c0bfb",
+        "id": "a7c33f22-5038-46ba-ae56-3b7d51c88886",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-3-ambientes--20240424",
         "titulo": "Espectacular depto. 3 amb inst. con balcón, lavadero y cochera cubierta  caseros centro",
@@ -636,29 +686,54 @@
         "operacion": "venta",
         "comercializadora": "NOGUEIRA PROPIEDADES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.615Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "9f8ead92-43f6-409f-a2f5-0fe3abc64af3",
-            "url": "/mock/inmuebles/295aae11-5c5c-4607-941e-555fd559dcf2-1.svg",
+            "id": "9aba0e40-c479-49e7-afb5-1e3cc8cfe55b",
+            "url": "https://www.argenprop.com/static-content/69610551/7be16b23-0632-4872-983d-f705acc4f4ea.jpg",
             "orden": 0
           },
           {
-            "id": "f5fca908-22f3-4adb-8633-57aa92460a71",
-            "url": "/mock/inmuebles/295aae11-5c5c-4607-941e-555fd559dcf2-2.svg",
+            "id": "563665f8-dfcb-403b-8768-03ad66950c89",
+            "url": "https://www.argenprop.com/static-content/69610551/96a5a7bd-cd06-4886-a2fd-bc3a74d9d5ee.jpg",
             "orden": 1
+          },
+          {
+            "id": "adc0bbfa-0ff6-4c1f-bfd4-26566f355074",
+            "url": "https://www.argenprop.com/static-content/69610551/1e648f38-4394-43c1-8a6b-98b0fd7b4165.jpg",
+            "orden": 2
+          },
+          {
+            "id": "fee9bbd8-028f-4173-801c-c44e8bbf7117",
+            "url": "https://www.argenprop.com/static-content/69610551/6356c3c1-c0c4-45ec-a600-5e935d8adadb.jpg",
+            "orden": 3
+          },
+          {
+            "id": "bab33c91-1264-46ab-b3a5-8aa24fbc8d71",
+            "url": "https://www.argenprop.com/static-content/69610551/18e340b5-0668-468c-92e1-c1b3808f078c.jpg",
+            "orden": 4
+          },
+          {
+            "id": "4e0c2b2a-e363-4864-a7f2-a50618e64f93",
+            "url": "https://www.argenprop.com/static-content/69610551/56e75a6d-83b9-46a7-80b8-f0172f574200.jpg",
+            "orden": 5
+          },
+          {
+            "id": "f042799e-83cf-4f79-996b-9269846b2af6",
+            "url": "https://www.argenprop.com/static-content/69610551/52d86772-9f9f-4d74-bda5-733b90b7904c.jpg",
+            "orden": 6
           }
         ]
       }
     ]
   },
   {
-    "id": "36ffa8b9-73ef-47fe-8688-25eec95b0e5b",
+    "id": "417129d8-b733-4ef0-9f3a-f5bbe8d156ab",
     "direccion": "Belgrano 4900, Piso 1, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60532,
-    "lng": -58.56726,
+    "lat": -34.606843,
+    "lng": -58.564819,
     "superficieTotalM2": 38,
     "superficieCubiertaM2": 38,
     "tipo": "local",
@@ -666,7 +741,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "7d5ba89d-7721-4a0c-a913-31f3580edb6c",
+        "id": "68f9de3f-e491-415b-9182-69cea62d4469",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20311265",
         "titulo": "Departamento 2 ambientes en zona centro, caseros",
@@ -675,54 +750,59 @@
         "operacion": "alquiler",
         "comercializadora": "Gabriela Aloise Propiedades",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.703Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "1862de82-0b2e-4e72-8c80-5c226547e6b7",
-            "url": "https://www.argenprop.com/static-content/56211302/cbee374b-00b5-4ee3-a764-febd03c8f16b_u_small.jpg",
+            "id": "05ab5818-a0ef-4b52-9a05-03ab9e5fe0a5",
+            "url": "https://www.argenprop.com/static-content/56211302/0cb5304e-93ef-4edb-8151-587be00e13fb_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "5bca4541-29c0-408b-a22f-36078ef0d076",
-            "url": "https://www.argenprop.com/static-content/56211302/cf8661dc-62bd-4a2f-944e-21798586f9e2_u_small.jpg",
+            "id": "7eab6a96-bd77-4000-a8e0-a1b401bbae52",
+            "url": "https://www.argenprop.com/static-content/56211302/cbee374b-00b5-4ee3-a764-febd03c8f16b_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "7c93e4e5-c27a-4b2c-b094-8597a6b14edb",
-            "url": "https://www.argenprop.com/static-content/56211302/6fa01211-1fe5-4756-bb46-e267ada0a4e2_u_small.jpg",
+            "id": "45513186-1fb4-4629-891f-a8705e5f4521",
+            "url": "https://www.argenprop.com/static-content/56211302/cf8661dc-62bd-4a2f-944e-21798586f9e2_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "254d886a-d404-401d-aa9f-d9a3448363c4",
-            "url": "https://www.argenprop.com/static-content/56211302/9f319d5d-7325-4d9b-b945-4c3e953be6ce_u_small.jpg",
+            "id": "6d628015-af49-4bd3-9d1f-bfad366d0991",
+            "url": "https://www.argenprop.com/static-content/56211302/6fa01211-1fe5-4756-bb46-e267ada0a4e2_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "4e30e5f7-6e3c-4f3e-b441-a60856e5dad4",
-            "url": "https://www.argenprop.com/static-content/56211302/d2706534-4509-4387-8346-67ac6fa99718_u_small.jpg",
+            "id": "10476382-c423-44f4-a242-4c7f3c8e3e8d",
+            "url": "https://www.argenprop.com/static-content/56211302/9f319d5d-7325-4d9b-b945-4c3e953be6ce_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "03ca70a2-4135-4aef-a1ba-ae3f967d2c37",
-            "url": "https://www.argenprop.com/static-content/56211302/61aca81f-b132-4583-a0d4-732f304515c2_u_small.jpg",
+            "id": "b2d52561-19a5-430d-8916-492aae6f2aa8",
+            "url": "https://www.argenprop.com/static-content/56211302/d2706534-4509-4387-8346-67ac6fa99718_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "7b574f92-5e80-4453-9280-2242388518d8",
-            "url": "https://www.argenprop.com/static-content/56211302/1475896e-d528-48e8-9a71-c86a83f86006_u_small.jpg",
+            "id": "9398828d-5a8d-4a5c-b2a2-c88682762054",
+            "url": "https://www.argenprop.com/static-content/56211302/61aca81f-b132-4583-a0d4-732f304515c2_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "573e4b34-1ff2-48bb-8912-e797b8ff58ac",
+            "url": "https://www.argenprop.com/static-content/56211302/1475896e-d528-48e8-9a71-c86a83f86006_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "6f6ea087-26f7-4e8a-ac01-f19c14330b06",
+    "id": "e5db792a-f2a4-4fd3-800b-ae1644c0c4df",
     "direccion": "Constitución 2700, Piso 3, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60478,
-    "lng": -58.56612,
+    "lat": -34.605622,
+    "lng": -58.568339,
     "superficieTotalM2": 30,
     "superficieCubiertaM2": 30,
     "tipo": "local",
@@ -730,7 +810,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "50afd041-1de7-4db4-a5db-4216ff5f4fdd",
+        "id": "a5ad4274-20c4-4ae6-92ca-5b4277be3cdb",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-1-ambiente--20101630",
         "titulo": "Alquiler de departamento monoambiente profesional en caseros, tres de febrero",
@@ -739,62 +819,67 @@
         "operacion": "alquiler",
         "comercializadora": "Gabriela Aloise Propiedades",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.888Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.784Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "f25264f7-5ac5-4448-b827-a5e95605534b",
-            "url": "https://www.argenprop.com/static-content/03610102/b9342e4e-fe91-4a14-97fb-fb9ea80c82e9_u_small.jpg",
+            "id": "a9c84d4b-38ea-4e8b-a6a5-e3ff9de35516",
+            "url": "https://www.argenprop.com/static-content/03610102/8390f397-fe75-41ff-b9e2-df1333b90808_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "696e337b-8098-405f-bbb3-e1ab1e42fd90",
-            "url": "https://www.argenprop.com/static-content/03610102/9f0ff4d9-a923-4261-ae23-3b9212b5e67d_u_small.jpg",
+            "id": "e45a6050-3cbc-4710-89d1-f34d23a82744",
+            "url": "https://www.argenprop.com/static-content/03610102/b9342e4e-fe91-4a14-97fb-fb9ea80c82e9_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "b833d978-b270-4dee-bfb8-9305fa1d876a",
-            "url": "https://www.argenprop.com/static-content/03610102/3cd852ec-797c-4d43-9eb8-55f5890eac28_u_small.jpg",
+            "id": "ac70d678-9b2f-438e-a6fc-ebae1d057fd2",
+            "url": "https://www.argenprop.com/static-content/03610102/9f0ff4d9-a923-4261-ae23-3b9212b5e67d_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "0e8f6d3e-0349-4f76-be01-a133f6b71ad1",
-            "url": "https://www.argenprop.com/static-content/03610102/8c31b165-3174-477b-9014-0e4f301dd94e_u_small.jpg",
+            "id": "064e7a19-905d-43ca-82b0-78101e1109de",
+            "url": "https://www.argenprop.com/static-content/03610102/3cd852ec-797c-4d43-9eb8-55f5890eac28_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "27539839-7367-4b32-b1a4-180ffcd6c9c3",
-            "url": "https://www.argenprop.com/static-content/03610102/ff999887-324a-4dff-9c88-a03088d1c2db_u_small.jpg",
+            "id": "c62f6ebb-38d2-4fe9-8727-af0bef3dd7ee",
+            "url": "https://www.argenprop.com/static-content/03610102/8c31b165-3174-477b-9014-0e4f301dd94e_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "b5721806-009b-493a-a22c-04aa7b2bea78",
-            "url": "https://www.argenprop.com/static-content/03610102/ff3f5a7d-e2fa-4b9a-a5e8-c889dfad66d0_u_small.jpg",
+            "id": "930d401f-23c6-4bed-a65a-da88dcad536b",
+            "url": "https://www.argenprop.com/static-content/03610102/ff999887-324a-4dff-9c88-a03088d1c2db_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "e18aeb3d-3513-40f8-ab22-90707e46b3c8",
-            "url": "https://www.argenprop.com/static-content/03610102/ff2a1fd6-ecce-401c-b8fc-40a0a441f09a_u_small.jpg",
+            "id": "62e35f71-82a0-4ef4-945d-5c7383b4e8d5",
+            "url": "https://www.argenprop.com/static-content/03610102/ff3f5a7d-e2fa-4b9a-a5e8-c889dfad66d0_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "e83d326d-b84c-4b15-8f8e-6ab47fc26d93",
+            "url": "https://www.argenprop.com/static-content/03610102/ff2a1fd6-ecce-401c-b8fc-40a0a441f09a_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "ac0806f4-0da9-419e-9e37-dc16a634c7ef",
+    "id": "d2893ad4-d155-4670-8516-bd02a1d545f9",
     "direccion": "Wenceslao De Tata 4500, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60436,
-    "lng": -58.56234,
+    "lat": -34.60145,
+    "lng": -58.556976,
     "superficieTotalM2": 21,
     "superficieCubiertaM2": 21,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "C2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "632f26e7-a6c1-48f8-9cbb-a0b14411000c",
+        "id": "b8de0f97-75ac-41b8-bc50-30aefb9a31fe",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-1-ambiente--20673723",
         "titulo": "Departamento monoambiente  en alquiler en caseros, tres de febrero, g.b.a. zona oeste",
@@ -803,29 +888,34 @@
         "operacion": "alquiler",
         "comercializadora": "Montiel Propiedades",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.868Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "db838a0f-57db-49a0-aa65-1cb6f9386906",
-            "url": "https://www.argenprop.com/static-content/32737602/5c988a37-ce92-44a5-97a0-b8b5d390eca3_u_small.jpg",
+            "id": "e942590b-2da2-4f9e-8f4e-310745caab59",
+            "url": "https://www.argenprop.com/static-content/32737602/3fb8a014-9d92-4244-93ad-bc6cd3f88280_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "73e7a23b-076f-45bb-907b-421d565b20f9",
-            "url": "https://www.argenprop.com/static-content/32737602/a7d6a99b-b45e-4478-9881-5bb5a4ac009b_u_small.jpg",
+            "id": "c5bd5f60-1c96-434f-a213-7258f9a8f113",
+            "url": "https://www.argenprop.com/static-content/32737602/5c988a37-ce92-44a5-97a0-b8b5d390eca3_u_small.jpg",
             "orden": 1
+          },
+          {
+            "id": "afe6bfb1-a2e5-42be-a48f-f26410882b6c",
+            "url": "https://www.argenprop.com/static-content/32737602/a7d6a99b-b45e-4478-9881-5bb5a4ac009b_u_small.jpg",
+            "orden": 2
           }
         ]
       }
     ]
   },
   {
-    "id": "647ed9dc-b2ef-4b70-9755-ca79bb07be13",
+    "id": "b96e0326-6270-4dd1-82f2-f3eaa8b62681",
     "direccion": "Nuestra Señora De La Merced 4800, Piso 4, Caseros",
     "localidad": "Caseros",
-    "lat": -34.6055,
-    "lng": -58.5669,
+    "lat": -34.608943,
+    "lng": -58.564007,
     "superficieTotalM2": 85,
     "superficieCubiertaM2": 85,
     "tipo": "local",
@@ -833,7 +923,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "8594c5c2-0870-4569-9397-d2e21098f5e5",
+        "id": "782960db-a984-4c25-bdb3-c56fe31858f1",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-3-ambientes--20856809",
         "titulo": "Excelente 3 ambientes. pleno centro. luminoso",
@@ -842,62 +932,67 @@
         "operacion": "venta",
         "comercializadora": "GRALATTO FELDMAN CONSULTORES INMOBILIARIOS",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.947Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "2f40a04d-8da8-47c9-8576-2776fd1d16ec",
-            "url": "https://www.argenprop.com/static-content/90865802/9b3ced14-cc23-4f44-994c-96f686809588_u_small.jpg",
+            "id": "f06d53a3-70cf-468c-bb1f-66e4db59fe8f",
+            "url": "https://www.argenprop.com/static-content/90865802/87c52184-79c2-4713-a9db-f245132fa037_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "e6e9d95a-77df-4e63-90d4-1de41579449c",
-            "url": "https://www.argenprop.com/static-content/90865802/d46b6356-1096-463a-bd01-9ec12982c4be_u_small.jpg",
+            "id": "d66ae2f2-44a8-4bd2-badd-e95c741d2b11",
+            "url": "https://www.argenprop.com/static-content/90865802/9b3ced14-cc23-4f44-994c-96f686809588_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "17992020-5b47-422d-b2df-9222dc7d7d50",
-            "url": "https://www.argenprop.com/static-content/90865802/c21d24c4-1d1e-4839-9e66-9d2aa9aa34b8_u_small.jpg",
+            "id": "d850577b-670b-4552-b67c-bf9b90bb05dd",
+            "url": "https://www.argenprop.com/static-content/90865802/d46b6356-1096-463a-bd01-9ec12982c4be_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "bbc083b0-6dcc-4dfe-b7d0-4c87406aa842",
-            "url": "https://www.argenprop.com/static-content/90865802/8bb22b90-482a-46bc-8310-85cb83c32e4f_u_small.jpg",
+            "id": "6aae62a8-eb35-4236-aba5-ca7bca87921e",
+            "url": "https://www.argenprop.com/static-content/90865802/c21d24c4-1d1e-4839-9e66-9d2aa9aa34b8_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "b909ff0f-82f4-45fb-9dca-1a70e29996f3",
-            "url": "https://www.argenprop.com/static-content/90865802/025e083c-732b-4bb8-b0bb-f39accf5f07b_u_small.jpg",
+            "id": "8000d612-2b04-471d-af48-ac94fcbc7880",
+            "url": "https://www.argenprop.com/static-content/90865802/8bb22b90-482a-46bc-8310-85cb83c32e4f_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "cfb73190-7e06-47b3-9384-71cab58ebd8f",
-            "url": "https://www.argenprop.com/static-content/90865802/aac1eba9-9d09-4e6b-bd6e-40270f263a10_u_small.jpg",
+            "id": "5d188701-e1a9-4503-a2a1-95f11443d687",
+            "url": "https://www.argenprop.com/static-content/90865802/025e083c-732b-4bb8-b0bb-f39accf5f07b_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "a1c92602-b07e-4295-a3ee-9f34eca9db60",
-            "url": "https://www.argenprop.com/static-content/90865802/d0424f1b-52c0-40c6-8bc1-b66288c45e05_u_small.jpg",
+            "id": "e9571d18-7403-4150-b0c4-b8f50730620e",
+            "url": "https://www.argenprop.com/static-content/90865802/aac1eba9-9d09-4e6b-bd6e-40270f263a10_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "854a8e5b-c42b-4ae7-b150-22bda79f74d9",
+            "url": "https://www.argenprop.com/static-content/90865802/d0424f1b-52c0-40c6-8bc1-b66288c45e05_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "fbab97d2-50d0-435f-8a90-005b14cbea1c",
+    "id": "0b9f1182-016c-4831-93ce-1151c9b95b7e",
     "direccion": "Wenceslao de Tata 4500, Piso 1, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60868,
-    "lng": -58.56336,
+    "lat": -34.60102,
+    "lng": -58.556634,
     "superficieTotalM2": 22,
     "superficieCubiertaM2": 22,
     "tipo": "oficina",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "R2b",
     "macrozona": null,
     "avisos": [
       {
-        "id": "253a5995-9733-4c2f-a53f-9b55d5fadd7c",
+        "id": "c6ec5613-d5d4-426f-8b45-f2e05ff2f869",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-1-ambiente--20722139",
         "titulo": "Alquiler de departamento 1 ambiente apto profesional con baulera en lado norte, caseros",
@@ -906,62 +1001,67 @@
         "operacion": "alquiler",
         "comercializadora": "Gabriela Aloise Propiedades",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:06.948Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "82b75101-d4d4-43fd-a306-a4254d0a82ac",
-            "url": "https://www.argenprop.com/static-content/93122702/2223f748-99ae-497b-ace7-9f1b3013fa33_u_small.jpg",
+            "id": "5659bd00-c9aa-40df-886e-ffa17fc42355",
+            "url": "https://www.argenprop.com/static-content/93122702/3b0dfd15-d372-44a6-9ecf-039f5cd5242b_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "fd69e88d-b289-4f7d-ae8b-c34ff0abd0c5",
-            "url": "https://www.argenprop.com/static-content/93122702/54d19739-0330-4519-96eb-f5b0f3f49114_u_small.jpg",
+            "id": "1567f900-056f-48dd-9bac-27aeb547950f",
+            "url": "https://www.argenprop.com/static-content/93122702/2223f748-99ae-497b-ace7-9f1b3013fa33_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "e06dab25-dc79-451d-b1d7-b3a94267b98f",
-            "url": "https://www.argenprop.com/static-content/93122702/16721f01-2121-4774-9225-3f73338eb4b9_u_small.jpg",
+            "id": "b75933c0-06e1-43f8-a228-e94eac13c89d",
+            "url": "https://www.argenprop.com/static-content/93122702/54d19739-0330-4519-96eb-f5b0f3f49114_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "8695eb2e-6152-4ec2-896c-2b03c824ac8d",
-            "url": "https://www.argenprop.com/static-content/93122702/c107345b-a6a7-43d9-bd3e-076c925ee0e8_u_small.jpg",
+            "id": "e7fe7c18-04ce-4602-a0b3-b2382c90b72f",
+            "url": "https://www.argenprop.com/static-content/93122702/16721f01-2121-4774-9225-3f73338eb4b9_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "df26a1f5-f6a7-4fd1-8a9e-c0859bf1af43",
-            "url": "https://www.argenprop.com/static-content/93122702/58a82642-22a4-44a4-80ac-8b2a8d507dc6_u_small.jpg",
+            "id": "bfcea371-3735-4b32-bbd3-93ba8e0e97e7",
+            "url": "https://www.argenprop.com/static-content/93122702/c107345b-a6a7-43d9-bd3e-076c925ee0e8_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "9dfdfb0f-3d1f-4986-912f-63381b27b11c",
-            "url": "https://www.argenprop.com/static-content/93122702/3b10bcee-63ca-46a0-8070-b97947d442a8_u_small.jpg",
+            "id": "4c98ea0f-22e1-41c7-bca2-fb8850eea114",
+            "url": "https://www.argenprop.com/static-content/93122702/58a82642-22a4-44a4-80ac-8b2a8d507dc6_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "11654641-bdde-4f54-a10a-624eaf6b52a5",
-            "url": "https://www.argenprop.com/static-content/93122702/1dbbea3c-c8b3-4f3a-bec6-3863b2bda851_u_small.jpg",
+            "id": "2ff90df8-3cde-4c4c-b72d-b32293684d50",
+            "url": "https://www.argenprop.com/static-content/93122702/3b10bcee-63ca-46a0-8070-b97947d442a8_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "097b07ea-ea13-4bd8-9814-2b735d8c07bb",
+            "url": "https://www.argenprop.com/static-content/93122702/1dbbea3c-c8b3-4f3a-bec6-3863b2bda851_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "f927e35c-0ca1-463f-8c94-1b03658dd801",
+    "id": "6dcbb84b-5e9f-4dcb-a803-402ad563fd4f",
     "direccion": "Aguero 2900, Piso 1, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60406,
-    "lng": -58.56642,
+    "lat": -34.612676,
+    "lng": -58.546796,
     "superficieTotalM2": 60,
     "superficieCubiertaM2": 60,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "C2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "72ef66de-d104-4978-a224-1fc714f58240",
+        "id": "26f887a3-223e-4fd2-a2b9-5f0cc18d6da7",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-3-ambientes--20044831",
         "titulo": "Alquiler de departamento 3 ambientes en caseros, tres de febrero",
@@ -970,62 +1070,67 @@
         "operacion": "alquiler",
         "comercializadora": "SERFER BIENES RAICES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.031Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "d171596a-e3c0-4104-8a2b-f27ba42fdbe7",
-            "url": "https://www.argenprop.com/static-content/13844002/f70aa9c4-bc00-42cf-9623-b4819a7b0763_u_small.jpg",
+            "id": "8ebb89d4-8cc7-40ac-9d09-d3996fa33d3b",
+            "url": "https://www.argenprop.com/static-content/13844002/b887cf82-5bec-47f8-9116-fca71f3f922c_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "aa4579aa-2cf0-4394-8b81-1ba640525b07",
-            "url": "https://www.argenprop.com/static-content/13844002/a1b27469-5362-4c1d-a4aa-805d55c19a5a_u_small.jpg",
+            "id": "e1525a08-db47-4390-b665-9be917e2b954",
+            "url": "https://www.argenprop.com/static-content/13844002/f70aa9c4-bc00-42cf-9623-b4819a7b0763_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "b2b5be76-4f28-450c-873b-83a80646a30c",
-            "url": "https://www.argenprop.com/static-content/13844002/5f2fd6ad-cfd0-46e9-91bc-15f53bbc7ff2_u_small.jpg",
+            "id": "361d45ec-d911-4cc3-9af0-ff30ec8a80fc",
+            "url": "https://www.argenprop.com/static-content/13844002/a1b27469-5362-4c1d-a4aa-805d55c19a5a_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "d39ac2e4-386f-4924-9bf2-a76e6a5dfbea",
-            "url": "https://www.argenprop.com/static-content/13844002/7c5a8a73-d410-462b-ad6f-56e8d0fefb61_u_small.jpg",
+            "id": "bcfc3fe8-8bf6-4a8e-ab6e-25dc4dda5d8f",
+            "url": "https://www.argenprop.com/static-content/13844002/5f2fd6ad-cfd0-46e9-91bc-15f53bbc7ff2_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "f9de5d29-879f-4f73-b48a-3b476a6932e5",
-            "url": "https://www.argenprop.com/static-content/13844002/e803b887-7f5c-44b1-9757-68f6740489b6_u_small.jpg",
+            "id": "a1af0670-746a-49aa-8584-77ba7a6c7b4f",
+            "url": "https://www.argenprop.com/static-content/13844002/7c5a8a73-d410-462b-ad6f-56e8d0fefb61_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "1d72daaf-a134-438c-8a07-a52cdb7b6bfd",
-            "url": "https://www.argenprop.com/static-content/13844002/d77d9364-8c49-4a8d-9aea-501afb663013_u_small.jpg",
+            "id": "69749a08-b1ab-4ef6-884b-7058b60fbc0f",
+            "url": "https://www.argenprop.com/static-content/13844002/e803b887-7f5c-44b1-9757-68f6740489b6_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "e315fc03-7558-4693-91c2-1290cff88dbc",
-            "url": "https://www.argenprop.com/static-content/13844002/fbf829e7-8128-4dcf-94ae-c76d11e9cada_u_small.jpg",
+            "id": "02da59ee-6edc-4113-b178-949966a5b5fe",
+            "url": "https://www.argenprop.com/static-content/13844002/d77d9364-8c49-4a8d-9aea-501afb663013_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "466d0254-d960-482d-bd3b-06e65a6f7fdf",
+            "url": "https://www.argenprop.com/static-content/13844002/fbf829e7-8128-4dcf-94ae-c76d11e9cada_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "81144110-67f9-4b88-8efb-60ce0d83fd13",
+    "id": "04525280-0779-4ee2-8911-118401d2eca3",
     "direccion": "Wenceslao De Tata 4500, Piso 7°, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60772,
-    "lng": -58.56366,
+    "lat": -34.600915,
+    "lng": -58.557101,
     "superficieTotalM2": 44,
     "superficieCubiertaM2": 44,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "R2b",
     "macrozona": null,
     "avisos": [
       {
-        "id": "eeba7198-7661-4ace-a457-894103974556",
+        "id": "9d8e42d6-6851-4f31-a097-ba0bc4f77238",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--20906915",
         "titulo": "Departamento de 2 ambientes en alquiler",
@@ -1034,54 +1139,59 @@
         "operacion": "alquiler",
         "comercializadora": "Gabriel Waisgold Propiedades CPI 8835  CSM 2367",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.032Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "c379ad42-a7d4-48ff-8709-5a3f52c030a3",
-            "url": "https://www.argenprop.com/static-content/51960902/6b7d32d4-7970-4af1-b20d-005c4681f103_u_small.jpg",
+            "id": "a554cc62-8ca3-4008-8d85-1226d60361fc",
+            "url": "https://www.argenprop.com/static-content/51960902/4e245741-c09a-4148-b04a-80d506905c82_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "e462b2bd-b56b-4bc0-a689-1194f138f37f",
-            "url": "https://www.argenprop.com/static-content/51960902/60af8e15-9ab9-42d8-bb56-c67f1e86185a_u_small.jpg",
+            "id": "41ee1e9c-b597-4c69-a2d6-eb07ce2577fd",
+            "url": "https://www.argenprop.com/static-content/51960902/6b7d32d4-7970-4af1-b20d-005c4681f103_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "c47239c8-7ebe-473e-9cbf-4bed5aed650f",
-            "url": "https://www.argenprop.com/static-content/51960902/3cff71bd-974b-44b5-a211-546d3e902c30_u_small.jpg",
+            "id": "d16eceb4-03c7-4534-b015-1e69271ed1c1",
+            "url": "https://www.argenprop.com/static-content/51960902/60af8e15-9ab9-42d8-bb56-c67f1e86185a_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "b67a2f65-4c30-47d2-a2c3-e4b41a964e5e",
-            "url": "https://www.argenprop.com/static-content/51960902/0b569213-bd68-422f-ac84-064a1886ab1f_u_small.jpg",
+            "id": "74e90c16-b5b0-4420-9e78-22b9f50118cd",
+            "url": "https://www.argenprop.com/static-content/51960902/3cff71bd-974b-44b5-a211-546d3e902c30_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "1ad81720-8d61-4de4-9bb3-21771ca53a20",
-            "url": "https://www.argenprop.com/static-content/51960902/61387253-df81-4f3f-bdec-e6bc05e0d46f_u_small.jpg",
+            "id": "845ffa72-beb4-4cfe-8c06-27a7eff7ae62",
+            "url": "https://www.argenprop.com/static-content/51960902/0b569213-bd68-422f-ac84-064a1886ab1f_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "2dd07bd4-6c71-4083-92ca-366ec979af32",
-            "url": "https://www.argenprop.com/static-content/51960902/9a49891a-7a3b-40ff-b54a-5c274fd87bc5_u_small.jpg",
+            "id": "3d7cfe93-8401-43df-9e2c-d049d6aa24f8",
+            "url": "https://www.argenprop.com/static-content/51960902/61387253-df81-4f3f-bdec-e6bc05e0d46f_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "55186140-01a2-4229-b7b2-c3701263cf78",
-            "url": "https://www.argenprop.com/static-content/51960902/c32b9fc9-ac8b-4391-9fb1-5f3fa2b5d5aa_u_small.jpg",
+            "id": "03d22250-8dbc-4e39-a6be-3a726ee49de2",
+            "url": "https://www.argenprop.com/static-content/51960902/9a49891a-7a3b-40ff-b54a-5c274fd87bc5_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "61fd380f-ed1e-4a71-a5f3-b259eaa40949",
+            "url": "https://www.argenprop.com/static-content/51960902/c32b9fc9-ac8b-4391-9fb1-5f3fa2b5d5aa_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "bc3b1ac9-8872-47a4-a032-acd73db7852d",
+    "id": "a102ee9d-b8a2-4dbd-87be-6670f683a076",
     "direccion": "Esteban Merlo 4500, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60352,
-    "lng": -58.56678,
+    "lat": -34.608276,
+    "lng": -58.56784,
     "superficieTotalM2": 41,
     "superficieCubiertaM2": 41,
     "tipo": "local",
@@ -1089,7 +1199,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "3a9b77d1-733c-4849-bcd4-443c3b8465dd",
+        "id": "3de457c8-df9b-430f-a591-7823ea4b0038",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-2-ambientes--19449073",
         "titulo": "Excelente departamento 2 ambientes, super luminoso",
@@ -1098,62 +1208,67 @@
         "operacion": "venta",
         "comercializadora": "ROGELIO MARTINS PROPIEDADES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.113Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "0d19d09c-39c1-49b4-90aa-7f812481d9e9",
-            "url": "https://www.argenprop.com/static-content/37094491/bcc7c0df-492c-43b4-a2d0-d49d44fe12e7_u_small.jpg",
+            "id": "dc5baf7e-cd9c-45a8-990b-f84d65568e28",
+            "url": "https://www.argenprop.com/static-content/37094491/372d1ee1-7b46-421e-a772-7eed5f12c267_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "e9727978-bab9-4168-934b-b96b103116a7",
-            "url": "https://www.argenprop.com/static-content/37094491/d488a08d-29c2-4d01-98b1-7406a11ec823_u_small.jpg",
+            "id": "35a3bb7e-b980-4612-9ce6-006472d6876f",
+            "url": "https://www.argenprop.com/static-content/37094491/bcc7c0df-492c-43b4-a2d0-d49d44fe12e7_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "6f87d681-3465-4387-bcf9-be1490efc0f2",
-            "url": "https://www.argenprop.com/static-content/37094491/062f8a9e-5c1a-479a-b97a-7bb85f10f5dd_u_small.jpg",
+            "id": "0dec1ec3-aaaf-4813-9e02-a5d084240512",
+            "url": "https://www.argenprop.com/static-content/37094491/d488a08d-29c2-4d01-98b1-7406a11ec823_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "5d907c32-a2b8-471b-9a5f-a6c96176cb18",
-            "url": "https://www.argenprop.com/static-content/37094491/761a8602-9432-4048-8974-fc9a2ad2c8fb_u_small.jpg",
+            "id": "193dc48d-16d2-43fd-bb2a-ffa76ced719a",
+            "url": "https://www.argenprop.com/static-content/37094491/062f8a9e-5c1a-479a-b97a-7bb85f10f5dd_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "c6ee449d-69f8-4070-a66c-7471dc531c8f",
-            "url": "https://www.argenprop.com/static-content/37094491/25a51fba-b5cc-4d96-9a6e-b930c37052f1_u_small.jpg",
+            "id": "4f640410-c64e-4c5d-a842-fe45c5531a6e",
+            "url": "https://www.argenprop.com/static-content/37094491/761a8602-9432-4048-8974-fc9a2ad2c8fb_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "06affa36-7a33-4f26-8b59-622bf50d3625",
-            "url": "https://www.argenprop.com/static-content/37094491/abf3cb9f-c1e2-42e4-9311-03e2ffb10072_u_small.jpg",
+            "id": "27195337-e460-4d52-9045-5645adc3f9da",
+            "url": "https://www.argenprop.com/static-content/37094491/25a51fba-b5cc-4d96-9a6e-b930c37052f1_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "e8111f2a-7f19-41bd-b23e-c715bc07ea10",
-            "url": "https://www.argenprop.com/static-content/37094491/db5170d1-df83-471f-913a-8703faa05636_u_small.jpg",
+            "id": "33155577-a2ed-46b4-9dd0-f05e0ed1ed1d",
+            "url": "https://www.argenprop.com/static-content/37094491/abf3cb9f-c1e2-42e4-9311-03e2ffb10072_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "c1ce06ef-6c3b-453f-b7bd-5c4511ca16b0",
+            "url": "https://www.argenprop.com/static-content/37094491/db5170d1-df83-471f-913a-8703faa05636_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "5a82e7a2-0db1-4371-9f58-d1eed9f8cdff",
+    "id": "374d1345-5a9a-4d57-ae25-3e45b5abaf9d",
     "direccion": "Olavarria 2600, Piso 2°, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60886,
-    "lng": -58.56222,
+    "lat": -34.605269,
+    "lng": -58.571032,
     "superficieTotalM2": 32,
     "superficieCubiertaM2": 32,
     "tipo": "local",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "C2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "0353aedc-35e2-43b7-a6d9-b496a4b18b0c",
+        "id": "7d995aff-ddce-410c-bfff-561729a6e6f0",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/departamento-en-alquiler-en-caseros-1-ambiente--20878069",
         "titulo": "Departamento en alquiler - caseros",
@@ -1162,54 +1277,59 @@
         "operacion": "alquiler",
         "comercializadora": "Mazorra Propiedades",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.195Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "1bb12c81-c344-4f78-b21c-fb92b7ebe98a",
-            "url": "https://www.argenprop.com/static-content/96087802/c4e2ac78-7e2b-4699-9a1a-aed6999c91fb_u_small.jpg",
+            "id": "c9081c92-4812-4cc8-8752-9943e9d711b1",
+            "url": "https://www.argenprop.com/static-content/96087802/322e21b8-f292-43d4-9ded-942345d291d8_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "3f72aec3-c198-4eff-b54f-3804b8025ec7",
-            "url": "https://www.argenprop.com/static-content/96087802/529b1d5f-0e88-474b-93c8-41b2b1c42cdf_u_small.jpg",
+            "id": "5aaf04c4-9f30-44af-bdcf-e11cec0958ec",
+            "url": "https://www.argenprop.com/static-content/96087802/c4e2ac78-7e2b-4699-9a1a-aed6999c91fb_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "0f062061-0513-4da9-98c4-d58493ce8fa2",
-            "url": "https://www.argenprop.com/static-content/96087802/34e33f13-feed-441d-93cd-614b8991a4c2_u_small.jpg",
+            "id": "c85cd4c5-7ffd-4e1f-87cd-097a87fa1d2f",
+            "url": "https://www.argenprop.com/static-content/96087802/529b1d5f-0e88-474b-93c8-41b2b1c42cdf_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "7d2a9808-c673-4e8d-81ff-ea882f9ef671",
-            "url": "https://www.argenprop.com/static-content/96087802/131dd0d8-2e17-4b52-beba-a6b26af93dd7_u_small.jpg",
+            "id": "7f8b55c5-6cea-4915-903c-5ec75c8995e7",
+            "url": "https://www.argenprop.com/static-content/96087802/34e33f13-feed-441d-93cd-614b8991a4c2_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "4d078101-9284-4f97-b55d-1882a8e37af5",
-            "url": "https://www.argenprop.com/static-content/96087802/ea5dadf1-7543-48cf-9d8a-63cf02b4ca83_u_small.jpg",
+            "id": "0b451f07-4a45-4547-bc1a-ab52a7735d7d",
+            "url": "https://www.argenprop.com/static-content/96087802/131dd0d8-2e17-4b52-beba-a6b26af93dd7_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "239a42f9-648a-4921-8bd6-243fb870e1c0",
-            "url": "https://www.argenprop.com/static-content/96087802/815dd0ac-b6ec-46aa-9a9e-1d0db090f167_u_small.jpg",
+            "id": "0c1038a0-3b30-4b45-8017-013623a9d39e",
+            "url": "https://www.argenprop.com/static-content/96087802/ea5dadf1-7543-48cf-9d8a-63cf02b4ca83_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "80b659d7-7b37-4b64-a2a8-5e5f17d5c37d",
-            "url": "https://www.argenprop.com/static-content/96087802/731d62c1-91c5-4a86-a30e-b90d32513517_u_small.jpg",
+            "id": "1e1fddb2-e3ce-4045-884f-8807b214f48c",
+            "url": "https://www.argenprop.com/static-content/96087802/815dd0ac-b6ec-46aa-9a9e-1d0db090f167_u_small.jpg",
             "orden": 6
+          },
+          {
+            "id": "3ccfee31-d14c-4144-a46b-00422c147846",
+            "url": "https://www.argenprop.com/static-content/96087802/731d62c1-91c5-4a86-a30e-b90d32513517_u_small.jpg",
+            "orden": 7
           }
         ]
       }
     ]
   },
   {
-    "id": "e298c39f-e1fc-4ba0-83a0-33480868c2b3",
+    "id": "d874dfcb-56e1-4a01-b8f0-94d392220490",
     "direccion": "BELGICA 2700, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60868,
-    "lng": -58.56558,
+    "lat": -34.612653,
+    "lng": -58.543253,
     "superficieTotalM2": 850,
     "superficieCubiertaM2": 120,
     "tipo": "terreno",
@@ -1217,7 +1337,7 @@
     "macrozona": null,
     "avisos": [
       {
-        "id": "533c1183-0d5b-4786-8ebf-bc6f8889b321",
+        "id": "34ea41ff-2556-4cc4-b675-a6596a068b03",
         "fuente": "argenprop",
         "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--19799635",
         "titulo": "Lote / Terreno comercial e industrial",
@@ -1226,56 +1346,683 @@
         "operacion": "alquiler",
         "comercializadora": "SERFER BIENES RAICES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.291Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "4ab753d3-2695-4a51-a04b-fa34f2911679",
-            "url": "https://www.argenprop.com/static-content/53699791/e4f18895-ca18-446c-b47a-c3af59ee30fb_u_small.jpg",
+            "id": "64153f47-b77f-4757-bbda-dfabfe86f5dc",
+            "url": "https://www.argenprop.com/static-content/53699791/ff3551b8-e8ac-43dc-99d6-d7f0a2623e34_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "ccc5eda6-9698-451d-9029-1173e492a48c",
-            "url": "https://www.argenprop.com/static-content/53699791/91053e23-0667-46d3-bd2b-2e0ab0980511_u_small.jpg",
+            "id": "05e3a03f-bd0a-446f-b487-9e67e894bc73",
+            "url": "https://www.argenprop.com/static-content/53699791/e4f18895-ca18-446c-b47a-c3af59ee30fb_u_small.jpg",
             "orden": 1
+          },
+          {
+            "id": "e9d10700-44a1-47c0-8666-001d89ee072d",
+            "url": "https://www.argenprop.com/static-content/53699791/91053e23-0667-46d3-bd2b-2e0ab0980511_u_small.jpg",
+            "orden": 2
           }
         ]
       }
     ]
   },
   {
-    "id": "d7d6b6d3-28a0-4bc4-be14-84cc2f57a208",
+    "id": "43b8cf50-2a88-40bb-9e88-25961fa45015",
     "direccion": "Peru 2900, Caseros",
     "localidad": "Caseros",
-    "lat": -34.6085,
-    "lng": -58.56408,
-    "superficieTotalM2": 450,
-    "superficieCubiertaM2": 400,
+    "lat": -34.611552,
+    "lng": -58.549922,
+    "superficieTotalM2": 300,
+    "superficieCubiertaM2": 300,
+    "tipo": "galpon",
+    "zonaCodigo": "C2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "1a0410c8-3e4d-4749-b99b-307cf51f2559",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20891002",
+        "titulo": "Galpón 300m2 en planta alta x escalera",
+        "precio": 490000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "Todo Galpones",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.375Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "70ae38f0-435d-4d23-b81f-98ad07236020",
+            "url": "https://www.argenprop.com/static-content/20019802/de5b556f-3bb6-4fbc-b8e7-d42f16ac631f_u_small.jpg",
+            "orden": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "43ffd136-00e3-429c-af8f-89d7ec118202",
+    "direccion": "Av. Campo de Mayo 8000, Loma Hermosa",
+    "localidad": "Loma Hermosa",
+    "lat": -34.566332,
+    "lng": -58.603565,
+    "superficieTotalM2": 2880,
+    "superficieCubiertaM2": 2880,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "d17ab9f1-bd23-4da4-aa33-0963fa2c184b",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-loma-hermosa--20638778",
+        "titulo": "Depósito en alquiler de 2.280m2 - loma hermosa",
+        "precio": 12550,
+        "moneda": "USD",
+        "operacion": "alquiler",
+        "comercializadora": "LABBATE GRECO SA -SERGIO FLORES – 3020  ROSENDO VIGNOLO – 3030",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.461Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "07320e66-cfed-4909-9c42-90cb5aad0ee2",
+            "url": "https://www.argenprop.com/static-content/87783602/eb083162-894a-4707-b339-3c7e081075dc_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "a0ed78e1-3e3c-4e44-9628-173acd29a9d7",
+            "url": "https://www.argenprop.com/static-content/87783602/e12005b9-cba7-4e50-bbc2-49fa17227d42_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "a913dd09-6303-47fa-b45c-035e6018f937",
+            "url": "https://www.argenprop.com/static-content/87783602/33e51637-55cb-4f26-a1bc-d9f0184f4e71_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "b3f7de1e-f9b4-46fd-8c50-a228410b1875",
+            "url": "https://www.argenprop.com/static-content/87783602/2d47bed9-9df3-4c7c-9fa3-ba17e8156fc5_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9166c27c-87d5-4609-bd8b-8c1e4905098f",
+    "direccion": "Martín De Alzaga 3000, Caseros",
+    "localidad": "Caseros",
+    "lat": -34.608506,
+    "lng": -58.565884,
+    "superficieTotalM2": 600,
+    "superficieCubiertaM2": 600,
+    "tipo": "galpon",
+    "zonaCodigo": "C1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "17a77fae-8471-42fe-ad7a-a39214fe3382",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20687292",
+        "titulo": "Alquilo galpon en caseros de 1000 m f: 10419",
+        "precio": 6000000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "NORBERTO GONZALEZ PROPIEDADES",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.546Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "07b77c9c-e880-4b81-ab19-299e9b0ed34f",
+            "url": "https://www.argenprop.com/static-content/29278602/ba85117f-c20d-4d3e-8ba3-ff8a233a4ff4_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "be579362-5559-4f3d-be0a-319909bf740c",
+            "url": "https://www.argenprop.com/static-content/29278602/2c1a2d4d-669f-4e00-ac12-f4260384ca2f_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "35a273cc-acd4-4cfe-b7a2-1bc261fd97ed",
+            "url": "https://www.argenprop.com/static-content/29278602/f028adda-ac22-49c7-8313-a11c87e25ada_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "ad635781-932a-41fb-9c9b-4067c25f5b1b",
+            "url": "https://www.argenprop.com/static-content/29278602/1a418aee-f647-41b2-837c-c9b88df2c23d_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eb50cdc4-fa28-4bba-bb5b-afd66322bbef",
+    "direccion": "Diagonal San Martin 5800, Loma Hermosa",
+    "localidad": "Loma Hermosa",
+    "lat": -34.569366,
+    "lng": -58.603459,
+    "superficieTotalM2": 768,
+    "superficieCubiertaM2": 768,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "a0c48d6d-a3ba-44a2-9a47-707b97f0fff2",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-loma-hermosa--20699629",
+        "titulo": "Alquiler de galpón en loma hermosa, tres de febrero - 875m2 totales",
+        "precio": 5200,
+        "moneda": "USD",
+        "operacion": "alquiler",
+        "comercializadora": "LABBATE GRECO SA -SERGIO FLORES – 3020  ROSENDO VIGNOLO – 3030",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.628Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "148dc63b-dce5-4879-ae1d-dce72450766a",
+            "url": "https://www.argenprop.com/static-content/92699602/6457d372-1c23-442a-b2a4-dc52ddeffeee_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "e91e335c-9219-4daa-b7f4-dab049ade3b5",
+            "url": "https://www.argenprop.com/static-content/92699602/ad65a054-6498-499a-bc47-686408639419_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "938d664c-7c2d-4abf-9197-e81e6b0035bc",
+            "url": "https://www.argenprop.com/static-content/92699602/db56b06a-5f6f-4979-9db4-4462452debbd_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "7f0ae32e-b235-4030-a2bc-d3bb76684eed",
+            "url": "https://www.argenprop.com/static-content/92699602/6e1d67d2-0254-431a-8387-703429d54b19_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1b1e7f8d-ff5f-4225-aa77-1f7f69646d15",
+    "direccion": "Cocchiararo 5000, Caseros",
+    "localidad": "Caseros",
+    "lat": -34.618191,
+    "lng": -58.56639,
+    "superficieTotalM2": 307,
+    "superficieCubiertaM2": 307,
     "tipo": "galpon",
     "zonaCodigo": "RMI2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "8affeb56-e39e-418f-8dc5-e16b9735c5f2",
+        "id": "f49a5fd9-e402-4eea-9ae5-099c0abc1821",
         "fuente": "argenprop",
-        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20891002",
-        "titulo": "Galpón 300m2 en planta alta x escalera",
-        "precio": 850000,
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20712648",
+        "titulo": "Galpon . perciana. dos porton. caseros",
+        "precio": 1700000,
         "moneda": "ARS",
         "operacion": "alquiler",
-        "comercializadora": "Todo Galpones",
+        "comercializadora": "OMAR MARTINEZ PROPIEDADES",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.714Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "f1195bb4-e5ba-437e-ae80-9ae2727eb721",
-            "url": "/mock/inmuebles/d7d6b6d3-28a0-4bc4-be14-84cc2f57a208-1.svg",
+            "id": "e9a03054-c4a2-4936-a697-ee074a9c5e59",
+            "url": "https://www.argenprop.com/static-content/84621702/050930bd-4487-489e-9062-bc18edc78af7_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "db156e58-0533-46ef-ae1c-208201a03812",
-            "url": "/mock/inmuebles/d7d6b6d3-28a0-4bc4-be14-84cc2f57a208-2.svg",
+            "id": "c58a6021-db26-424e-b5ab-de0cb98ba635",
+            "url": "https://www.argenprop.com/static-content/84621702/c7af725c-42be-4501-bf8c-7189183c2d39_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "eb531093-229a-4006-9d85-4ad7e367a601",
+            "url": "https://www.argenprop.com/static-content/84621702/4d3ec5c6-d8fd-42d0-8ad7-a589b50578d1_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "5d597761-d2a0-45a5-8eec-35278450a4da",
+            "url": "https://www.argenprop.com/static-content/84621702/edb7bcb0-3686-41c1-a549-8b5cfda48468_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5eed0e2b-a6be-47e9-a677-474419d324ad",
+    "direccion": "Angel Pini  al 5100 , Caseros",
+    "localidad": "Caseros",
+    "lat": -34.607895,
+    "lng": -58.56752,
+    "superficieTotalM2": 85,
+    "superficieCubiertaM2": 85,
+    "tipo": "galpon",
+    "zonaCodigo": "C1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "351689a0-a021-43f7-b176-caae0bdab3ed",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20719106",
+        "titulo": "Alquiler de galpon en caseros",
+        "precio": 1500000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "Corredor Norte Bienes Raices",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.799Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "6f77b937-8bce-4d34-abb8-e3af8dc95841",
+            "url": "https://www.argenprop.com/static-content/60191702/39a26cf7-178d-4a7c-adac-e7d86e6926e2_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "ad24dbdd-4b41-4390-9a10-1412f3ba2be5",
+            "url": "https://www.argenprop.com/static-content/60191702/089044fa-6ef3-4eb4-9bf9-8837f27aed26_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "86ceec1b-dda4-43cd-971b-b65bcd9cdeb2",
+            "url": "https://www.argenprop.com/static-content/60191702/7db56c86-2fda-4f77-af60-810fdcf172dc_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "db86b164-32f3-4e93-8a4f-0f5a1a527269",
+            "url": "https://www.argenprop.com/static-content/60191702/c07bd502-b40e-44e1-b17a-918eca007b9d_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3b8e4b96-139b-4f03-a3bb-e13e93d15d30",
+    "direccion": "MARCELO T DE ALVEAR al 3200 , Caseros",
+    "localidad": "Caseros",
+    "lat": -34.61802,
+    "lng": -58.543595,
+    "superficieTotalM2": 320,
+    "superficieCubiertaM2": 320,
+    "tipo": "galpon",
+    "zonaCodigo": "C2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "1a52b396-887a-40a4-b3ef-2c27f4d5a337",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20720253",
+        "titulo": "Galpón 320m² con oficina, 2 baños, fuerza motriz en caseros",
+        "precio": 3200000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "INMOBILIARIA GILGES",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.881Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "e5eb4e5c-69fe-4e4c-82c2-fa0aef264634",
+            "url": "https://www.argenprop.com/static-content/35202702/6a55d968-e2e7-45ed-9c01-82fe1937880d_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "9e929824-2bd0-40e3-93d6-1054a91aeb93",
+            "url": "https://www.argenprop.com/static-content/35202702/b759fa82-5fc3-4fbb-8978-03256aacbdf1_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "b7c3ae3e-0506-45eb-8317-7c0cdf8e0152",
+            "url": "https://www.argenprop.com/static-content/35202702/b37bc86b-3b3a-4656-aa27-0af96f28d5e1_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "ace4db15-6609-4f8d-94c4-7c6a5ef7b1a1",
+            "url": "https://www.argenprop.com/static-content/35202702/43e3dbce-cefd-4fd9-9288-a1401f588d7a_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aa46caca-0a3b-42af-ac64-5f92885ef976",
+    "direccion": "Ingeniero Pereyra 3400, Ciudadela",
+    "localidad": "Ciudadela",
+    "lat": -34.634709,
+    "lng": -58.541688,
+    "superficieTotalM2": 198,
+    "superficieCubiertaM2": 198,
+    "tipo": "galpon",
+    "zonaCodigo": "C1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "4999f28a-9e10-4d5d-ae1a-5b4e06c0a4f4",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-ciudadela--20747322",
+        "titulo": "Galpón en alquiler en ciudadela",
+        "precio": 950000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "OVEJERO INMOBILIARIA",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:07.964Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "f23c7981-c328-4dd1-b102-acbf474f344f",
+            "url": "https://www.argenprop.com/static-content/22374702/bc512bad-582c-4955-bdb8-1b96d54191a1_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "8022b97e-7d56-4b2e-8966-c842292505ff",
+            "url": "https://www.argenprop.com/static-content/22374702/6ce8ac8c-2c6b-4841-8028-6041a2aefbc8_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "84bfb6b1-a265-454e-a803-d9cce82eafa0",
+            "url": "https://www.argenprop.com/static-content/22374702/72a31b44-ecb7-4441-b17e-5b5d12666c4b_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "c2d0c466-f750-48b4-b647-cf32084dec95",
+            "url": "https://www.argenprop.com/static-content/22374702/982f1415-d0cd-4ac5-8328-a7c36a46d347_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "37b20b9a-db70-4ff7-9f12-9c15b6fb7f31",
+    "direccion": "Rebizzo 5400, Caseros",
+    "localidad": "Caseros",
+    "lat": -34.612711,
+    "lng": -58.573298,
+    "superficieTotalM2": 500,
+    "superficieCubiertaM2": 500,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "473d657b-59b1-4a7c-814f-b15ee8cc2c48",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20784986",
+        "titulo": "Alquiler galpón 500 m2 excelente zona, en caseros",
+        "precio": 2600000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "OMAR MARTINEZ PROPIEDADES",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.053Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "f1d1ba9b-8b2b-43b1-bf4c-3d374360e71c",
+            "url": "https://www.argenprop.com/static-content/68948702/e07e2577-c706-498c-b431-9c08b2b1ce9e_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "1fa561ff-350e-437c-bfc5-508e804ea8b0",
+            "url": "https://www.argenprop.com/static-content/68948702/ead24700-8ead-4e47-acd5-4439f787124d_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "9dff3871-d553-46c0-80da-08c4f686dbec",
+            "url": "https://www.argenprop.com/static-content/68948702/8c1737ac-bfd4-4364-8c35-cfdba627a941_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "a09210ae-94f5-4a42-b989-6c2b6df4fe9b",
+            "url": "https://www.argenprop.com/static-content/68948702/81852658-ab4d-45cf-a185-7dec3d07942b_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a4df6c58-a917-451a-966a-47964e603e7e",
+    "direccion": "Sgto. Díaz 8194, B1657 Pablo Podestá, Provincia de Buenos Aires , Pablo Podesta",
+    "localidad": "Pablo Podestá",
+    "lat": -34.581509,
+    "lng": -58.603037,
+    "superficieTotalM2": 4800,
+    "superficieCubiertaM2": 4800,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "0a45893e-dadf-4c93-8682-93f4daefb76e",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-pablo-podesta--20787512",
+        "titulo": "Alquiler nave industrial 5200 m² premium aaa en pablo podestá",
+        "precio": 27500,
+        "moneda": "USD",
+        "operacion": "alquiler",
+        "comercializadora": "Fabian Achaval Propiedades",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.135Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "91074feb-dbc3-4cc5-9882-b1fdab7111c6",
+            "url": "https://www.argenprop.com/static-content/21578702/afafeb3a-4697-4f72-9300-9f3ebba4c699_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "b7f27de3-41e4-4f56-9172-2e94cf9298d5",
+            "url": "https://www.argenprop.com/static-content/21578702/2faab4ff-52c6-4aae-a406-086f9d1cdd13_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "473c7267-bb4f-40bc-9bf5-c457c4c45cfe",
+            "url": "https://www.argenprop.com/static-content/21578702/9d7878b6-45da-4282-9b9b-3db9a57ccdf8_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "bc23eb01-b480-42a2-aa11-9ca1a536b736",
+            "url": "https://www.argenprop.com/static-content/21578702/96af4c7e-7e41-47df-8961-bd0249467d18_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f83c2f03-16b5-46ea-a0a0-ea24ce9ef7d3",
+    "direccion": "Esteban Merlo 5600, Caseros",
+    "localidad": "Caseros",
+    "lat": -34.606697,
+    "lng": -58.566489,
+    "superficieTotalM2": 450,
+    "superficieCubiertaM2": 450,
+    "tipo": "galpon",
+    "zonaCodigo": "C1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "9891d225-8526-4082-ab2a-09bb630927bb",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--19653850",
+        "titulo": "Galpón en alquiler | entrada de camión | caseros",
+        "precio": 3500000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "Burroso Negocios Inmobiliarios",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.226Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "900acde8-1a96-4181-a4be-135ce37ef006",
+            "url": "https://www.argenprop.com/static-content/05835691/dc422245-41a3-4f0e-827e-41d5b39ad532_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "026d82d5-c738-44fc-b31b-473c820ef905",
+            "url": "https://www.argenprop.com/static-content/05835691/23e37a2f-8c06-4a19-a3a0-2483dcfe4903_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "709c3b89-481d-454a-9dc1-94939c366bf9",
+            "url": "https://www.argenprop.com/static-content/05835691/fd498c66-6e5d-4096-89f6-df17d7a57815_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "87d5fe6f-4035-4255-98e5-e43913358bad",
+            "url": "https://www.argenprop.com/static-content/05835691/d4ecbc97-de0a-44a5-94d4-870cdf48be8f_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0017045f-a61e-4664-91b4-faddca94ba1b",
+    "direccion": "Angel Pini 4700, Caseros",
+    "localidad": "Caseros",
+    "lat": -34.6109,
+    "lng": -58.565831,
+    "superficieTotalM2": 1000,
+    "superficieCubiertaM2": 1000,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "6df6726e-ff6d-4795-88f9-f77230ee8741",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20623379",
+        "titulo": "Galpón en alquiler 1000 m2 en caseros",
+        "precio": 6000000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "Burroso Negocios Inmobiliarios",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.304Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "2e1e2818-ebbd-453b-a254-260d8b57710b",
+            "url": "https://www.argenprop.com/static-content/97332602/ebaef5b9-2ce0-414d-abb8-7f84338e5d4c_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "b099f398-def0-469a-a6fc-455ddfd03e9c",
+            "url": "https://www.argenprop.com/static-content/97332602/4e068af0-0a3c-404e-ace0-1f30622e8eb6_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "8abba8a1-2f9b-4039-8be7-53961a55ae98",
+            "url": "https://www.argenprop.com/static-content/97332602/3b2ecf4f-8875-4ffa-9f7e-f6286aad17a3_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "d42a237b-2f8a-4cec-afe8-4357403e1111",
+            "url": "https://www.argenprop.com/static-content/97332602/74e2d401-6b8c-4d89-bcf5-245420065dfa_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8a199148-990e-42ec-b8cf-f9a120cb98b3",
+    "direccion": "Brandsen 4600, Ciudadela",
+    "localidad": "Ciudadela",
+    "lat": -34.626514,
+    "lng": -58.557822,
+    "superficieTotalM2": 540,
+    "superficieCubiertaM2": 540,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "4d526d96-6193-49a6-a948-7cba20259a1a",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-ciudadela--20630834",
+        "titulo": "Galpón en alquiler 540 m2 en ciudadela",
+        "precio": 3800000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "Burroso Negocios Inmobiliarios",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.390Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "e16cfc05-a3b0-4654-9d8c-3ec687f9e6fd",
+            "url": "https://www.argenprop.com/static-content/43803602/1a07aa65-7e15-4589-9496-74042f714d10_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "de98a03b-6756-4ded-9bca-9b7ab64b9805",
+            "url": "https://www.argenprop.com/static-content/43803602/a7e20330-460a-4a89-ad3c-8042c45dc3ae_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "c2bd3e8f-5fcd-4935-a09b-2daabf2e4c96",
+            "url": "https://www.argenprop.com/static-content/43803602/86be6e12-4a88-4b31-a38e-189069c14181_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "8a46e506-4ec5-4ad5-879d-ceecafb93b1c",
+            "url": "https://www.argenprop.com/static-content/43803602/93edf032-95f9-45aa-a210-0ae0373e9d8b_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "e4e05cbf-dfa7-4b3c-85ff-b8ea362c24b9",
+    "direccion": "Av. Bernabe Marquez al 1520 , Pablo Podesta",
+    "localidad": "Pablo Podestá",
+    "lat": -34.582999,
+    "lng": -58.611134,
+    "superficieTotalM2": 1980,
+    "superficieCubiertaM2": 1980,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "42ad7d79-fe3e-4c79-8cbd-8dcbc4ecc3ee",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-pablo-podesta--20834259",
+        "titulo": "Alquiler galpon con playa de maniobra",
+        "precio": 11900,
+        "moneda": "USD",
+        "operacion": "alquiler",
+        "comercializadora": "FRAME",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.477Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "87672e32-2793-4786-8be1-cbdf3ab27daa",
+            "url": "https://www.argenprop.com/static-content/95243802/fab03a84-9355-4640-b018-a8ccdaeec51c_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "2936c024-4df5-4459-b403-490b767bfa6b",
+            "url": "https://www.argenprop.com/static-content/95243802/4897332b-0572-4007-acb7-22a71839e51f_u_small.jpg",
             "orden": 1
           }
         ]
@@ -1283,132 +2030,396 @@
     ]
   },
   {
-    "id": "ea19dfc5-bfec-478d-9def-e8cdc61ce262",
-    "direccion": "Formosa 2600, Ramos Mejía",
-    "localidad": "Caseros",
-    "lat": -34.60712,
-    "lng": -58.56738,
-    "superficieTotalM2": 60,
-    "superficieCubiertaM2": 60,
+    "id": "9dbb62d7-1fa5-41d3-acf0-fdfac0c2d3fa",
+    "direccion": "Av. Marquez al 1600 , Pablo Podesta",
+    "localidad": "Pablo Podestá",
+    "lat": -34.582734,
+    "lng": -58.610731,
+    "superficieTotalM2": 4927,
+    "superficieCubiertaM2": 4927,
     "tipo": "galpon",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "RMI1",
     "macrozona": null,
     "avisos": [
       {
-        "id": "fbc5f0c6-879b-48a7-834f-77f705409b34",
+        "id": "89b40001-c8cf-481d-8493-cc7c44227848",
         "fuente": "argenprop",
-        "url": "https://www.argenprop.com/galpon-en-alquiler-en-ramos-mejia--12778317",
-        "titulo": "Deposito - ramos mejia",
-        "precio": 500000,
-        "moneda": "ARS",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-pablo-podesta--20834273",
+        "titulo": "Galpón en alquiler en predio - pablo podesta",
+        "precio": 29500,
+        "moneda": "USD",
         "operacion": "alquiler",
-        "comercializadora": "PAOLA IBARRA PROPIEDADES",
+        "comercializadora": "FRAME",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.561Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "6689bb58-471b-452e-9eaf-4ccdcd4599f9",
-            "url": "https://www.argenprop.com/static-content/71387721/d74a4d27-f3d5-46ac-96b1-3f17b738435d_u_small.jpg",
+            "id": "ef81890d-1a5e-44b8-95e0-f691bd0f9dd1",
+            "url": "https://www.argenprop.com/static-content/37243802/7fef975a-ebe4-4b25-adf4-9b99f8915ad4_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "4bce30f5-62c2-4012-8b53-c39579dbbdd4",
-            "url": "https://www.argenprop.com/static-content/71387721/eab411ff-ad13-47d7-98fc-735c8bc5255f_u_small.jpg",
+            "id": "c1ba912d-6087-4bc0-a35f-44f6d9fbe92b",
+            "url": "https://www.argenprop.com/static-content/37243802/c7779f7a-9600-4fe7-b874-5b4f4d3fb992_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "c4dd0f6d-3511-4590-9d89-9723b220afb1",
-            "url": "https://www.argenprop.com/static-content/71387721/5de6e202-d7ea-4e22-a5c7-da9dff224499_u_small.jpg",
+            "id": "622508e5-9c99-4199-9927-42efe32276cb",
+            "url": "https://www.argenprop.com/static-content/37243802/56dba891-5e36-4c40-a7d3-ce52d2bc997f_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "98b6c91a-49f5-4eda-ad05-bd26ac853b29",
-            "url": "https://www.argenprop.com/static-content/71387721/c0191611-2b4d-4c6f-b77a-b24c97a704f6_u_small.jpg",
+            "id": "ae6a85c8-c5a0-4153-a975-73579c3e01e3",
+            "url": "https://www.argenprop.com/static-content/37243802/474071a6-514d-4e0f-9f13-6f4333c646c3_u_small.jpg",
             "orden": 3
-          },
-          {
-            "id": "b5ae3929-fdee-4574-9580-915eeb8d808d",
-            "url": "https://www.argenprop.com/static-content/71387721/31ba39bf-e533-4219-8e6c-09f222170dcc_u_small.jpg",
-            "orden": 4
-          },
-          {
-            "id": "b9a6167b-1bac-4c3d-9dbc-659ba12afffc",
-            "url": "https://www.argenprop.com/static-content/71387721/91b82927-8c2f-4540-88ac-a2f8c8389242_u_small.jpg",
-            "orden": 5
-          },
-          {
-            "id": "5f20cdf9-94a3-46ab-ab52-5bf9f812fe83",
-            "url": "https://www.argenprop.com/static-content/71387721/982ae48e-81d9-40f4-870d-0f535d60a1ed_u_small.jpg",
-            "orden": 6
           }
         ]
       }
     ]
   },
   {
-    "id": "9e1e8083-e185-464b-ab3e-475f7e42d929",
-    "direccion": "Yerbal 300, Ramos Mejía",
+    "id": "16623781-573d-402e-b42c-ad8d473edcb2",
+    "direccion": "Potosí 1500, Caseros",
     "localidad": "Caseros",
-    "lat": -34.60628,
-    "lng": -58.5651,
-    "superficieTotalM2": 32,
-    "superficieCubiertaM2": 32,
+    "lat": -34.610439,
+    "lng": -58.568029,
+    "superficieTotalM2": 650,
+    "superficieCubiertaM2": 650,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "7367a574-53fb-479a-9cfb-45fe37cf3367",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20834944",
+        "titulo": "Alquiler galpon comercial pa+pb 650 m2 - caseros",
+        "precio": 4400000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "REMAX Data Work",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.643Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "7d4a8f9a-28fc-4176-8c1c-a6c44181ec8b",
+            "url": "https://www.argenprop.com/static-content/44943802/a376ce0c-630d-4168-8b55-a6add05dbac8_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "27424d2b-88fd-4c44-bf84-98dab039e814",
+            "url": "https://www.argenprop.com/static-content/44943802/01054c3c-1a9d-4e91-9b38-cd0bde7d4f18_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "d6a03bd8-7748-419f-8f3a-2e5f43154898",
+            "url": "https://www.argenprop.com/static-content/44943802/2f224d0a-1782-4365-a629-a727124a1a9c_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "0f54f9f4-5603-4382-8871-495489786b95",
+            "url": "https://www.argenprop.com/static-content/44943802/5538a8e5-1e54-4417-99f5-11ca85c5db53_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "570459bd-da79-4b1f-a2a4-77a74a785355",
+    "direccion": "General Manuel Belgrano 4000, Caseros",
+    "localidad": "Caseros",
+    "lat": -34.609999,
+    "lng": -58.565831,
+    "superficieTotalM2": 200,
+    "superficieCubiertaM2": 200,
     "tipo": "galpon",
     "zonaCodigo": "C1",
     "macrozona": null,
     "avisos": [
       {
-        "id": "1bc85c25-03b0-4203-aa35-324149466108",
+        "id": "eb630284-fe47-4c21-ac3f-304aca36179e",
         "fuente": "argenprop",
-        "url": "https://www.argenprop.com/galpon-en-alquiler-en-ramos-mejia--19335671",
-        "titulo": "Local / deposito en alquiler - ramos mejia",
-        "precio": 490000,
-        "moneda": "ARS",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20845499",
+        "titulo": "Alquiler de deposito en caseros tres de febrero",
+        "precio": 1500,
+        "moneda": "USD",
         "operacion": "alquiler",
-        "comercializadora": "GENTILE INMUEBLES",
+        "comercializadora": "REMAX Avenida",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.729Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "218bb030-970f-42af-ac70-d581c08b9d01",
-            "url": "https://www.argenprop.com/static-content/17653391/2bf12f3e-64d4-4387-8425-ea43e49c4e9f_u_small.jpg",
+            "id": "1e9d373f-f58a-4faf-9c0c-ffd6efed4369",
+            "url": "https://www.argenprop.com/static-content/99454802/39f98b7d-6d7b-4b69-a54b-5682c7e23c38_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "b2ccb3a8-c010-47cd-99ca-4346f12fe0f9",
-            "url": "https://www.argenprop.com/static-content/17653391/6222ae36-9c40-4e31-a421-39e1b0e3f77c_u_small.jpg",
+            "id": "93d1b31f-b143-455c-8b4d-d5a27e4acdc1",
+            "url": "https://www.argenprop.com/static-content/99454802/bcd227e2-d666-4f77-a058-ca276b877a5b_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "6d5cd8ad-e38f-4434-96b0-60a20a7e3348",
-            "url": "https://www.argenprop.com/static-content/17653391/03016b6b-8ae3-4a00-8fe0-86c6beee68f9_u_small.jpg",
+            "id": "d25cc244-8aa7-4648-b6ab-8441f775465e",
+            "url": "https://www.argenprop.com/static-content/99454802/c605e012-692b-4292-b23d-0b2aa2210130_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "88691d0d-015e-468b-a9aa-08192956ddc1",
-            "url": "https://www.argenprop.com/static-content/17653391/1f4d80c2-2a7e-433c-84bc-0490ef4125f7_u_small.jpg",
+            "id": "5ff447b9-30b7-4082-893b-7224000e9360",
+            "url": "https://www.argenprop.com/static-content/99454802/8c2c6036-e192-4e61-b7f1-3ba6978ea9d0_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cceaf2f0-47ad-47e1-afdd-a196d3242d9e",
+    "direccion": "Teodoro Plaza 3810 , Ciudadela",
+    "localidad": "Ciudadela",
+    "lat": -34.634552,
+    "lng": -58.542638,
+    "superficieTotalM2": 130,
+    "superficieCubiertaM2": 130,
+    "tipo": "local",
+    "zonaCodigo": "C1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "77cc7f95-3aa4-4530-b063-21ad09a24bce",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-ciudadela--20857831",
+        "titulo": "Alquiler ph deposito oficina vs rubros 130m2 reciclado",
+        "precio": 1200000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "PALOPOLI BIENES RAÍCES",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.814Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "f28106c6-138d-4f61-b0f0-301c36c05bc0",
+            "url": "https://www.argenprop.com/static-content/13875802/f82a4046-3b08-4293-bbb9-393ec3af104b_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "209d7244-b04d-4ea3-9786-bcac8cac9b6f",
+            "url": "https://www.argenprop.com/static-content/13875802/dbe934e9-866b-4dd9-900b-f09320ed0eff_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "138de5f3-2559-4285-a049-60629cc490d3",
+            "url": "https://www.argenprop.com/static-content/13875802/3aa56c93-c6a0-428f-b614-e2402a28aa4f_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "1fb70fa9-a21e-4ff5-a298-7921885689b0",
+            "url": "https://www.argenprop.com/static-content/13875802/d23e375d-4b48-499e-8d3b-120cc1439753_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b8ababa5-d69c-446a-bba5-188becf7c547",
+    "direccion": "Diagonal 141 1400, Santos Lugares",
+    "localidad": "Santos Lugares",
+    "lat": -34.602268,
+    "lng": -58.54503,
+    "superficieTotalM2": 1525,
+    "superficieCubiertaM2": 1525,
+    "tipo": "galpon",
+    "zonaCodigo": "C2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "016f88c0-9762-4ab7-b2e0-4b64ae2a28dc",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-santos-lugares--20864754",
+        "titulo": "Depósito  en alquiler en santos lugares, tres de febrero",
+        "precio": 9000,
+        "moneda": "USD",
+        "operacion": "alquiler",
+        "comercializadora": "Dambolena",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.895Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "08d0ef71-bcdb-49a8-8823-583076f4186f",
+            "url": "https://www.argenprop.com/static-content/45746802/8043151e-be92-4665-9310-fd317a9c62b3_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "b2df60e9-e9fa-4548-a6d6-9327f5d8bdb5",
+            "url": "https://www.argenprop.com/static-content/45746802/e23db74c-b9d6-411f-8070-b59fb1bfa759_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "f1449bea-2100-4099-a9d4-80de5bb36a68",
+            "url": "https://www.argenprop.com/static-content/45746802/5e775be8-a858-49bf-9104-3e42ebf3a9cd_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "7052d406-bbd5-43a9-9a45-6cb8ac101d21",
+            "url": "https://www.argenprop.com/static-content/45746802/a400441e-8203-4c59-bbd1-b5f3d43ee6c1_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1a524fce-0fad-4d56-9048-cbfd589d674a",
+    "direccion": "PRIMERO DE MAYO 2200, Pablo Podesta",
+    "localidad": "Pablo Podestá",
+    "lat": -34.582632,
+    "lng": -58.609914,
+    "superficieTotalM2": 90,
+    "superficieCubiertaM2": 90,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI1",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "c03a347d-4f00-4bbc-8406-4e88b8f3272b",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-pablo-podesta--20871888",
+        "titulo": "Galpon en pablo podesta",
+        "precio": 1500000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "Viola Propiedades",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:08.977Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "c58ae913-0868-4617-b425-8a1bde4dd5f6",
+            "url": "https://www.argenprop.com/static-content/88817802/a1903ae3-03d7-449e-9341-832789b3b144_u_small.jpg",
+            "orden": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "716dfb14-c4aa-41d2-af77-70faeb2b03d1",
+    "direccion": "TEODORO PLAZA 3400, Ciudadela",
+    "localidad": "Ciudadela",
+    "lat": -34.63126,
+    "lng": -58.545155,
+    "superficieTotalM2": 104,
+    "superficieCubiertaM2": 104,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "2e40ce6a-a7a0-43ed-ad41-60fe64d45bcb",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-ciudadela--20884495",
+        "titulo": "Alquiler de galpón 100 mt en ciudadela, tres de febrero",
+        "precio": 1150000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "SERFER BIENES RAICES",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:09.059Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "6ff20e0b-54df-4bd6-92a2-72f34a8422f4",
+            "url": "https://www.argenprop.com/static-content/59448802/d172457a-0cfd-446b-b3ce-a271aed62843_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "bfe16fd1-a10b-4f3e-984d-99d7505daa75",
+            "url": "https://www.argenprop.com/static-content/59448802/fe11da60-1ffc-4e95-bd9d-4ad7c28caf96_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "798f8667-b57a-4c0f-b5d2-b34494eab4d5",
+            "url": "https://www.argenprop.com/static-content/59448802/4b56a433-d465-4472-acc7-1d354ad05c4f_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "8878a202-6591-45a2-a583-bea5c22501b5",
+            "url": "https://www.argenprop.com/static-content/59448802/627d6acb-a3cc-4ca8-b2dd-e6fa0b67b58e_u_small.jpg",
+            "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "62795743-1c2f-415d-a842-58ff72d8cc3f",
+    "direccion": "General Manuel Belgrano 4100, Caseros",
+    "localidad": "Caseros",
+    "lat": -34.610383,
+    "lng": -58.564685,
+    "superficieTotalM2": 85,
+    "superficieCubiertaM2": 85,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "991d27e8-6624-4354-a4ed-ec4e7a03b061",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-caseros--20975110",
+        "titulo": "En alquiler galpon ubicado en caseros a 15 cuadras de general paz f: 11386",
+        "precio": 2500000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "NORBERTO GONZALEZ PROPIEDADES",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:09.143Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "03a90469-7f78-4e2f-b350-c96cb95f3e9e",
+            "url": "https://www.argenprop.com/static-content/01157902/628b964d-b163-400d-aa3f-f9f53f50c50d_u_small.jpg",
+            "orden": 0
+          },
+          {
+            "id": "9d995942-3839-46f7-9520-b06f99e5942d",
+            "url": "https://www.argenprop.com/static-content/01157902/e9e2701e-697e-4702-9b8e-156df42b2367_u_small.jpg",
+            "orden": 1
+          },
+          {
+            "id": "37176b67-affc-4c38-a69d-2e54252c4e7d",
+            "url": "https://www.argenprop.com/static-content/01157902/9ec26071-ff5d-4e74-ae24-0181f45af1eb_u_small.jpg",
+            "orden": 2
+          },
+          {
+            "id": "759e4c6b-b5da-45a9-b662-3d2528be0588",
+            "url": "https://www.argenprop.com/static-content/01157902/4de0239a-7d71-4424-8744-c287355680ce_u_small.jpg",
             "orden": 3
           },
           {
-            "id": "302f653d-29d2-4519-9a8c-06a144fe5e10",
-            "url": "https://www.argenprop.com/static-content/17653391/2bf12f3e-64d4-4387-8425-ea43e49c4e9f_u_small.jpg",
+            "id": "cdb1181d-ce03-4503-b39d-e6ceb270442c",
+            "url": "https://www.argenprop.com/static-content/01157902/4a9043d2-addf-4f30-9143-83ffa058fe6f_u_small.jpg",
             "orden": 4
           },
           {
-            "id": "2cf5dbbb-0178-4e83-86e9-a4e2947b20ec",
-            "url": "https://www.argenprop.com/static-content/17653391/6222ae36-9c40-4e31-a421-39e1b0e3f77c_u_small.jpg",
+            "id": "ad7abf0c-49d6-4beb-ad79-7cb88fdd0dd5",
+            "url": "https://www.argenprop.com/static-content/01157902/7218c57c-adce-421c-b8f4-33063642b158_u_small.jpg",
             "orden": 5
           },
           {
-            "id": "3cc5c53b-94e6-4e56-958f-af75bc88625a",
-            "url": "https://www.argenprop.com/static-content/17653391/03016b6b-8ae3-4a00-8fe0-86c6beee68f9_u_small.jpg",
+            "id": "a0bcb4fb-a7a7-4309-b6b6-3d08b96b23f6",
+            "url": "https://www.argenprop.com/static-content/01157902/d347019d-0099-40a4-a500-4dbb74b3f973_u_small.jpg",
             "orden": 6
           },
           {
-            "id": "7c4e11f4-14a4-4080-8ed4-b55244f2bfa0",
-            "url": "https://www.argenprop.com/static-content/214221_a/1e399d05-ad20-476d-bb7b-9907a3cddb99_small.jpg",
+            "id": "0fbdb87c-0d4a-4add-94cd-9d9e90d6c6bc",
+            "url": "https://www.argenprop.com/static-content/01157902/e4f2dd85-0264-4039-895b-4cc1cb8ac905_u_small.jpg",
             "orden": 7
           }
         ]
@@ -1416,74 +2427,98 @@
     ]
   },
   {
-    "id": "dbdfe755-146f-4522-88f0-c2268078e0ed",
-    "direccion": "Yerbal 300, Ramos Mejía",
-    "localidad": "Caseros",
-    "lat": -34.60394,
-    "lng": -58.56492,
-    "superficieTotalM2": 32,
-    "superficieCubiertaM2": 32,
+    "id": "87fadebc-afd3-4d19-8ee2-4054c1c4a622",
+    "direccion": "Hipólito Yrigoyen 500, Ciudadela",
+    "localidad": "Ciudadela",
+    "lat": -34.635411,
+    "lng": -58.544709,
+    "superficieTotalM2": 22858,
+    "superficieCubiertaM2": 22858,
     "tipo": "galpon",
-    "zonaCodigo": "C1",
+    "zonaCodigo": "RMI2",
     "macrozona": null,
     "avisos": [
       {
-        "id": "d7e14b36-acdc-462d-aff6-a9b90616f7dc",
+        "id": "f0f6bbf2-94fa-44a7-a8b3-8e90178b5d09",
         "fuente": "argenprop",
-        "url": "https://www.argenprop.com/galpon-en-alquiler-en-ramos-mejia--20650276",
-        "titulo": "Local / deposito en alquiler - ramos mejia",
-        "precio": 490000,
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-ciudadela--20977128",
+        "titulo": "Alquiler - deposito ciudadela c/ fuerza motriz",
+        "precio": 1200000,
         "moneda": "ARS",
         "operacion": "alquiler",
-        "comercializadora": "GENTILE INMUEBLES",
+        "comercializadora": "REMAX Crea",
         "contactoTelefono": "+54 11 4716-0000",
-        "fechaVistoUltimaVez": "2026-11-30T01:53:27.889Z",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:09.225Z",
         "estado": "activo",
         "fotos": [
           {
-            "id": "c98f6aae-1e33-4367-9711-76168158e2a9",
-            "url": "https://www.argenprop.com/static-content/67205602/f1eecc65-9067-40e6-a0f3-650f9e604683_u_small.jpg",
+            "id": "438506a0-a7a4-4beb-b972-d3b460c2f9ad",
+            "url": "https://www.argenprop.com/static-content/82177902/c6b4d784-180b-4487-a904-a78531494de4_u_small.jpg",
             "orden": 0
           },
           {
-            "id": "a6febb86-477e-42c5-b0ac-91cfef66d911",
-            "url": "https://www.argenprop.com/static-content/67205602/54fe9043-8ba8-483d-85e0-624f94d8dad2_u_small.jpg",
+            "id": "92918861-828e-47c9-8c01-5fa0f1d45872",
+            "url": "https://www.argenprop.com/static-content/82177902/d6e06416-a3dc-4022-906f-41107091afec_u_small.jpg",
             "orden": 1
           },
           {
-            "id": "8adca79f-0927-49a2-a97d-baed266cc924",
-            "url": "https://www.argenprop.com/static-content/67205602/232edc62-31bb-4f3b-ab25-8afcd5c27e9b_u_small.jpg",
+            "id": "60399448-a731-4184-8601-0c1a33141f0b",
+            "url": "https://www.argenprop.com/static-content/82177902/bc5febc3-1352-4c68-a8be-a3d9f560169f_u_small.jpg",
             "orden": 2
           },
           {
-            "id": "7b1420ac-93e7-4e2c-97c9-f5f0ef56b9ca",
-            "url": "https://www.argenprop.com/static-content/67205602/bd2f724d-f63f-4972-90b0-4da535ea5add_u_small.jpg",
+            "id": "fafb9b0f-3799-413a-bb99-6b705814bb1f",
+            "url": "https://www.argenprop.com/static-content/82177902/92b94257-6364-41de-89d9-8ed8fa46073c_u_small.jpg",
             "orden": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7a50ccf0-5b50-4eb0-b09d-f56ead9aee94",
+    "direccion": "Ejército de los Andes 2000, José Ingenieros",
+    "localidad": "José Ingenieros",
+    "lat": -34.617653,
+    "lng": -58.536336,
+    "superficieTotalM2": 330,
+    "superficieCubiertaM2": 330,
+    "tipo": "galpon",
+    "zonaCodigo": "RMI2",
+    "macrozona": null,
+    "avisos": [
+      {
+        "id": "fa56e39d-256e-4d14-ae2c-33ab4b9d18fd",
+        "fuente": "argenprop",
+        "url": "https://www.argenprop.com/galpon-en-alquiler-en-jose-ingenieros--20979426",
+        "titulo": "Deposito alquiler jose ingenieros",
+        "precio": 2500000,
+        "moneda": "ARS",
+        "operacion": "alquiler",
+        "comercializadora": "REMAX Advance",
+        "contactoTelefono": "+54 11 4716-0000",
+        "fechaVistoUltimaVez": "2026-12-03T15:36:09.310Z",
+        "estado": "activo",
+        "fotos": [
+          {
+            "id": "2b49e36c-8310-4aae-be92-0ad076e5a270",
+            "url": "https://www.argenprop.com/static-content/62497902/41c2f703-6bbc-4fb9-b02b-b1d43593ecf5_u_small.jpg",
+            "orden": 0
           },
           {
-            "id": "d11fafb6-27f5-448c-ae9e-ca5d1a55626c",
-            "url": "https://www.argenprop.com/static-content/67205602/ee4319ca-3654-4a02-9dae-8c97e5a8eb8b_u_small.jpg",
-            "orden": 4
+            "id": "d2e4a0cf-7a3b-4307-ba48-3134b496a362",
+            "url": "https://www.argenprop.com/static-content/62497902/9126b179-7aa0-4e9a-830b-dc2499f93233_u_small.jpg",
+            "orden": 1
           },
           {
-            "id": "7fb4958d-2ae2-4527-869e-4a0b472e3663",
-            "url": "https://www.argenprop.com/static-content/67205602/54fe9043-8ba8-483d-85e0-624f94d8dad2_u_small.jpg",
-            "orden": 5
+            "id": "05f1eaae-c1ae-42d5-8d86-12b385fc5b83",
+            "url": "https://www.argenprop.com/static-content/62497902/84b5282d-298a-416e-855d-131a1857e0f7_u_small.jpg",
+            "orden": 2
           },
           {
-            "id": "c40b0486-2823-4ff2-9873-08da37006688",
-            "url": "https://www.argenprop.com/static-content/67205602/232edc62-31bb-4f3b-ab25-8afcd5c27e9b_u_small.jpg",
-            "orden": 6
-          },
-          {
-            "id": "e7860916-25c0-4807-8668-ea27ecdce2a6",
-            "url": "https://www.argenprop.com/static-content/67205602/bd2f724d-f63f-4972-90b0-4da535ea5add_u_small.jpg",
-            "orden": 7
-          },
-          {
-            "id": "5da67756-5c8c-431b-bfbb-c73dd62018fd",
-            "url": "https://www.argenprop.com/static-content/214221_a/1e399d05-ad20-476d-bb7b-9907a3cddb99_small.jpg",
-            "orden": 8
+            "id": "71ed2317-a049-41bc-981e-b04cecafae52",
+            "url": "https://www.argenprop.com/static-content/62497902/8d773540-f4ae-48e9-87a8-a48ed0297008_u_small.jpg",
+            "orden": 3
           }
         ]
       }

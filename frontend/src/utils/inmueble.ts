@@ -1,4 +1,5 @@
 import type { Aviso, Inmueble } from '../schemas/inmueble.schema';
+import { resolverUrlImagenProxy } from '../../../shared/src/index.js';
 
 /**
  * Aviso principal de un inmueble: el aviso activo visto más recientemente.
@@ -34,3 +35,5 @@ export const obtenerSuperficieDestacada = (inmueble: Inmueble): SuperficieDestac
   }
   return null;
 };
+
+export const resolverUrlImagen = resolverUrlImagenProxy;

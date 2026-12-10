@@ -11,6 +11,7 @@ import {
 } from '../schemas/geojson.schema.js';
 import { ZONA_INFO } from '../constants/zonas.js';
 import { buscarLocalidadOficial } from '../constants/localidades.js';
+import { TestRunner } from './test-helpers.js';
 
 /* ==========================================================================
    VALIDACIÓN OFFLINE DE CAPAS GEOJSON (CARD-GEO-08)
@@ -31,24 +32,9 @@ const CANTIDAD_SECTORES_RC = 2;
 const CANTIDAD_LIMITES = 1;
 const CANTIDAD_LOCALIDADES = 15;
 
-let totalTests = 0;
-let testsPasados = 0;
-
-function assert(condicion: boolean, nombre: string, detalle?: string): void {
-  totalTests++;
-  if (condicion) {
-    testsPasados++;
-    console.log(`  ✅ [PASS] ${nombre}`);
-    if (detalle) {
-      console.log(`     └─ ${detalle}`);
-    }
-  } else {
-    console.error(`  ❌ [FAIL] ${nombre}`);
-    if (detalle) {
-      console.error(`     └─ DETALLE: ${detalle}`);
-    }
-  }
-}
+const runner = new TestRunner('VALIDACIÓN CAPAS GEOJSON');
+const assert = (condicion: boolean, nombre: string, detalle?: string): boolean =>
+  runner.assert(condicion, nombre, detalle);
 
 function resolverDirectorioGeoJSON(): string {
   const candidatos = [
@@ -239,8 +225,4 @@ assert(
   'Todas las coordenadas de las localidades caen dentro del bounding box de Tres de Febrero'
 );
 
-console.log('\n========================================================');
-console.log(`🎉 RESUMEN: ${testsPasados}/${totalTests} VALIDACIONES EXITOSAS`);
-console.log('========================================================\n');
-
-process.exit(testsPasados === totalTests ? 0 : 1);
+runner.imprimirResumen();

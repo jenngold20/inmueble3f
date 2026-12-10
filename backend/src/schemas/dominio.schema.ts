@@ -1,60 +1,41 @@
 import { z } from 'zod';
+import {
+  ESTADOS_AVISO,
+  ESTADOS_CORRIDA,
+  FUENTES_DATOS,
+  MACROZONAS,
+  MONEDAS,
+  TIPOS_INMUEBLE,
+  TIPOS_OPERACION,
+  ZONAS_CODIGO,
+} from '../../../shared/dist/index.js';
 
 /* ==========================================================================
-   ENUMS DE DOMINIO (Según docs/DOMINIOS_Y_DATOS.md)
+   ENUMS DE DOMINIO (Según docs/DOMINIOS_Y_DATOS.md, fuente única en shared/)
    ========================================================================== */
 
-export const TipoInmuebleEnum = z.enum(['local', 'galpon', 'oficina', 'terreno']);
+export const TipoInmuebleEnum = z.enum(TIPOS_INMUEBLE);
 export type TipoInmueble = z.infer<typeof TipoInmuebleEnum>;
 
-export const TipoOperacionEnum = z.enum(['venta', 'alquiler']);
+export const TipoOperacionEnum = z.enum(TIPOS_OPERACION);
 export type TipoOperacion = z.infer<typeof TipoOperacionEnum>;
 
-export const MonedaEnum = z.enum(['USD', 'ARS']);
+export const MonedaEnum = z.enum(MONEDAS);
 export type Moneda = z.infer<typeof MonedaEnum>;
 
-export const FuenteDatosEnum = z.enum([
-  'argenprop',
-  'zonaprop',
-  'properati',
-  'manual_municipal',
-  'planilla_externa',
-  'baja_comercial',
-]);
+export const FuenteDatosEnum = z.enum(FUENTES_DATOS);
 export type FuenteDatos = z.infer<typeof FuenteDatosEnum>;
 
-export const ZonaCodigoEnum = z.enum([
-  // Comerciales / Centralidad
-  'C1',
-  'C2',
-  'C3',
-  // Residenciales
-  'R1a',
-  'R1b',
-  'R2a',
-  'R2b',
-  // Mixto Industrial
-  'RMI1',
-  'RMI2',
-  'RMI3',
-  // Sectores Camino del Buen Ayre (U.F. 12)
-  'RC1',
-  'RC2',
-  'RC3',
-]);
+export const ZonaCodigoEnum = z.enum(ZONAS_CODIGO);
 export type ZonaCodigo = z.infer<typeof ZonaCodigoEnum>;
 
-export const MacrozonaEnum = z.enum([
-  'DESARROLLO_PRIORITARIO',
-  'PROMOCION_HABITAT',
-  'PROTECCION_PATRIMONIAL',
-]);
+export const MacrozonaEnum = z.enum(MACROZONAS);
 export type Macrozona = z.infer<typeof MacrozonaEnum>;
 
-export const EstadoAvisoEnum = z.enum(['activo', 'baja', 'pausado']);
+export const EstadoAvisoEnum = z.enum(ESTADOS_AVISO);
 export type EstadoAviso = z.infer<typeof EstadoAvisoEnum>;
 
-export const EstadoCorridaEnum = z.enum(['OK', 'FALLO', 'EN_PROCESO']);
+export const EstadoCorridaEnum = z.enum(ESTADOS_CORRIDA);
 export type EstadoCorrida = z.infer<typeof EstadoCorridaEnum>;
 
 /* ==========================================================================

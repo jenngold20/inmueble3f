@@ -6,7 +6,11 @@ import {
   type TipoOperacion,
   type Moneda,
 } from '../schemas/aviso-crudo.schema.js';
-import { resolverLocalidadOficial } from '../../../backend/src/constants/localidades.js';
+import {
+  detectarLocalidadOficial,
+  resolverLocalidadDesdeUbicacion,
+} from '../../../shared/dist/index.js';
+import { estaEnTresDeFebrero } from '../../../backend/src/services/geo.service.js';
 
 /* ==========================================================================
    HELPERS DE NORMALIZACIÓN Y LIMPIEZA DE DATOS
@@ -157,11 +161,39 @@ export function normalizarOperacion(raw: string | null | undefined): TipoOperaci
 }
 
 /**
- * Detecta y extrae la localidad oficial de Tres de Febrero
+ * Detecta la localidad oficial de Tres de Febrero a partir de texto libre.
+ * Devuelve `null` si no pertenece a ninguna de las 15 localidades oficiales.
  */
-export function normalizarLocalidad(raw: string | null | undefined): string {
-  if (!raw) return 'Caseros';
-  return resolverLocalidadOficial(raw).nombreOficial;
+export function normalizarLocalidad(raw: string | null | undefined): string | null {
+  return detectarLocalidadOficial(raw)?.nombreOficial ?? null;
+}
+
+/**
+ * Valida que el aviso pertenezca territorialmente al Partido de Tres de Febrero,
+ * combinando validación espacial (si trae coordenadas) y localidad oficial.
+ */
+function validarTerritorio3F(params: {
+  localidadCruda?: string | null;
+  direccion: string;
+  titulo: string;
+  lat?: number | null;
+  lng?: number | null;
+}): string | null {
+  if (
+    typeof params.lat === 'number' &&
+    typeof params.lng === 'number' &&
+    !estaEnTresDeFebrero(params.lat, params.lng)
+  ) {
+    return null;
+  }
+
+  const loc = resolverLocalidadDesdeUbicacion({
+    localidad: params.localidadCruda,
+    direccion: params.direccion,
+    titulo: params.titulo,
+  });
+
+  return loc?.nombreOficial ?? null;
 }
 
 /**
@@ -219,6 +251,12 @@ function normalizarUrlFotoArgenprop(raw: string | null | undefined): string | nu
   if (limpia.startsWith('http')) {
     return limpia;
   }
+  if (/^\d+\/[^/?#\s]+\.(?:jpg|jpeg|png|webp)$/i.test(limpia)) {
+    return `https://www.argenprop.com/static-content/${limpia}`;
+  }
+  if (limpia.startsWith('static-content/')) {
+    return `https://www.argenprop.com/${limpia}`;
+  }
   if (limpia.startsWith('/') || limpia.startsWith('./')) {
     return `https://www.argenprop.com${limpia.replace(/^\./, '')}`;
   }
@@ -264,7 +302,17 @@ function extraerDesdeNextData($: cheerio.CheerioAPI, url: string): AvisoCrudo | 
     const precio = prop.price?.amount ?? null;
     const moneda = prop.price?.currency === 'ARS' ? 'ARS' : 'USD';
     const direccion = prop.location?.address || prop.title;
-    const localidad = normalizarLocalidad(prop.location?.city || prop.location?.state || direccion);
+    const lat = prop.location?.latitude ?? null;
+    const lng = prop.location?.longitude ?? null;
+    const localidad = validarTerritorio3F({
+      localidadCruda: prop.location?.city || prop.location?.state || null,
+      direccion,
+      titulo: prop.title,
+      lat,
+      lng,
+    });
+    if (!localidad) return null;
+
     const tipo = normalizarTipoInmueble(prop.propertyType || prop.title);
     const operacion = normalizarOperacion(prop.operationType);
 
@@ -281,8 +329,8 @@ function extraerDesdeNextData($: cheerio.CheerioAPI, url: string): AvisoCrudo | 
       moneda,
       direccion,
       localidad,
-      lat: prop.location?.latitude ?? null,
-      lng: prop.location?.longitude ?? null,
+      lat,
+      lng,
       superficieTotalM2: normalizarSuperficie(prop.surface?.total),
       superficieCubiertaM2: normalizarSuperficie(prop.surface?.covered),
       caracteristicasExtra: [],
@@ -315,7 +363,14 @@ function extraerDesdeSchemaOrg($: cheerio.CheerioAPI, url: string): AvisoCrudo |
     const lat = json.geo?.latitude ? Number(json.geo.latitude) : null;
     const lng = json.geo?.longitude ? Number(json.geo.longitude) : null;
     const direccion = json.address?.streetAddress || json.description || titulo;
-    const localidad = normalizarLocalidad(json.address?.addressLocality || direccion);
+    const localidad = validarTerritorio3F({
+      localidadCruda: json.address?.addressLocality || null,
+      direccion: typeof direccion === 'string' ? direccion : titulo,
+      titulo,
+      lat,
+      lng,
+    });
+    if (!localidad) return null;
 
     const avisoData = {
       idExterno: json.url || `arg-${Date.now()}`,
@@ -364,7 +419,8 @@ function extraerFichaDesdeCSS($: cheerio.CheerioAPI, url: string): AvisoCrudo | 
 
   const rawDireccion = $('.location, .property-location, .card__address, address').first().text().trim();
   const direccion = rawDireccion || titulo;
-  const localidad = normalizarLocalidad(direccion);
+  const localidad = validarTerritorio3F({ direccion, titulo });
+  if (!localidad) return null;
 
   let superficieCubiertaM2: number | null = null;
   let superficieTotalM2: number | null = null;
@@ -450,7 +506,20 @@ function extraerDesdeListado($: cheerio.CheerioAPI, urlBase: string): AvisoCrudo
 
   items.each((idx, el) => {
     const item = $(el);
-    const idExterno = item.attr('id') || item.attr('data-item-id') || item.attr('data-item-card') || `arg-item-${idx + 1}`;
+    const rawHref = item.find('a.card, a').first().attr('href') || '';
+    const idDesdeUrl = /--(\d+)(?:[/?#]|$)/.exec(rawHref)?.[1];
+    const cardEl = item.find('a.card, [data-item-card], [data-item-id], [idaviso]').first();
+    const idAttrItem = item.attr('id');
+    const idExterno =
+      item.attr('data-item-id') ||
+      item.attr('data-item-card') ||
+      cardEl.attr('data-item-card') ||
+      cardEl.attr('data-item-id') ||
+      cardEl.attr('idaviso') ||
+      (idAttrItem && /^\d+$/.test(idAttrItem) ? idAttrItem : undefined) ||
+      idDesdeUrl ||
+      idAttrItem ||
+      `arg-item-${idx + 1}`;
 
     // En Argenprop real: .card__address es la dirección destacada
     const rawDireccion = item.find('.card__address, [data-card-direccion], address').first().text().trim();
@@ -461,7 +530,8 @@ function extraerDesdeListado($: cheerio.CheerioAPI, urlBase: string): AvisoCrudo
     if (!titulo && !rawDireccion) return;
 
     const direccion = rawDireccion || titulo;
-    const localidad = normalizarLocalidad(direccion);
+    const localidad = validarTerritorio3F({ direccion, titulo });
+    if (!localidad) return;
 
     // Precios y Expensas
     const rawPrecio = item.find('.card__price, .price').first().text().trim();
@@ -471,8 +541,8 @@ function extraerDesdeListado($: cheerio.CheerioAPI, urlBase: string): AvisoCrudo
     const expensas = normalizarExpensas(rawExpensas);
 
     // URL del aviso
-    const rawHref = item.find('a.card, a').first().attr('href') || `/aviso-${idExterno}`;
-    const url = rawHref.startsWith('http') ? rawHref : `${urlBase}${rawHref}`;
+    const hrefFinal = rawHref || `/aviso-${idExterno}`;
+    const url = hrefFinal.startsWith('http') ? hrefFinal : `${urlBase}${hrefFinal}`;
 
     // Superficie y características principales (1 dorm, 10 años, 1 baño, etc.)
     let superficieCubiertaM2: number | null = null;

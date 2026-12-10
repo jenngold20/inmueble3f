@@ -5,6 +5,7 @@
   "description": "Backend API REST para Plataforma Inmobiliaria 3F",
   "main": "dist/index.js",
   "scripts": {
+    "predev": "tsc -p ../shared/tsconfig.json",
     "dev": "tsx watch src/index.ts",
     "pipeline:fixtures": "npm --prefix ../scraper run pipeline:fixtures",
     "geo:verify": "tsx src/scripts/verificar-geojson.ts",
@@ -16,10 +17,16 @@
     "perf:dedup": "tsx src/scripts/bench-deduplicacion.ts",
     "db:sync": "tsx src/scripts/sync-db.ts",
     "test:fast": "npm run geo:verify && npm run geo:service-test && npm run dedup:test && npm run scrapers:test && npm run catastro:test",
+    "ing05:test": "tsx src/scripts/test-ing05.ts",
+    "ingesta:test": "tsx src/scripts/test-ingesta.ts",
+    "perf:dedup": "tsx src/scripts/bench-deduplicacion.ts",
+    "db:sync": "tsx src/scripts/sync-db.ts",
+    "test:fast": "npm run geo:verify && npm run geo:service-test && npm run dedup:test && npm run scrapers:test && npm run ing05:test",
+    "pretest": "tsc -p ../shared/tsconfig.json",
     "test": "npm run test:fast",
     "telegram:chat-id": "tsx src/scripts/get-telegram-chat-id.ts",
     "telegram:test": "tsx src/scripts/test-telegram.ts",
-    "build": "tsc",
+    "build": "tsc -p ../shared/tsconfig.json && tsc",
     "start": "node dist/index.js"
   },
   "dependencies": {
