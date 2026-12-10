@@ -8,7 +8,7 @@ Este documento centraliza todos los comandos de test, verificación y benchmarki
 
 | Módulo | Comando | Qué valida | Requiere DB | Duración estimada |
 | :--- | :--- | :--- | :---: | :---: |
-| **`frontend/`** | `npm test` *(o `npm run test:filtros` / `npm run test:capas`)* | 26 casos de filtros/URL/localidades/proxy + 19 validaciones GeoJSON | ❌ No | ~1 s |
+| **`frontend/`** | `npm test` *(o `npm run test:filtros` / `npm run test:capas` / `npm run test:capas-desglose`)* | 26 casos de filtros/URL/localidades/proxy + 19 validaciones GeoJSON + 27 del desglose de capas (CARD-GEO-10) | ❌ No | ~2 s |
 | **`frontend/`** | `npm run build` | Compilación estricta TypeScript (`tsc -b`) y bundle Vite | ❌ No | ~3 s |
 | **`backend/`** | `npm test` *(o `npm run test:fast`)* | Suite completa sin DB: GeoJSON, Turf.js, dedup, semáforos y CARD-ING-05 | ❌ No | ~3 s |
 | **`backend/`** | `npm run geo:verify` | Integridad topológica de capas GeoJSON de 3F | ❌ No | < 1 s |
@@ -30,8 +30,8 @@ Este documento centraliza todos los comandos de test, verificación y benchmarki
 
 Ubicación: `cd frontend`
 
-### `npm test` (`npm run test:filtros` y `npm run test:capas`)
-Ejecuta la suite automatizada de filtros multicriterio (`26` casos) y la validación de capas GeoJSON (`19` aserciones):
+### `npm test` (`npm run test:filtros`, `npm run test:capas` y `npm run test:capas-desglose`)
+Ejecuta la suite automatizada de filtros multicriterio (`26` casos), la validación de capas GeoJSON (`19` aserciones) y el desglose individual de zonificación (`27` aserciones):
 * Unión de tipologías (`local`, `galpon`, `oficina`, `terreno`).
 * Filtros por operación (`alquiler`, `venta`) y moneda (`USD`, `ARS`).
 * Rangos de superficie y precio en aviso.
@@ -40,6 +40,7 @@ Ejecuta la suite automatizada de filtros multicriterio (`26` casos) y la validac
 * Intersección lógica simultánea de 5 criterios y sincronización con `searchParams`.
 * Manejo de rangos numéricos inválidos (`min > max`) y formateo argentino (`1.500`, `120,5`).
 * Validación del padrón oficial de 15 localidades, proxy de imágenes (`resolverUrlImagen`) e integridad topológica de `/data/geojson/` (`test:capas`).
+* Cobertura exacta de los 12 códigos con geometría, visibilidad inicial en dos niveles, degradado RMI, variables `VITE_*`, mapas base y opacidades WMS (`test:capas-desglose`, CARD-GEO-10).
 
 ### `npm run build`
 Verifica que no existan errores de tipos TypeScript (`"strict": true`, sin `any`) y genera el paquete optimizado de producción.
