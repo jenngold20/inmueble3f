@@ -139,3 +139,22 @@ Este documento recopila las decisiones técnicas y arquitectónicas clave adopta
 - **Consecuencias:**
   - **Positivas:** Foco total del Sprint 2 en usabilidad interna diaria del equipo de Inversiones y entregas verificables sin bloquearse por definiciones de nomenclador público.
   - **Trade-off:** El parcelario y el diseño definitivo de la plantilla PDF dependen de entregas externas (Sistemas 3F y Dirección de Inversiones).
+
+---
+
+### [ADR-009] Documentación como Código: Mermaid + OpenAPI 3.1
+- **Fecha:** 2026-12-16
+- **Estado:** Aceptado e Implementado (`[CARD-DOC-01]`)
+- **Contexto:** Al avanzar el Sprint 2 con nuevas integraciones (ingesta deduplicada, semáforo de scrapers, adaptador WFS catastral y proxy de imágenes), hacía falta formalizar la arquitectura técnica, el Modelo Entidad-Relación (MER) físico y el contrato de la API REST de manera que cualquier miembro del equipo pueda mantenerlos actualizados junto con los cambios de código sin fricción ni herramientas propietarias.
+- **Decisión:**
+  1. **Docs-as-code en el repositorio:** Toda la documentación técnica reside en archivos de texto versionados en `docs/`.
+  2. **Arquitectura y MER en Mermaid (`docs/ARCHITECTURE.md`, `docs/MER.md`):** Diagramas de contenedores, capas, secuencias reales (`flowchart` / `sequenceDiagram`) y `erDiagram` sincronizado con los modelos Sequelize. GitHub los renderiza de forma nativa y sus cambios son legibles en los diffs de PR.
+  3. **Contrato REST en OpenAPI 3.1 (`docs/api/openapi.yaml`):** Especificación escrita manualmente alineada a los esquemas Zod y controllers existentes, validable sin dependencias permanentes mediante `@redocly/cli` y previsualizable en Swagger/Redoc.
+  4. **Regla de mantenimiento en PR:** `docs/CONTRIBUTING.md` y `AGENTS.md` exigen actualizar `openapi.yaml`, `MER.md` y/o `ARCHITECTURE.md` dentro del mismo PR cuando cambien rutas, schemas o modelos.
+- **Alternativas Descartadas:**
+  - *draw.io / Excalidraw / Lucidchart:* archivos binarios o JSON extensos poco legibles en Code Review, propensos a quedar obsoletos fuera del flujo de git.
+  - *DBML (`dbdiagram.io`) / PlantUML:* introducen herramientas externas y sintaxis extra que GitHub no renderiza sin plugins.
+  - *Generación automática desde Zod (`@asteasolutions/zod-to-openapi`):* requiere agregar una nueva dependencia al `package.json` (`AGENTS.md` §5.2); queda diferida a una card de backlog si crece la cantidad de endpoints.
+- **Consecuencias:**
+  - **Positivas:** Cero dependencias agregadas a los proyectos, diffs auditables en GitHub, renderizado nativo de diagramas y validación estática del contrato OpenAPI.
+  - **Trade-off:** Hasta automatizar con Zod o CI, la consistencia entre el YAML/MER y el código depende de cumplir el checklist de PR.

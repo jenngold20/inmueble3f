@@ -29,8 +29,9 @@ Plataforma web de uso interno para la Dirección de Inversiones de la Municipali
 2. **Cero dependencias fantasma:** No agregues librerías nuevas al `package.json` sin justificar por qué no se puede resolver con Node/TS nativo o el stack actual.
 3. **Lectura obligatoria por contexto:**
    - Antes de tocar rutas, controladores o modelos: leé `/docs/ARCHITECTURE.md`.
-   - Antes de tocar esquemas de datos, zonas o scrapers: leé `/docs/DOMINIO_Y_DATOS.md`.
-   - Antes de hacer commits o ramas: respetá `/CONTRIBUTING.md`.
+   - Antes de tocar esquemas de datos, zonas o scrapers: leé `/docs/DOMINIOS_Y_DATOS.md`.
+   - Antes de hacer commits o ramas: respetá `/docs/CONTRIBUTING.md`.
+   - Si modificás rutas/schemas/modelos: actualizá `/docs/api/openapi.yaml` y `/docs/MER.md`.
    - Antes de tocar UI (componentes, estilos, paleta, tipografía o logo): leé `/docs/IDENTIDAD_VISUAL.md` y respetá el manual de marca en `/docs/pdfs/`.
 
 ## 6. Reglas de Integración con Trello
