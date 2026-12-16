@@ -24,3 +24,12 @@ Todos los mensajes de commit DEBEN ser en español, en minúsculas y seguir esta
 2. No quedaron `console.log` de depuración ni código comentado.
 3. No se subieron archivos `.env` ni credenciales (verificar `.gitignore`).
 4. Todo endpoint nuevo o estructura de datos tiene su esquema de validación en **Zod**.
+5. Si cambiaste rutas, schemas Zod de request/response o modelos Sequelize, actualizá `docs/api/openapi.yaml` y/o `docs/MER.md` (y el diagrama de `docs/ARCHITECTURE.md` si cambia un componente) en el mismo PR.
+
+## 4. Documentación viva (docs-as-code)
+Los diagramas técnicos (`docs/ARCHITECTURE.md`, `docs/MER.md`) se mantienen en **Mermaid** y el contrato HTTP en **OpenAPI 3.1** (`docs/api/openapi.yaml`).
+
+Para validar sintaxis y reglas del contrato antes de abrir un PR:
+```powershell
+npx --yes @redocly/cli@latest lint docs/api/openapi.yaml
+```

@@ -1,0 +1,801 @@
+openapi: 3.1.0
+info:
+  title: Plataforma Inmobiliaria Tres de Febrero - API REST
+  version: 1.0.0
+  description: |
+    API REST interna de la Dirección de Inversiones de la Municipalidad de Tres de Febrero.
+    Centraliza monitoreo de infraestructura y scrapers, ingesta deduplicada de avisos inmobiliarios,
+    consulta parcelaria desacoplada del Geoportal oficial y proxy seguro de imágenes.
+
+    **Nota sobre contratos:** salvo `/health` (desvío conocido), las respuestas exitosas usan
+    el sobre `{ success: true, data }` y los errores `{ success: false, error }`.
+    El listado público/interno `GET /api/inmuebles` se encuentra pendiente de implementación
+    (el frontend consume temporalmente `src/mocks/mock-inmuebles.json`).
+  license:
+    name: Uso interno - Municipalidad de Tres de Febrero
+    identifier: LicenseRef-Municipalidad-3F-Internal
+
+servers:
+  - url: http://localhost:3001/api
+    description: Desarrollo local (backend Express)
+
+# Actualmente la API opera en red interna sin autenticación (`CARD-AUTH-01` en backlog).
+security:
+  - {}
+
+tags:
+  - name: Health
+    description: Salud del servicio y conectividad con PostgreSQL
+  - name: Scrapers
+    description: Semáforo operativo y métricas de última corrida por fuente
+  - name: Ingesta
+    description: Recepción y deduplicación transaccional de lotes de avisos
+  - name: Catastro
+    description: Adaptador catastral desacoplado del Geoportal 3F (WFS + Turf.js)
+  - name: Inmuebles
+    description: Recursos auxiliares vinculados a inmuebles (proxy de imágenes)
+
+paths:
+  /health:
+    get:
+      tags:
+        - Health
+      operationId: getHealth
+      summary: Verificar salud del backend y conexión a PostgreSQL
+      description: |
+        Ejecuta `sequelize.authenticate()` contra PostgreSQL.
+        **Desvío conocido del estándar:** además de `success` y `data`, incluye
+        `status`, `db` y `timestamp` en el nivel raíz de la respuesta por compatibilidad
+        con el consumidor actual en `frontend/src/services/health.service.ts`.
+      responses:
+        '200':
+          description: Backend operativo y base de datos conectada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                success: true
+                status: ok
+                db: connected
+                timestamp: '2026-12-16T15:00:00.000Z'
+                data:
+                  status: ok
+                  db: connected
+                  timestamp: '2026-12-16T15:00:00.000Z'
+        '500':
+          $ref: '#/components/responses/Internal500'
+
+  /scrapers/status:
+    get:
+      tags:
+        - Scrapers
+      operationId: getStatus
+      summary: Consultar estado consolidado y por fuente de los scrapers
+      description: |
+        Evalúa la última corrida registrada en `corridas_scraper` para cada fuente configurada
+        y determina el estado semafórico (`VERDE`, `AMARILLO`, `ROJO`) y global.
+      responses:
+        '200':
+          description: Estado global y detalle por fuente de ingesta
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/ScrapersStatusResponse'
+        '500':
+          $ref: '#/components/responses/Internal500'
+
+  /ingesta/avisos:
+    post:
+      tags:
+        - Ingesta
+      operationId: postAvisos
+      summary: Ingestar un lote de avisos inmobiliarios con deduplicación
+      description: |
+        El middleware valida únicamente la envoltura (`IngestaLoteSchema`, `.strict()`, límite de body 2 MB
+        y máximo configurable por `INGESTA_MAX_AVISOS_LOTE`, default 500).
+        Cada elemento de `avisos` se valida individualmente dentro del servicio contra
+        `AvisoCrudoIngestaSchema`; un aviso inválido o fuera de Tres de Febrero incrementa `fallidos`
+        y se registra en `detalleFallidos` sin rechazar todo el lote con `400`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngestaLote'
+            example:
+              fuente: argenprop
+              avisos:
+                - idExterno: '17552988'
+                  fuente: argenprop
+                  url: https://www.argenprop.com/galpon-en-alquiler-en-caseros--17552988
+                  titulo: Galpón en alquiler en Caseros
+                  tipo: galpon
+                  operacion: alquiler
+                  precio: 2500
+                  moneda: USD
+                  direccion: Av. San Martín 2500
+                  localidad: Caseros
+                  lat: -34.6061
+                  lng: -58.5645
+                  superficieTotalM2: 450
+                  superficieCubiertaM2: 420
+                  fotos: []
+      responses:
+        '201':
+          description: Lote procesado con al menos un aviso nuevo creado (`nuevos > 0`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultadoIngestaEnvelope'
+        '200':
+          description: Lote procesado sin avisos nuevos (`nuevos === 0`, solo actualizaciones o fallidos)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultadoIngestaEnvelope'
+        '400':
+          $ref: '#/components/responses/ValidationError400'
+        '503':
+          description: Base de datos no disponible al iniciar o cerrar la corrida (`DB_UNAVAILABLE`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          $ref: '#/components/responses/Internal500'
+
+  /catastro/parcela:
+    get:
+      tags:
+        - Catastro
+      operationId: getParcelaPorCoordenada
+      summary: Consultar datos catastrales y urbanísticos orientativos por coordenada
+      description: |
+        Valida pertenencia al Partido de Tres de Febrero, aplica caché LRU en memoria (TTL 24h)
+        y consulta el WFS oficial (`geonode:Parcelario`) por micro-BBOX, desambiguando por
+        contención puntual con Turf.js. Ante falla o timeout del Geoportal responde con
+        `fuente: fallback_geojson`.
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          description: Latitud WGS84 dentro de Tres de Febrero (`-90` a `90`)
+          schema:
+            type: number
+            minimum: -90
+            maximum: 90
+          example: -34.60712
+        - name: lng
+          in: query
+          required: true
+          description: Longitud WGS84 dentro de Tres de Febrero (`-180` a `180`)
+          schema:
+            type: number
+            minimum: -180
+            maximum: 180
+          example: -58.56738
+      responses:
+        '200':
+          description: Datos catastrales orientativos de la parcela
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                  - data
+                properties:
+                  success:
+                    type: boolean
+                    const: true
+                  data:
+                    $ref: '#/components/schemas/DatosCatastrales'
+              example:
+                success: true
+                data:
+                  partidaArba: '117014603'
+                  nomenclaturaCatastral: '117040N00000000000000000000000650000024000'
+                  nomenclaturaLegible: 'Circunscripción 4 · Sección N · Manzana 65 · Parcela 24'
+                  zonaVigente: C1
+                  zonaAnteriorCpu: C1
+                  subzona: null
+                  macrozonaTexto: Desarrollo Prioritario
+                  usosSuelo: C
+                  enCorredorC2: false
+                  fos: 0.6
+                  fot: 3
+                  alturaMax: 3
+                  superficieParcelaM2: 299.04
+                  fuente: geoportal_wfs
+                  precision: exacta
+                  avisoOrientativo: 'Información urbanística de carácter orientativo. No garantiza factibilidad ni habilitación comercial; verificar siempre ante Planeamiento Urbano / Habilitaciones Comerciales.'
+        '400':
+          $ref: '#/components/responses/ValidationError400'
+        '422':
+          $ref: '#/components/responses/BusinessRule422'
+        '500':
+          $ref: '#/components/responses/Internal500'
+
+  /inmuebles/imagen:
+    get:
+      tags:
+        - Inmuebles
+      operationId: getImagenProxy
+      summary: Proxy seguro con caché para imágenes de portales inmobiliarios
+      description: |
+        Evita bloqueos ORB/CORB en navegadores validando la URL contra la allowlist de dominios
+        de portales definida en `shared/` (`DOMINIOS_IMAGEN_PERMITIDOS`) y aplicando caché LRU en memoria.
+      parameters:
+        - name: url
+          in: query
+          required: true
+          description: URL HTTPS absoluta de una imagen perteneciente a un dominio permitido
+          schema:
+            type: string
+            format: uri
+          example: https://www.argenprop.com/static-content/68804702/2cbf3f74-0f8d-421c-92cd-de7d37c293fb_u_small.jpg
+      responses:
+        '200':
+          description: Binario de imagen servido desde caché o portal origen
+          headers:
+            Cache-Control:
+              description: Política de caché pública del navegador (24 horas)
+              schema:
+                type: string
+                example: public, max-age=86400
+            Cross-Origin-Resource-Policy:
+              description: Permite embeber el recurso en orígenes cruzados del frontend
+              schema:
+                type: string
+                example: cross-origin
+            X-Content-Type-Options:
+              description: Previene MIME sniffing
+              schema:
+                type: string
+                example: nosniff
+            X-Cache:
+              description: Indica si la imagen salió de la caché LRU en memoria
+              schema:
+                type: string
+                enum:
+                  - HIT
+                  - MISS
+          content:
+            image/*:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/ValidationError400'
+        '404':
+          $ref: '#/components/responses/NotFound404'
+        '502':
+          description: |
+            Falla o rechazo al consultar el recurso remoto (`UNSAFE_IMAGE_REDIRECT`,
+            `UPSTREAM_IMAGE_FETCH_ERROR`, `UPSTREAM_IMAGE_REDIRECT_ERROR`,
+            `UPSTREAM_IMAGE_ERROR`, `INVALID_IMAGE_CONTENT_TYPE`, `IMAGE_TOO_LARGE`, `EMPTY_IMAGE`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '504':
+          description: Timeout al descargar la imagen desde el portal origen (`UPSTREAM_IMAGE_TIMEOUT`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          $ref: '#/components/responses/Internal500'
+
+components:
+  responses:
+    ValidationError400:
+      description: Parámetros o cuerpo inválido según esquema Zod (`VALIDATION_ERROR`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    NotFound404:
+      description: Recurso solicitado inexistente (`NOT_FOUND`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    BusinessRule422:
+      description: Regla de negocio no satisfecha (`UNPROCESSABLE_ENTITY`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    Internal500:
+      description: Error interno no controlado procesado por `errorHandler` (`INTERNAL_SERVER_ERROR`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+
+  schemas:
+    FuenteDatos:
+      type: string
+      enum:
+        - argenprop
+        - zonaprop
+        - properati
+        - manual_municipal
+        - planilla_externa
+        - baja_comercial
+
+    Moneda:
+      type: string
+      enum:
+        - USD
+        - ARS
+
+    TipoOperacion:
+      type: string
+      enum:
+        - venta
+        - alquiler
+
+    EstadoCorrida:
+      type: string
+      enum:
+        - OK
+        - FALLO
+        - EN_PROCESO
+
+    SemaforoSalud:
+      type: string
+      enum:
+        - VERDE
+        - AMARILLO
+        - ROJO
+
+    MotivoFalloIngesta:
+      type: string
+      enum:
+        - ZOD_INVALIDO
+        - TIPO_NO_APTO
+        - SIN_COORDENADAS
+        - FUERA_DE_PARTIDO
+        - INMUEBLE_NO_RESOLUBLE
+        - CONFLICTO_UNICIDAD
+        - ERROR_BD
+        - ERROR_DESCONOCIDO
+
+    ErrorEnvelope:
+      type: object
+      required:
+        - success
+        - error
+      properties:
+        success:
+          type: boolean
+          const: false
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              description: Información adicional opcional (ej. ZodIssue[] o metadata de regla)
+
+    HealthPayload:
+      type: object
+      required:
+        - status
+        - db
+        - timestamp
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - error
+        db:
+          type: string
+          enum:
+            - connected
+            - disconnected
+        timestamp:
+          type: string
+          format: date-time
+
+    HealthResponse:
+      type: object
+      required:
+        - success
+        - status
+        - db
+        - timestamp
+        - data
+      properties:
+        success:
+          type: boolean
+          const: true
+        status:
+          type: string
+          enum:
+            - ok
+            - error
+        db:
+          type: string
+          enum:
+            - connected
+            - disconnected
+        timestamp:
+          type: string
+          format: date-time
+        data:
+          $ref: '#/components/schemas/HealthPayload'
+
+    MetricasCorridaStatus:
+      type: object
+      required:
+        - totalLeidos
+        - nuevos
+        - actualizados
+        - fallidos
+      properties:
+        totalLeidos:
+          type: integer
+          minimum: 0
+        nuevos:
+          type: integer
+          minimum: 0
+        actualizados:
+          type: integer
+          minimum: 0
+        fallidos:
+          type: integer
+          minimum: 0
+
+    ScraperFuenteStatus:
+      type: object
+      required:
+        - fuente
+        - nombreDisplay
+        - estadoSalud
+        - estadoUltimaCorrida
+        - ultimaCorridaAt
+        - fechaFin
+        - horasDesdeUltimaCorrida
+        - metricasUltimaCorrida
+        - mensajeError
+        - detalleAlerta
+      properties:
+        fuente:
+          $ref: '#/components/schemas/FuenteDatos'
+        nombreDisplay:
+          type: string
+          minLength: 1
+        estadoSalud:
+          $ref: '#/components/schemas/SemaforoSalud'
+        estadoUltimaCorrida:
+          oneOf:
+            - $ref: '#/components/schemas/EstadoCorrida'
+            - type: 'null'
+        ultimaCorridaAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        fechaFin:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        horasDesdeUltimaCorrida:
+          type:
+            - number
+            - 'null'
+        metricasUltimaCorrida:
+          oneOf:
+            - $ref: '#/components/schemas/MetricasCorridaStatus'
+            - type: 'null'
+        mensajeError:
+          type:
+            - string
+            - 'null'
+        detalleAlerta:
+          type:
+            - string
+            - 'null'
+
+    ScrapersStatusResponse:
+      type: object
+      required:
+        - estadoGlobal
+        - timestamp
+        - fuentes
+      properties:
+        estadoGlobal:
+          $ref: '#/components/schemas/SemaforoSalud'
+        timestamp:
+          type: string
+          format: date-time
+        fuentes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScraperFuenteStatus'
+
+    AvisoCrudoIngesta:
+      type: object
+      required:
+        - idExterno
+        - url
+        - titulo
+        - tipo
+        - operacion
+        - direccion
+        - localidad
+      properties:
+        idExterno:
+          type: string
+          minLength: 1
+        fuente:
+          $ref: '#/components/schemas/FuenteDatos'
+        url:
+          type: string
+          format: uri
+        titulo:
+          type: string
+          minLength: 1
+        descripcion:
+          type:
+            - string
+            - 'null'
+        tipo:
+          type: string
+          enum:
+            - local
+            - galpon
+            - oficina
+            - terreno
+            - otro
+        operacion:
+          $ref: '#/components/schemas/TipoOperacion'
+        precio:
+          type:
+            - number
+            - 'null'
+          minimum: 0
+        expensas:
+          type:
+            - number
+            - 'null'
+          minimum: 0
+        moneda:
+          $ref: '#/components/schemas/Moneda'
+        direccion:
+          type: string
+          minLength: 1
+        localidad:
+          type: string
+          minLength: 1
+        lat:
+          type:
+            - number
+            - 'null'
+          minimum: -90
+          maximum: 90
+        lng:
+          type:
+            - number
+            - 'null'
+          minimum: -180
+          maximum: 180
+        superficieTotalM2:
+          type:
+            - number
+            - 'null'
+          exclusiveMinimum: 0
+        superficieCubiertaM2:
+          type:
+            - number
+            - 'null'
+          exclusiveMinimum: 0
+        caracteristicasExtra:
+          type: array
+          items:
+            type: string
+        anunciante:
+          type:
+            - string
+            - 'null'
+        comercializadora:
+          type:
+            - string
+            - 'null'
+        contactoTelefono:
+          type:
+            - string
+            - 'null'
+        fotos:
+          type: array
+          items:
+            type: string
+            format: uri
+
+    IngestaLote:
+      type: object
+      additionalProperties: false
+      required:
+        - fuente
+        - avisos
+      properties:
+        fuente:
+          $ref: '#/components/schemas/FuenteDatos'
+        avisos:
+          type: array
+          minItems: 1
+          maxItems: 500
+          description: El techo real en runtime proviene de `env.INGESTA_MAX_AVISOS_LOTE` (default 500).
+          items:
+            $ref: '#/components/schemas/AvisoCrudoIngesta'
+
+    FalloIngesta:
+      type: object
+      required:
+        - indice
+        - idExterno
+        - motivo
+        - detalle
+      properties:
+        indice:
+          type: integer
+          minimum: 0
+        idExterno:
+          type:
+            - string
+            - 'null'
+        motivo:
+          $ref: '#/components/schemas/MotivoFalloIngesta'
+        detalle:
+          type: string
+
+    ResultadoIngesta:
+      type: object
+      required:
+        - corridaId
+        - estadoCorrida
+        - totalLeidos
+        - nuevos
+        - actualizados
+        - fallidos
+        - detalleFallidos
+      properties:
+        corridaId:
+          type: string
+          format: uuid
+        estadoCorrida:
+          $ref: '#/components/schemas/EstadoCorrida'
+        totalLeidos:
+          type: integer
+          minimum: 0
+        nuevos:
+          type: integer
+          minimum: 0
+        actualizados:
+          type: integer
+          minimum: 0
+        fallidos:
+          type: integer
+          minimum: 0
+        detalleFallidos:
+          type: array
+          items:
+            $ref: '#/components/schemas/FalloIngesta'
+
+    ResultadoIngestaEnvelope:
+      type: object
+      required:
+        - success
+        - data
+      properties:
+        success:
+          type: boolean
+          const: true
+        data:
+          $ref: '#/components/schemas/ResultadoIngesta'
+
+    DatosCatastrales:
+      type: object
+      required:
+        - partidaArba
+        - nomenclaturaCatastral
+        - nomenclaturaLegible
+        - zonaVigente
+        - zonaAnteriorCpu
+        - subzona
+        - macrozonaTexto
+        - usosSuelo
+        - enCorredorC2
+        - fos
+        - fot
+        - alturaMax
+        - superficieParcelaM2
+        - fuente
+        - precision
+        - avisoOrientativo
+      properties:
+        partidaArba:
+          type:
+            - string
+            - 'null'
+        nomenclaturaCatastral:
+          type:
+            - string
+            - 'null'
+        nomenclaturaLegible:
+          type:
+            - string
+            - 'null'
+        zonaVigente:
+          type:
+            - string
+            - 'null'
+        zonaAnteriorCpu:
+          type:
+            - string
+            - 'null'
+        subzona:
+          type:
+            - string
+            - 'null'
+        macrozonaTexto:
+          type:
+            - string
+            - 'null'
+        usosSuelo:
+          type:
+            - string
+            - 'null'
+        enCorredorC2:
+          type:
+            - boolean
+            - 'null'
+        fos:
+          type:
+            - number
+            - 'null'
+        fot:
+          type:
+            - number
+            - 'null'
+        alturaMax:
+          type:
+            - number
+            - 'null'
+        superficieParcelaM2:
+          type:
+            - number
+            - 'null'
+        fuente:
+          type: string
+          enum:
+            - geoportal_wfs
+            - fallback_geojson
+        precision:
+          type: string
+          enum:
+            - exacta
+            - aproximada
+        avisoOrientativo:
+          type: string
+          minLength: 1
