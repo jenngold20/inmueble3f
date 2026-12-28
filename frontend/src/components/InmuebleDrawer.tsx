@@ -114,7 +114,11 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, esFavo
 
     return () => {
       document.removeEventListener('keydown', manejarTeclado);
-      origenFocoRef.current?.focus();
+      if (origenFocoRef.current?.isConnected) {
+        origenFocoRef.current.focus();
+      } else {
+        document.querySelector<HTMLElement>('[aria-label="Listado de inmuebles"]')?.focus();
+      }
     };
   }, [onCerrar]);
 
@@ -136,7 +140,7 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, esFavo
         role="dialog"
         aria-modal={esMovil}
         aria-labelledby="ficha-titulo"
-        className="absolute inset-x-0 bottom-0 z-[1000] flex max-h-[85%] flex-col overflow-hidden rounded-t-xl border-t border-slate-200 bg-white shadow-2xl md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-t-0"
+        className="fixed inset-x-0 bottom-0 z-[1000] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-xl border-t border-slate-200 bg-white shadow-2xl md:absolute md:inset-x-auto md:bottom-0 md:right-0 md:top-0 md:max-h-none md:w-[400px] md:rounded-none md:border-l md:border-t-0"
       >
         <header className="flex items-start justify-between gap-3 border-b border-slate-200 p-4">
         <div className="min-w-0 space-y-1">

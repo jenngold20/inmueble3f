@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
           <span className="font-semibold text-slate-100">
             Municipalidad de Tres de Febrero
           </span>
-          <span className="hidden md:inline text-slate-600">•</span>
+          <span className="hidden md:inline text-slate-600" aria-hidden="true">•</span>
           <span className="hidden md:inline text-slate-400">
             Secretaría de Trabajo y Producción • Dirección de Inversiones
           </span>
@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
             <span className="sm:hidden">Contacto</span>
           </a>
 
-          <span className="text-slate-700">|</span>
+          <span className="text-slate-700" aria-hidden="true">|</span>
 
           <a
             href="https://tresdefebrero.gob.ar"
@@ -76,14 +76,14 @@ export const Footer: React.FC = () => {
 
         {/* Firma obligatoria de autoría y copyright derecha */}
         <div className="flex items-center gap-3">
-          <span className="text-slate-500 hidden lg:inline">
+          <span className="text-slate-300 hidden lg:inline">
             © {anioActual} 3F
           </span>
           <span
             className="inline-flex items-center gap-1.5 rounded-full bg-municipal-800 px-2.5 py-0.5 text-slate-200 border border-municipal-700 font-medium tracking-tight shadow-sm"
             title="Área de Modernización y Tecnologías de Tres de Febrero"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-marca-naranja animate-pulse"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-marca-naranja motion-safe:animate-pulse" aria-hidden="true"></span>
             Desarrollado por Tecno 3F
           </span>
         </div>
