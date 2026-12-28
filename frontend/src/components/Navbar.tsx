@@ -27,13 +27,13 @@ export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefres
   };
 
   return (
-    <header className="h-16 bg-municipal-800 border-b-2 border-marca-naranja text-white flex items-center justify-between gap-2 px-3 md:px-6 z-20 shadow-md">
+    <header className="h-16 bg-municipal-800 border-b-2 border-marca-naranja text-white flex items-center justify-between gap-2 px-3 md:px-6 z-[500] shadow-md">
       <div className="flex min-w-0 items-center space-x-3">
         <div className="w-8 h-8 shrink-0 rounded-lg bg-municipal-500 flex items-center justify-center font-bold text-white shadow-inner">
           3F
         </div>
         <div className="min-w-0">
-          <h1 className="truncate text-base font-semibold leading-tight tracking-tight">
+          <h1 className="line-clamp-2 text-sm font-semibold sm:line-clamp-1 sm:text-base leading-tight tracking-tight">
             Plataforma Inmobiliaria 3F
           </h1>
           <p className="hidden truncate text-xs text-municipal-100 font-medium sm:block">
@@ -42,11 +42,11 @@ export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefres
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center space-x-2 md:space-x-4">
+      <div className="flex shrink-0 items-center space-x-1 md:space-x-4">
         {/* Toggle Sidebar Móvil */}
         <button
           onClick={onToggleSidebar}
-          className="md:hidden p-1.5 rounded-md hover:bg-municipal-700 text-municipal-100 hover:text-white transition-colors cursor-pointer"
+          className="inline-flex md:hidden min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-municipal-700 text-municipal-100 hover:text-white transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca-amarillo cursor-pointer"
           title={sidebarAbierto ? 'Cerrar filtros' : 'Abrir filtros'}
           aria-label={sidebarAbierto ? 'Cerrar filtros' : 'Abrir filtros'}
         >
@@ -70,23 +70,23 @@ export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefres
         />
 
         {/* Badge de Estado del Sistema */}
-        <div className="flex items-center space-x-2 text-xs">
+        <div className="flex items-center space-x-1 md:space-x-2 text-xs">
           {loading ? (
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-amber-950/70 text-amber-300 border border-amber-800">
-              <span className="w-2 h-2 mr-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <div className="inline-flex items-center px-2 md:px-3 py-1 rounded-full bg-amber-950/70 text-amber-300 border border-amber-800">
+              <span className="w-2 h-2 md:mr-2 rounded-full bg-amber-400 animate-pulse"></span>
               <span className="sr-only md:not-sr-only">Verificando Backend & DB...</span>
             </div>
           ) : isConnected ? (
             <div
-              className="inline-flex items-center px-3 py-1 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-800 shadow-sm"
+              className="inline-flex items-center px-2 md:px-3 py-1 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-800 shadow-sm"
               title={`Último chequeo: ${new Date(health.timestamp).toLocaleTimeString()}`}
             >
-              <span className="w-2 h-2 mr-2 rounded-full bg-emerald-400"></span>
+              <span className="w-2 h-2 md:mr-2 rounded-full bg-emerald-400"></span>
               <span className="sr-only font-medium md:not-sr-only">Backend & DB: Conectados</span>
             </div>
           ) : (
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-rose-950/70 text-rose-300 border border-rose-800">
-              <span className="w-2 h-2 mr-2 rounded-full bg-rose-400 animate-ping"></span>
+            <div className="inline-flex items-center px-2 md:px-3 py-1 rounded-full bg-rose-950/70 text-rose-300 border border-rose-800">
+              <span className="w-2 h-2 md:mr-2 rounded-full bg-rose-400 animate-ping"></span>
               <span className="sr-only font-medium md:not-sr-only">Backend / DB Desconectados</span>
             </div>
           )}
@@ -94,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ health, loading, error, onRefres
           <button
             onClick={handleGlobalRefresh}
             disabled={loading || loadingScraper}
-            className="p-1.5 rounded-md hover:bg-municipal-700 text-municipal-100 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-municipal-700 text-municipal-100 hover:text-white transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca-amarillo cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
             title="Reintentar verificación completa"
             aria-label="Reintentar verificación completa"
           >

@@ -80,7 +80,7 @@ export const ScraperHealthBadge: React.FC<ScraperHealthBadgeProps> = ({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-municipal-800 focus:ring-marca-amarillo cursor-pointer ${
+        className={`inline-flex min-h-11 min-w-11 items-center justify-center px-2 md:px-3 py-1 rounded-full text-xs font-medium border shadow-sm transition-all motion-reduce:transition-none md:min-h-0 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-municipal-800 focus:ring-marca-amarillo cursor-pointer ${
           config.bgBadge
         } ${config.textBadge} ${config.borderBadge}`}
         title="Ver estado de ingesta de portales inmobiliarios"
@@ -92,9 +92,9 @@ export const ScraperHealthBadge: React.FC<ScraperHealthBadgeProps> = ({
             loading ? 'animate-pulse' : estado === 'ROJO' ? 'animate-ping' : ''
           }`}
         />
-        <span>{loading ? 'Verificando fuentes...' : config.label}</span>
+        <span className="sr-only md:not-sr-only">{loading ? 'Verificando fuentes...' : config.label}</span>
         <svg
-          className={`ml-1.5 w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`ml-1.5 w-3.5 h-3.5 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -105,7 +105,7 @@ export const ScraperHealthBadge: React.FC<ScraperHealthBadgeProps> = ({
 
       {/* Popover desplegable con detalle de portales */}
       {open && (
-        <div className="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl border border-slate-200 z-50 text-slate-800 p-4 animate-in fade-in zoom-in-95 duration-100">
+        <div className="fixed inset-x-3 top-16 mt-2 md:absolute md:inset-x-auto md:right-0 md:top-full md:w-80 bg-white rounded-lg shadow-xl border border-slate-200 z-50 text-slate-800 p-4 animate-in fade-in zoom-in-95 duration-100">
           <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
             <h3 className="font-bold text-xs uppercase tracking-wider text-slate-800">
               Salud de Fuentes Inmobiliarias
@@ -134,7 +134,7 @@ export const ScraperHealthBadge: React.FC<ScraperHealthBadgeProps> = ({
                 return (
                   <li
                     key={f.fuente}
-                    className="p-2.5 rounded-md bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors"
+                    className="p-2.5 rounded-md bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors motion-reduce:transition-none"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-xs text-slate-900">{f.nombreDisplay}</span>
