@@ -4,6 +4,7 @@ import { ZONA_INFO } from '../constants/zonas';
 import type { Inmueble } from '../schemas/inmueble.schema';
 import { formatearM2, formatearPrecio } from '../utils/format';
 import { obtenerAvisoPrincipal } from '../utils/inmueble';
+import { BotonFavorito } from './BotonFavorito';
 import { ContactoAviso } from './ContactoAviso';
 import { DatosCatastralesBox } from './DatosCatastralesBox';
 import { GaleriaFotos } from './GaleriaFotos';
@@ -11,6 +12,8 @@ import { ZonaBadge } from './ZonaBadge';
 
 interface InmuebleDrawerProps {
   inmueble: Inmueble;
+  esFavorito: boolean;
+  onAlternarFavorito: (id: string) => void;
   onCerrar: () => void;
 }
 
@@ -47,7 +50,7 @@ function useEsMovil(): boolean {
  * el foco vuelve al elemento que lo tenía antes de abrirse (tarjeta o pin).
  * No se remonta al cambiar de inmueble (la galería se reinicia con su propia key).
  */
-export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerrar }) => {
+export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, esFavorito, onAlternarFavorito, onCerrar }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const botonCerrarRef = useRef<HTMLButtonElement>(null);
@@ -145,17 +148,24 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, onCerr
           </h2>
           <p className="text-sm text-slate-600">{inmueble.localidad}</p>
         </div>
-        <button
-          ref={botonCerrarRef}
-          type="button"
-          onClick={onCerrar}
-          aria-label="Cerrar ficha"
-          className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500"
-        >
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <div className="flex shrink-0 items-center">
+          <BotonFavorito
+            direccion={inmueble.direccion}
+            activo={esFavorito}
+            onAlternar={() => onAlternarFavorito(inmueble.id)}
+          />
+          <button
+            ref={botonCerrarRef}
+            type="button"
+            onClick={onCerrar}
+            aria-label="Cerrar ficha"
+            className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500"
+          >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
       </header>
 
       <div className="flex-1 overflow-y-auto overscroll-contain">

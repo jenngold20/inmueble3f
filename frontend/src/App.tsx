@@ -9,6 +9,8 @@ import { useInmuebles } from './hooks/useInmuebles';
 import { useInmueblesFiltrados } from './hooks/useInmueblesFiltrados';
 import { FILTROS_INICIALES, type FiltrosInmuebles } from './schemas/filtros.schema';
 import { useFiltrosUrl } from './hooks/useFiltrosUrl';
+import { useFavoritos } from './hooks/useFavoritos';
+import { filtrarCartera } from './utils/favoritos';
 import { leerEstadoURL } from './utils/filtros-url';
 
 export const App: React.FC = () => {
@@ -35,10 +37,18 @@ export const App: React.FC = () => {
     setResetVersion((v) => v + 1);
   }, []);
 
+  // Cartera de favoritos (CARD-FAV-01): muestra todo lo guardado, sin aplicar los filtros.
+  const { favoritos, alternar: alternarFavorito, vaciar: vaciarCartera } = useFavoritos();
+  const [vistaCartera, setVistaCartera] = useState(false);
+  const cartera = useMemo(() => filtrarCartera(inmuebles, favoritos), [inmuebles, favoritos]);
+  const inmueblesVisibles = vistaCartera ? cartera : inmueblesFiltrados;
+
   const [seleccionadoId, setSeleccionadoId] = useState<string | null>(() => estadoInicial.inmuebleId);
+  // En la cartera se busca en todo el catálogo: quitar un favorito desde su ficha no debe cerrarla.
+  const seleccionables = vistaCartera ? inmuebles : inmueblesFiltrados;
   const seleccionado = useMemo(
-    () => inmueblesFiltrados.find((inmueble) => inmueble.id === seleccionadoId) ?? null,
-    [inmueblesFiltrados, seleccionadoId],
+    () => seleccionables.find((inmueble) => inmueble.id === seleccionadoId) ?? null,
+    [seleccionables, seleccionadoId],
   );
 
   // Si un filtro oculta el inmueble abierto (o el id de la URL no existe), limpiamos la selección
@@ -67,6 +77,11 @@ export const App: React.FC = () => {
 
   const seleccionar = useCallback((id: string) => setSeleccionadoId(id), []);
   const cerrarFicha = useCallback(() => setSeleccionadoId(null), []);
+
+  const cambiarVista = (verCartera: boolean) => {
+    setVistaCartera(verCartera);
+    if (verCartera && seleccionadoId !== null && !favoritos.includes(seleccionadoId)) cerrarFicha();
+  };
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -133,7 +148,13 @@ export const App: React.FC = () => {
           />
         )}
         <Sidebar
-          inmuebles={inmueblesFiltrados}
+          inmuebles={inmueblesVisibles}
+          favoritos={favoritos}
+          cantidadCartera={cartera.length}
+          vistaCartera={vistaCartera}
+          onCambiarVista={cambiarVista}
+          onAlternarFavorito={alternarFavorito}
+          onVaciarCartera={vaciarCartera}
           totalInmuebles={inmuebles.length}
           loading={cargandoInmuebles}
           error={errorInmuebles}
@@ -151,8 +172,15 @@ export const App: React.FC = () => {
           abierto={sidebarAbierto}
           onCerrar={() => setSidebarAbierto(false)}
         />
-        <MapView inmuebles={inmueblesFiltrados} seleccionadoId={seleccionadoId} onSeleccionar={seleccionar} />
-        {seleccionado && <InmuebleDrawer inmueble={seleccionado} onCerrar={cerrarFicha} />}
+        <MapView inmuebles={inmueblesVisibles} seleccionadoId={seleccionadoId} onSeleccionar={seleccionar} />
+        {seleccionado && (
+          <InmuebleDrawer
+            inmueble={seleccionado}
+            esFavorito={favoritos.includes(seleccionado.id)}
+            onAlternarFavorito={alternarFavorito}
+            onCerrar={cerrarFicha}
+          />
+        )}
       </main>
       <Footer />
     </div>

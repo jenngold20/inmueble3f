@@ -1,11 +1,20 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import type { ErroresRangoFiltros, FiltrosInmuebles } from '../schemas/filtros.schema';
 import type { Inmueble } from '../schemas/inmueble.schema';
+import type { Favoritos } from '../schemas/favoritos.schema';
+import { ConfirmDialog } from './ConfirmDialog';
 import { FiltersPanel } from './FiltersPanel';
 import { InmuebleCard, InmuebleCardSkeleton } from './InmuebleCard';
 
 interface SidebarProps {
+  /** Inmuebles de la vista activa: filtrados o la cartera completa. */
   inmuebles: Inmueble[];
+  favoritos: Favoritos;
+  cantidadCartera: number;
+  vistaCartera: boolean;
+  onCambiarVista: (verCartera: boolean) => void;
+  onAlternarFavorito: (id: string) => void;
+  onVaciarCartera: () => void;
   totalInmuebles: number;
   loading: boolean;
   error: string | null;
@@ -33,8 +42,20 @@ const BOTON_REINTENTAR =
 const BOTON_RESTABLECER =
   'mt-3 min-h-11 cursor-pointer rounded-md bg-municipal-600 px-4 text-sm font-semibold text-white hover:bg-municipal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500 focus-visible:ring-offset-2';
 
+const BOTON_VISTA =
+  'min-h-11 flex-1 cursor-pointer rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500 focus-visible:ring-offset-1 motion-reduce:transition-none';
+
+const claseBotonVista = (activa: boolean): string =>
+  `${BOTON_VISTA} ${activa ? 'bg-municipal-600 text-white' : 'text-slate-700 hover:bg-municipal-50'}`;
+
 export const Sidebar: React.FC<SidebarProps> = ({
   inmuebles,
+  favoritos,
+  cantidadCartera,
+  vistaCartera,
+  onCambiarVista,
+  onAlternarFavorito,
+  onVaciarCartera,
   totalInmuebles,
   loading,
   error,
@@ -52,8 +73,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
   abierto = true,
   onCerrar,
 }) => {
+  const listaRef = useRef<HTMLDivElement>(null);
+  const [confirmandoVaciado, setConfirmandoVaciado] = useState(false);
+
+  const alternarFavorito = (id: string) => {
+    onAlternarFavorito(id);
+    // En la cartera la tarjeta desaparece al quitarla: el foco pasa al listado para no perderse.
+    if (vistaCartera) listaRef.current?.focus();
+  };
+
+  const vaciarCartera = () => {
+    onVaciarCartera();
+    setConfirmandoVaciado(false);
+    listaRef.current?.focus();
+  };
+
   const hayResultados = !loading && !error && inmuebles.length > 0;
-  const sinResultados = !loading && !error && inmuebles.length === 0;
+  const carteraVacia = vistaCartera && !loading && !error && inmuebles.length === 0;
+  const sinResultados = !vistaCartera && !loading && !error && inmuebles.length === 0;
   const hayErrorRango = erroresRango.superficie !== null || erroresRango.precio !== null;
   const sinResultadosPorFiltros = sinResultados && hayFiltrosActivos && totalInmuebles > 0;
 
@@ -61,7 +98,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     ? 'Cargando…'
     : error
       ? ''
-      : hayFiltrosActivos
+      : hayFiltrosActivos && !vistaCartera
         ? `Mostrando ${inmuebles.length} de ${totalInmuebles}`
         : `${inmuebles.length} ${inmuebles.length === 1 ? 'inmueble' : 'inmuebles'}`;
 
@@ -123,15 +160,48 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="border-b border-slate-200 bg-white px-4 py-3">
           <div className="flex items-baseline justify-between gap-2">
             <h2 id="listado-titulo" className="text-sm font-bold uppercase tracking-wider text-slate-800">
-              Inmuebles disponibles
+              {vistaCartera ? 'Mi Cartera' : 'Inmuebles disponibles'}
             </h2>
             <p className="text-xs font-medium text-slate-600" aria-live="polite">
               {textoContador}
             </p>
           </div>
+          <div role="group" aria-label="Vista del listado" className="mt-2 flex gap-1 rounded-lg border border-slate-200 p-1">
+            <button
+              type="button"
+              aria-pressed={!vistaCartera}
+              onClick={() => onCambiarVista(false)}
+              className={claseBotonVista(!vistaCartera)}
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              aria-pressed={vistaCartera}
+              onClick={() => onCambiarVista(true)}
+              className={claseBotonVista(vistaCartera)}
+            >
+              Mi Cartera ({cantidadCartera})
+            </button>
+          </div>
+          {vistaCartera && cantidadCartera > 0 && (
+            <div className="mt-1 flex items-center justify-between gap-2">
+              <p className="text-xs text-slate-600">
+                {hayFiltrosActivos ? 'Los filtros no se aplican a la cartera.' : ''}
+              </p>
+              <button
+                type="button"
+                onClick={() => setConfirmandoVaciado(true)}
+                className="min-h-11 shrink-0 cursor-pointer rounded-md px-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700"
+              >
+                Vaciar selección
+              </button>
+            </div>
+          )}
         </div>
 
         <div
+          ref={listaRef}
           className="flex-1 overflow-y-auto overscroll-contain bg-slate-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-municipal-500"
           tabIndex={0}
           aria-label="Listado de inmuebles"
@@ -186,6 +256,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           )}
 
+          {carteraVacia && (
+            <div className="rounded-lg border border-dashed border-slate-300 bg-white p-4 text-center text-slate-700">
+              <p className="text-sm font-semibold">Todavía no guardaste inmuebles</p>
+              <p className="mt-1 text-xs text-slate-600">
+                Tocá la estrella de un inmueble para sumarlo a Mi Cartera.
+              </p>
+              <button type="button" onClick={() => onCambiarVista(false)} className={BOTON_RESTABLECER}>
+                Ver todos los inmuebles
+              </button>
+            </div>
+          )}
+
           {hayResultados && (
             <ul className="space-y-3">
               {inmuebles.map((inmueble) => (
@@ -193,6 +275,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <InmuebleCard
                     inmueble={inmueble}
                     seleccionado={inmueble.id === seleccionadoId}
+                    esFavorito={favoritos.includes(inmueble.id)}
+                    onAlternarFavorito={alternarFavorito}
                     onSeleccionar={(id) => {
                       onSeleccionar(id);
                       onCerrar?.();
@@ -204,6 +288,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
       </section>
+
+      {confirmandoVaciado && (
+        <ConfirmDialog
+          titulo="¿Vaciar Mi Cartera?"
+          mensaje={`Se ${cantidadCartera === 1 ? 'quitará 1 inmueble' : `quitarán ${cantidadCartera} inmuebles`} de tu selección. Esta acción no se puede deshacer.`}
+          textoConfirmar="Vaciar selección"
+          onConfirmar={vaciarCartera}
+          onCancelar={() => setConfirmandoVaciado(false)}
+        />
+      )}
     </aside>
   );
 };
