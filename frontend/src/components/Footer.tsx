@@ -80,7 +80,7 @@ export const Footer: React.FC = () => {
             © {anioActual} 3F
           </span>
           <span
-            className="inline-flex items-center gap-1.5 rounded-full bg-slate-800/90 px-2.5 py-0.5 text-slate-200 border border-slate-700/80 font-medium tracking-tight shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-full bg-municipal-800 px-2.5 py-0.5 text-slate-200 border border-municipal-700 font-medium tracking-tight shadow-sm"
             title="Área de Modernización y Tecnologías de Tres de Febrero"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-marca-naranja animate-pulse"></span>

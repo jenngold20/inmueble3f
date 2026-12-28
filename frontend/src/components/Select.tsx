@@ -208,7 +208,11 @@ export function Select<T extends string | number | null = string | null>({
                 </svg>
                 <input
                   ref={searchInputRef}
+                  id={`${selectId}-busqueda`}
+                  name={`${selectId}-busqueda`}
                   type="text"
+                  autoComplete="off"
+                  aria-label={searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={searchPlaceholder}
