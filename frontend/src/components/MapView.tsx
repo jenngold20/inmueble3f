@@ -72,7 +72,9 @@ const ControlarVistaSeleccionado: React.FC<ControlarVistaSeleccionadoProps> = ({
  * referencia y pines. Las capas se validan y memorizan una sola vez en
  * geojson.service. Una zona se muestra solo si su grupo y su código están
  * encendidos (CARD-GEO-10).
- * Panes: límite (410) < localidades (415) < zonificación (420) < etiquetas (430) < pines (600).
+ * Panes: límite (410) < localidades (415) < zonificación (420) < etiquetas (430) < pines (600)
+ * < tooltips (650) < popups (700). Los Tooltip y Popup dentro de un <Pane> heredan ese pane:
+ * hay que indicarles "tooltipPane" o "popupPane" para que no queden detrás de zonas y pines.
  */
 export const MapView: React.FC<MapViewProps> = ({ inmuebles, seleccionadoId, onSeleccionar }) => {
   const capas = useMemo(() => obtenerCapas(), []);

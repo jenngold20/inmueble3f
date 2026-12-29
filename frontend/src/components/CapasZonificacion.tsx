@@ -126,12 +126,12 @@ export const CapasZonificacion: React.FC<CapasZonificacionProps> = React.memo(
                 remove: (evento) => limpiarAccesibilidad(evento.target as LeafletGeoJSON),
               }}
             >
-              <Tooltip sticky direction="top" offset={[0, -8]} className="tooltip-zona">
+              <Tooltip pane="tooltipPane" sticky direction="top" offset={[0, -8]} className="tooltip-zona">
                 <span className="font-semibold">{propiedades.codigo}</span>
                 {' · '}
                 {propiedades.nombre}
               </Tooltip>
-              <Popup className="popup-zona" maxWidth={280}>
+              <Popup pane="popupPane" className="popup-zona" maxWidth={280}>
                 <PopupZona propiedades={propiedades} />
               </Popup>
             </GeoJSON>

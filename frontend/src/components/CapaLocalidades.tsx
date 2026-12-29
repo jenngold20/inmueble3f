@@ -134,7 +134,7 @@ export const CapaLocalidades: React.FC<CapaLocalidadesProps> = React.memo(
                   },
                 }}
               >
-                <Tooltip sticky direction="top" offset={[0, -8]} className="tooltip-localidad">
+                <Tooltip pane="tooltipPane" sticky direction="top" offset={[0, -8]} className="tooltip-localidad">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
                     <span
                       className="inline-block h-0.5 w-3 border-t-2 border-dashed"
@@ -144,7 +144,7 @@ export const CapaLocalidades: React.FC<CapaLocalidadesProps> = React.memo(
                     Localidad: {nombreVisible}
                   </span>
                 </Tooltip>
-                <Popup className="popup-zona" maxWidth={280}>
+                <Popup pane="popupPane" className="popup-zona" maxWidth={280}>
                   <div className="space-y-1">
                     <p className="flex items-center gap-1.5 text-sm font-bold text-municipal-800">
                       <span
