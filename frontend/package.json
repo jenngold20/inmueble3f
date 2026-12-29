@@ -11,7 +11,8 @@
     "test:capas": "npx tsx src/scripts/test-capas-geojson.ts",
     "test:capas-desglose": "npx tsx src/scripts/test-capas-desglose.ts",
     "test:favoritos": "npx tsx src/scripts/test-favoritos.ts",
-    "test": "npm run test:filtros && npm run test:capas && npm run test:capas-desglose && npm run test:favoritos"
+    "test:compartir": "npx tsx src/scripts/test-compartir.ts",
+    "test": "npm run test:filtros && npm run test:capas && npm run test:capas-desglose && npm run test:favoritos && npm run test:compartir"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
