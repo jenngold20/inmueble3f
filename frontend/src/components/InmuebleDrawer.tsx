@@ -4,6 +4,7 @@ import { ZONA_INFO } from '../constants/zonas';
 import type { Inmueble } from '../schemas/inmueble.schema';
 import { formatearM2, formatearPrecio } from '../utils/format';
 import { obtenerAvisoPrincipal } from '../utils/inmueble';
+import { BotonCompartir } from './BotonCompartir';
 import { BotonFavorito } from './BotonFavorito';
 import { ContactoAviso } from './ContactoAviso';
 import { DatosCatastralesBox } from './DatosCatastralesBox';
@@ -153,6 +154,7 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, esFavo
           <p className="text-sm text-slate-600">{inmueble.localidad}</p>
         </div>
         <div className="flex shrink-0 items-center">
+          <BotonCompartir inmueble={inmueble} />
           <BotonFavorito
             direccion={inmueble.direccion}
             activo={esFavorito}
