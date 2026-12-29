@@ -55,15 +55,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </button>
 
-        <div className="w-8 h-8 shrink-0 rounded-lg bg-municipal-500 flex items-center justify-center font-bold text-white shadow-inner">
-          3F
-        </div>
+        <img
+          src="/logo-3f.png"
+          alt="Municipalidad de Tres de Febrero"
+          width={1920}
+          height={2174}
+          className="h-11 w-auto shrink-0 object-contain drop-shadow-[0_0_1px_rgba(255,255,255,0.35)]"
+        />
+        <span className="hidden sm:block h-7 w-px shrink-0 bg-white/20" aria-hidden="true" />
         <div className="min-w-0">
           <h1 className="line-clamp-2 text-sm font-semibold sm:line-clamp-1 sm:text-base leading-tight tracking-tight">
             Plataforma Inmobiliaria 3F
           </h1>
           <p className="hidden truncate text-xs text-municipal-100 font-medium sm:block">
-            Dirección de Inversiones • Municipalidad de Tres de Febrero
+            Dirección de Inversiones - Municipalidad de Tres de Febrero
           </p>
         </div>
       </div>

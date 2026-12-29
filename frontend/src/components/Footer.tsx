@@ -16,9 +16,9 @@ export const Footer: React.FC = () => {
           <span className="font-semibold text-slate-100">
             Municipalidad de Tres de Febrero
           </span>
-          <span className="hidden md:inline text-slate-600" aria-hidden="true">•</span>
+          <span className="hidden md:inline text-slate-600" aria-hidden="true">-</span>
           <span className="hidden md:inline text-slate-400">
-            Secretaría de Trabajo y Producción • Dirección de Inversiones
+            Secretaría de Trabajo y Producción - Dirección de Inversiones
           </span>
         </div>
 
