@@ -73,15 +73,33 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  useFiltrosUrl(filtros, seleccionadoId);
+  // Solo reflejar el inmueble en la URL cuando coincide con los filtros activos (evita deep-links rotos desde Mi Cartera).
+  const inmuebleIdParaUrl = useMemo(() => {
+    if (seleccionadoId === null) return null;
+    if (cargandoInmuebles || errorInmuebles) return seleccionadoId;
+    return inmueblesFiltrados.some((inmueble) => inmueble.id === seleccionadoId)
+      ? seleccionadoId
+      : null;
+  }, [cargandoInmuebles, errorInmuebles, inmueblesFiltrados, seleccionadoId]);
+
+  useFiltrosUrl(filtros, inmuebleIdParaUrl);
 
   const seleccionar = useCallback((id: string) => setSeleccionadoId(id), []);
   const cerrarFicha = useCallback(() => setSeleccionadoId(null), []);
+  const cerrarSidebar = useCallback(() => setSidebarAbierto(false), []);
 
-  const cambiarVista = (verCartera: boolean) => {
-    setVistaCartera(verCartera);
-    if (verCartera && seleccionadoId !== null && !favoritos.includes(seleccionadoId)) cerrarFicha();
-  };
+  const cambiarVista = useCallback(
+    (verCartera: boolean) => {
+      setVistaCartera(verCartera);
+      if (verCartera && seleccionadoId !== null && !favoritos.includes(seleccionadoId)) cerrarFicha();
+    },
+    [seleccionadoId, favoritos, cerrarFicha],
+  );
+
+  const manejarVaciarCartera = useCallback(() => {
+    vaciarCartera();
+    if (vistaCartera) cerrarFicha();
+  }, [vaciarCartera, vistaCartera, cerrarFicha]);
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -142,8 +160,8 @@ export const App: React.FC = () => {
       <main className="flex flex-1 overflow-hidden relative">
         {sidebarAbierto && (
           <div
-            className="fixed inset-0 z-[5] bg-black/40 md:hidden"
-            onClick={() => setSidebarAbierto(false)}
+            className="fixed inset-0 top-16 z-[450] bg-black/40 md:hidden"
+            onClick={cerrarSidebar}
             aria-hidden="true"
           />
         )}
@@ -154,7 +172,7 @@ export const App: React.FC = () => {
           vistaCartera={vistaCartera}
           onCambiarVista={cambiarVista}
           onAlternarFavorito={alternarFavorito}
-          onVaciarCartera={vaciarCartera}
+          onVaciarCartera={manejarVaciarCartera}
           totalInmuebles={inmuebles.length}
           loading={cargandoInmuebles}
           error={errorInmuebles}
@@ -170,7 +188,7 @@ export const App: React.FC = () => {
           onActualizarFiltros={actualizarFiltros}
           onLimpiarFiltros={limpiarFiltros}
           abierto={sidebarAbierto}
-          onCerrar={() => setSidebarAbierto(false)}
+          onCerrar={cerrarSidebar}
         />
         <MapView inmuebles={inmueblesVisibles} seleccionadoId={seleccionadoId} onSeleccionar={seleccionar} />
         {seleccionado && (

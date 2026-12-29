@@ -54,7 +54,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     return () => {
       document.removeEventListener('keydown', manejarTeclado, true);
       document.body.style.overflow = overflowPrevio;
-      origenFoco?.focus();
+      if (origenFoco?.isConnected) {
+        origenFoco.focus();
+      }
     };
   }, []);
 

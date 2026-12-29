@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import type { ErroresRangoFiltros, FiltrosInmuebles } from '../schemas/filtros.schema';
 import type { Inmueble } from '../schemas/inmueble.schema';
 import type { Favoritos } from '../schemas/favoritos.schema';
@@ -76,17 +76,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const listaRef = useRef<HTMLDivElement>(null);
   const [confirmandoVaciado, setConfirmandoVaciado] = useState(false);
 
-  const alternarFavorito = (id: string) => {
-    onAlternarFavorito(id);
-    // En la cartera la tarjeta desaparece al quitarla: el foco pasa al listado para no perderse.
-    if (vistaCartera) listaRef.current?.focus();
-  };
+  const alternarFavorito = useCallback(
+    (id: string) => {
+      onAlternarFavorito(id);
+      // En la cartera la tarjeta desaparece al quitarla: el foco pasa al listado para no perderse.
+      if (vistaCartera) listaRef.current?.focus();
+    },
+    [onAlternarFavorito, vistaCartera],
+  );
 
-  const vaciarCartera = () => {
+  const seleccionarInmueble = useCallback(
+    (id: string) => {
+      onSeleccionar(id);
+      onCerrar?.();
+    },
+    [onSeleccionar, onCerrar],
+  );
+
+  const vaciarCartera = useCallback(() => {
     onVaciarCartera();
     setConfirmandoVaciado(false);
-    listaRef.current?.focus();
-  };
+    // Espera al desmontaje del ConfirmDialog para ubicar el foco sin colisión.
+    requestAnimationFrame(() => listaRef.current?.focus());
+  }, [onVaciarCartera]);
 
   const hayResultados = !loading && !error && inmuebles.length > 0;
   const carteraVacia = vistaCartera && !loading && !error && inmuebles.length === 0;
@@ -103,7 +115,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         : `${inmuebles.length} ${inmuebles.length === 1 ? 'inmueble' : 'inmuebles'}`;
 
   return (
-    <aside className={`fixed left-0 top-16 bottom-0 z-[100] w-80 flex flex-shrink-0 flex-col border-r border-slate-200 bg-white shadow-lg transition-transform duration-200 md:static md:top-auto md:bottom-auto md:z-10 md:w-96 md:shadow-sm ${
+    <aside className={`fixed left-0 top-16 bottom-0 z-[460] w-80 flex flex-shrink-0 flex-col border-r border-slate-200 bg-white shadow-lg transition-transform duration-200 motion-reduce:transition-none md:static md:top-auto md:bottom-auto md:z-10 md:w-96 md:shadow-sm ${
       !abierto ? '-translate-x-full md:translate-x-0' : ''
     }`}>
       <details className="group shrink-0 border-b border-slate-200 bg-slate-50">
@@ -143,6 +155,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </svg>
         </summary>
         <div className="max-h-[45vh] overflow-y-auto bg-white md:max-h-[50vh]">
+          {vistaCartera && (
+            <div className="flex items-center justify-between gap-2 border-b border-municipal-200 bg-municipal-50 px-3.5 py-2 text-xs text-municipal-800">
+              <span>Los filtros solo aplican en la vista «Todos».</span>
+              <button
+                type="button"
+                onClick={() => onCambiarVista(false)}
+                className="shrink-0 cursor-pointer rounded px-2 py-1 font-semibold underline hover:bg-municipal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500"
+              >
+                Ver todos
+              </button>
+            </div>
+          )}
           <FiltersPanel
             filtros={filtros}
             resetVersion={resetVersion}
@@ -184,18 +208,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
               Mi Cartera ({cantidadCartera})
             </button>
           </div>
-          {vistaCartera && cantidadCartera > 0 && (
+          {vistaCartera && (cantidadCartera > 0 || hayFiltrosActivos) && (
             <div className="mt-1 flex items-center justify-between gap-2">
               <p className="text-xs text-slate-600">
                 {hayFiltrosActivos ? 'Los filtros no se aplican a la cartera.' : ''}
               </p>
-              <button
-                type="button"
-                onClick={() => setConfirmandoVaciado(true)}
-                className="min-h-11 shrink-0 cursor-pointer rounded-md px-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700"
-              >
-                Vaciar selección
-              </button>
+              {cantidadCartera > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmandoVaciado(true)}
+                  className="min-h-11 shrink-0 cursor-pointer rounded-md px-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-700"
+                >
+                  Vaciar selección
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -277,10 +303,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     seleccionado={inmueble.id === seleccionadoId}
                     esFavorito={favoritos.includes(inmueble.id)}
                     onAlternarFavorito={alternarFavorito}
-                    onSeleccionar={(id) => {
-                      onSeleccionar(id);
-                      onCerrar?.();
-                    }}
+                    onSeleccionar={seleccionarInmueble}
                   />
                 </li>
               ))}
