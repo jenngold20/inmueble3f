@@ -21,7 +21,7 @@ export const CapaLimite: React.FC<CapaLimiteProps> = React.memo(({ limite }) => 
           style={ESTILO_LIMITE}
           interactive
         >
-          <Popup className="popup-zona" maxWidth={280}>
+          <Popup pane="popupPane" className="popup-zona" maxWidth={280}>
             <div className="space-y-1">
               <p className="text-sm font-bold text-municipal-800">{partido}</p>
               <p className="text-xs text-slate-600">
