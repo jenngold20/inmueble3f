@@ -90,6 +90,36 @@ runner.assert(
   'Agrega la localidad si solo coincide con el nombre de la calle',
 );
 
+const ubicaciones: [string, string][] = [
+  ['Bermúdez 4600,Caseros', 'Bermúdez 4600, Caseros'],
+  ['  Bermúdez 4600 ,   CASEROS ', 'Bermúdez 4600, Caseros'],
+  ['Bermúdez  4600, ', 'Bermúdez 4600, Caseros'],
+  ['Ruta 8 km 18,5', 'Ruta 8 km 18,5, Caseros'],
+];
+for (const [direccion, esperada] of ubicaciones) {
+  const mensaje = construirMensajeInmueble(crearInmueble({ direccion }), BASE);
+  runner.assert(mensaje.split('\n')[1] === esperada, `Ordena la dirección "${direccion}"`, mensaje.split('\n')[1]);
+}
+
+// Estado de los avisos
+runner.assert(!completo.includes('Sin avisos activos'), 'Con un aviso activo no agrega aclaraciones');
+runner.assert(
+  construirMensajeInmueble(crearInmueble({}, { estado: 'pausado' }), BASE).includes('\nSin avisos activos: el último está pausado\n'),
+  'Aclara si el último aviso está pausado',
+);
+runner.assert(
+  construirMensajeInmueble(crearInmueble({}, { estado: 'baja' }), BASE).includes('\nSin avisos activos: el último está dado de baja\n'),
+  'Aclara si el último aviso está dado de baja',
+);
+const [avisoActivo] = crearInmueble().avisos;
+const mixto = crearInmueble({
+  avisos: [{ ...avisoActivo, estado: 'baja', fechaVistoUltimaVez: '2026-12-20T12:00:00.000Z' }, avisoActivo],
+});
+runner.assert(
+  !construirMensajeInmueble(mixto, BASE).includes('Sin avisos activos'),
+  'Con un aviso activo y otro de baja más reciente no agrega la aclaración',
+);
+
 const minimo = construirMensajeInmueble(
   crearInmueble({ superficieCubiertaM2: null, superficieTotalM2: null, zonaCodigo: null }),
   BASE,

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { OPERACION_LABEL, TIPO_LABEL } from '../constants/inmuebles';
+import { ESTADO_AVISO_LABEL, OPERACION_LABEL, TIPO_LABEL } from '../constants/inmuebles';
 import { ZONA_INFO } from '../constants/zonas';
 import type { Inmueble } from '../schemas/inmueble.schema';
 import { formatearM2, formatearPrecio } from '../utils/format';
@@ -22,12 +22,6 @@ const SELECTOR_FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const MEDIA_MOVIL = '(max-width: 767px)';
-
-const ESTADO_AVISO_LABEL: Record<'activo' | 'baja' | 'pausado', string> = {
-  activo: 'activo',
-  baja: 'dado de baja',
-  pausado: 'pausado',
-};
 
 /** Móvil (< md): la ficha es un diálogo modal con backdrop y scroll lock. En escritorio es un panel no modal. */
 function useEsMovil(): boolean {
@@ -153,26 +147,28 @@ export const InmuebleDrawer: React.FC<InmuebleDrawerProps> = ({ inmueble, esFavo
           </h2>
           <p className="text-sm text-slate-600">{inmueble.localidad}</p>
         </div>
-        <div className="flex shrink-0 items-center">
-          <BotonCompartir inmueble={inmueble} />
-          <BotonFavorito
-            direccion={inmueble.direccion}
-            activo={esFavorito}
-            onAlternar={() => onAlternarFavorito(inmueble.id)}
-          />
-          <button
-            ref={botonCerrarRef}
-            type="button"
-            onClick={onCerrar}
-            aria-label="Cerrar ficha"
-            className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500"
-          >
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
+        <button
+          ref={botonCerrarRef}
+          type="button"
+          onClick={onCerrar}
+          aria-label="Cerrar ficha"
+          className="flex min-h-11 min-w-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-municipal-500 active:bg-slate-200"
+        >
+          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </header>
+
+      <div role="group" aria-label="Acciones del inmueble" className="flex gap-2 border-b border-slate-200 px-4 py-2">
+        <BotonCompartir inmueble={inmueble} />
+        <BotonFavorito
+          direccion={inmueble.direccion}
+          activo={esFavorito}
+          onAlternar={() => onAlternarFavorito(inmueble.id)}
+          conEtiqueta
+        />
+      </div>
 
       <div className="flex-1 overflow-y-auto overscroll-contain">
         <GaleriaFotos key={inmueble.id} fotos={aviso.fotos} tipo={inmueble.tipo} descripcion={inmueble.direccion} />
