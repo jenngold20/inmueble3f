@@ -1,4 +1,4 @@
-import { OPERACION_LABEL, TIPO_LABEL } from '../constants/inmuebles';
+import { ESTADO_AVISO_LABEL, OPERACION_LABEL, TIPO_LABEL } from '../constants/inmuebles';
 import { ZONA_INFO } from '../constants/zonas';
 import { FILTROS_INICIALES } from '../schemas/filtros.schema';
 import type { Inmueble } from '../schemas/inmueble.schema';
@@ -32,8 +32,15 @@ const normalizar = (texto: string): string =>
     .toLowerCase();
 
 /** Dirección con localidad, sin repetirla cuando el portal ya la incluyó al final de la dirección. */
-const formatearUbicacion = ({ direccion, localidad }: Inmueble): string =>
-  normalizar(direccion).endsWith(`, ${normalizar(localidad)}`) ? direccion : `${direccion}, ${localidad}`;
+const formatearUbicacion = ({ direccion, localidad }: Inmueble): string => {
+  // Los portales pueden traer espacios de más o una coma suelta al final.
+  const limpia = direccion.replace(/\s+/g, ' ').replace(/[\s,]+$/, '').trim();
+  const coma = limpia.lastIndexOf(',');
+  const repiteLocalidad = coma !== -1 && normalizar(limpia.slice(coma + 1)) === normalizar(localidad);
+  const calle = repiteLocalidad ? limpia.slice(0, coma).trim() : limpia;
+
+  return [calle, localidad.trim()].filter((parte) => parte !== '').join(', ');
+};
 
 /** Resumen legible del inmueble. Los datos sin informar se omiten, salvo el precio ("Consultar"). */
 export const construirMensajeInmueble = (inmueble: Inmueble, urlPlataforma: string): string => {
@@ -46,6 +53,10 @@ export const construirMensajeInmueble = (inmueble: Inmueble, urlPlataforma: stri
     `Precio: ${formatearPrecio(aviso.precio, aviso.moneda)}`,
   ];
 
+  // El aviso principal solo es inactivo cuando el inmueble no tiene ninguno activo.
+  if (aviso.estado !== 'activo') {
+    lineas.push(`Sin avisos activos: el último está ${ESTADO_AVISO_LABEL[aviso.estado]}`);
+  }
   if (superficie !== null) {
     lineas.push(`Superficie ${superficie.tipo}: ${formatearM2(superficie.valor)}`);
   }
